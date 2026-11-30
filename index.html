@@ -42,7 +42,7 @@ body{background:linear-gradient(180deg,#f1faf8 0,#f6f8fc 55%,#f7f9fc 100%);color
 <body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
-<div class="brand"><div class="logo">DKM</div><div><b>ঢাকাইয়া শিবির<br>ক্বেরাতুল কুরআন মাদ্রাসা</b><br><small>Management Information System</small></div></div>
+<div class="brand"><div class="logo">DKM</div><div><b>ঢাকাইয়া শিবির<br>ক্বেরাতুল কুরআন মাদ্রাসা</b>হেফজখানা ও এতিমখানা<br><small>Management Information System</small></div></div>
 <div class="navlabel">প্রধান</div><nav class="nav">
 <button class="active" data-page="dashboard"><span>▦</span> ড্যাশবোর্ড</button>
 <div class="navgroup open" data-group="students"><button class="navgroup-head" onclick="toggleNavGroup('students')"><span>♙ শিক্ষার্থী ও একাডেমিক</span><span class="arrow">›</span></button><div class="subnav">
@@ -88,7 +88,7 @@ function go(p){page=p;document.getElementById('sidebar').classList.remove('open'
 document.getElementById('todayText').textContent=new Date().toLocaleDateString('bn-BD',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 function render(){let title={dashboard:'ড্যাশবোর্ড',students:'শিক্ষার্থী ব্যবস্থাপনা',attendance:'দৈনিক হাজিরা',fees:'শিক্ষার্থীদের মাসিক ফি',teachers:'শিক্ষক ও কর্মচারী',salary:'শিক্ষক-কর্মচারী বেতন',classes:'শ্রেণি ব্যবস্থাপনা',reports:'রিপোর্ট',backup:'ডেটা ব্যাকআপ'}[page]||'DKM MIS';document.getElementById('pageTitle').textContent=title;let v=document.getElementById('view');if(page==='dashboard')v.innerHTML=dashboard();else if(page==='students')v.innerHTML=studentsPage();else if(page==='attendance')v.innerHTML=attendancePage();else if(page==='fees')v.innerHTML=feesPage();else if(page==='teachers')v.innerHTML=teachersPage();else if(page==='salary')v.innerHTML=salaryPage();else if(page==='classes')v.innerHTML=classesPage();else if(page==='reports')v.innerHTML=reportsPage();else if(page==='backup')v.innerHTML=backupPage();bindPageEvents()}
 function dashboard(){let stu=db.students.length,teach=db.teachers.length,paid=db.fees.filter(x=>x.month===monthNow()).reduce((a,x)=>a+Number(x.amount),0),due=db.students.reduce((sum,s)=>sum+Math.max(0,Number(s.monthlyFee||0)-db.fees.filter(f=>f.studentId===s.id&&f.month===monthNow()).reduce((a,f)=>a+Number(f.amount),0)),0);let att=db.attendance[today()]||{};let present=Object.values(att).filter(x=>x==='P').length;let countClass=c=>db.students.filter(s=>s.className===c).length;
-return `<div class="welcome"><h2>আসসালামু আলাইকুম</h2><p>DKM পরিচালনা প্যানেলে স্বাগতম। শিক্ষার্থী, শিক্ষক, হাজিরা, বেতন ও দৈনন্দিন কার্যক্রম সহজে পরিচালনা করুন।</p></div>
+return `<div class="welcome"><h2>আসসালামু আলাইকুম ওরাহমাতুল্লাহ </h2><p> আপনাকে মাদ্রাসার পরিচালনা প্যানেলে স্বাগতম। </p></div>
 <div class="grid4">
 <div class="stat"><div class="stathead">মোট শিক্ষার্থী <div class="ico blue">♙</div></div><h2>${bn(stu)}</h2><small>সকল শ্রেণি ও হিফজ বিভাগ</small></div>
 <div class="stat"><div class="stathead">মোট শিক্ষক <div class="ico green">♧</div></div><h2>${bn(teach)}</h2><small>শিক্ষক ও কর্মচারী</small></div>

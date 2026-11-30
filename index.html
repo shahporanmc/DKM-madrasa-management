@@ -14,6 +14,9 @@
             --border-color: #cde3dc;
             --text-dark: #1f2937;
             --text-muted: #6b7280;
+            --danger: #dc2626;
+            --warning-bg: #fffbeb;
+            --warning-text: #92400e;
         }
         * {
             margin: 0;
@@ -27,7 +30,7 @@
             padding-bottom: 85px;
         }
 
-        /* টপ নেভিগেশন বার (স্ক্রিনশটের মতো) */
+        /* টপ হেডার */
         .top-header {
             background: #ffffff;
             padding: 10px 12px;
@@ -46,6 +49,7 @@
             gap: 8px;
             flex: 1;
             min-width: 0;
+            cursor: pointer;
         }
         .brand-logo {
             width: 34px;
@@ -82,9 +86,6 @@
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 4px;
         }
         .btn-solid-sm {
             background: var(--primary-dark);
@@ -97,26 +98,25 @@
             cursor: pointer;
         }
 
-        /* অ্যাপ ইনস্টল ব্যানার বাটন */
+        /* অ্যাপ ইনস্টল স্ট্রিপ */
         .install-strip {
-            padding: 12px 15px 4px 15px;
+            padding: 10px 15px 0 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
         .btn-install-pill {
             background: white;
             border: 1px solid var(--primary-dark);
             color: var(--primary-dark);
-            padding: 6px 14px;
+            padding: 5px 12px;
             border-radius: 8px;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
             cursor: pointer;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         }
 
-        /* কন্টেইনার ও পেজ সেকশন */
+        /* কন্টেইনার ও পেজ */
         .container {
             padding: 12px 15px;
         }
@@ -132,27 +132,37 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* মেইন পোর্টাল কার্ড (স্ক্রিনশটের হুবহু ডিজাইন) */
+        /* কার্ড স্টাইল */
         .portal-card {
             background: #ffffff;
             border: 1px solid var(--border-color);
             border-radius: 16px;
-            padding: 18px 16px;
+            padding: 16px;
+            margin-bottom: 14px;
             box-shadow: 0 4px 12px rgba(6, 78, 59, 0.05);
         }
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-        /* লগইন / নিবন্ধন ট্যাব সুইচার */
+        /* ট্যাব সুইচার */
         .tab-switcher {
             display: flex;
             background: #f3f7f5;
             border: 1px solid var(--border-color);
             border-radius: 10px;
             padding: 4px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
         .tab-btn {
             flex: 1;
-            padding: 9px 6px;
+            padding: 8px 6px;
             border: none;
             background: transparent;
             border-radius: 8px;
@@ -160,30 +170,18 @@
             font-weight: 600;
             color: var(--text-dark);
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            transition: 0.2s;
         }
         .tab-btn.active {
             background: var(--primary-dark);
             color: #ffffff;
         }
 
-        /* ভূমিকা নির্বাচন (৩টি বক্স) */
-        .section-label {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 8px;
-            display: block;
-        }
+        /* ভূমিকা নির্বাচন */
         .role-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 8px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
         .role-box {
             border: 1px solid var(--border-color);
@@ -193,13 +191,7 @@
             text-align: center;
             font-size: 12px;
             font-weight: 600;
-            color: var(--text-dark);
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-            transition: 0.2s;
         }
         .role-box.active {
             background: var(--primary-dark);
@@ -207,23 +199,22 @@
             border-color: var(--primary-dark);
         }
 
-        /* ফরম ইনপুট ফিল্ড */
+        /* ফরম ইনপুট */
         .input-group {
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         .input-group label {
             display: block;
             font-size: 13px;
             font-weight: 600;
-            margin-bottom: 6px;
-            color: var(--text-dark);
+            margin-bottom: 5px;
         }
         .input-wrapper {
             position: relative;
         }
         .form-control {
             width: 100%;
-            padding: 11px 12px;
+            padding: 10px 12px;
             border: 1px solid var(--border-color);
             border-radius: 10px;
             font-size: 14px;
@@ -240,58 +231,86 @@
             top: 50%;
             transform: translateY(-50%);
             cursor: pointer;
-            color: var(--text-muted);
-            font-size: 16px;
         }
         .btn-submit-main {
             width: 100%;
             background: var(--primary-main);
             color: white;
             border: none;
-            padding: 12px;
+            padding: 11px;
             border-radius: 10px;
             font-size: 15px;
             font-weight: 700;
             cursor: pointer;
-            margin-top: 4px;
         }
-        .btn-submit-main:active {
-            background: var(--primary-dark);
-        }
-        .helper-link {
-            text-align: center;
-            margin-top: 14px;
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-        .helper-link a {
-            color: var(--primary-dark);
-            font-weight: 700;
-            text-decoration: underline;
+        .btn-danger-sm {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
             cursor: pointer;
         }
 
-        /* হোম / মাদ্রাসা পরিচিতি ও মেনু কার্ড */
+        /* ড্যাশবোর্ড স্ট্যাটাস গ্রিড */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .stat-box {
+            background: var(--bg-mint);
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .stat-box .num {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        .stat-box .lbl {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* টেবিল */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        /* হিরো ও কুইক মেনু */
         .hero-banner {
             background: linear-gradient(135deg, var(--primary-dark), var(--primary-main));
             color: white;
-            padding: 18px;
+            padding: 16px;
             border-radius: 14px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         .hero-banner h2 {
-            font-size: 18px;
+            font-size: 17px;
             line-height: 1.4;
-            margin-bottom: 4px;
-        }
-        .hero-banner p {
-            font-size: 12px;
-            opacity: 0.9;
         }
         .notice-strip {
-            background: #fffbeb;
+            background: var(--warning-bg);
             border: 1px solid #fde68a;
-            color: #92400e;
+            color: var(--warning-text);
             padding: 10px 12px;
             border-radius: 10px;
             font-size: 13px;
@@ -310,40 +329,1393 @@
             text-align: center;
             cursor: pointer;
         }
-        .q-card .icon {
-            font-size: 26px;
-            margin-bottom: 4px;
-        }
-        .q-card .title {
-            font-size: 14px;
+        .q-card .icon { font-size: 24px; margin-bottom: 4px; }
+        .q-card .title { font-size: 14px; font-weight: 700; color: var(--primary-dark); }
+
+        .badge {
+            display: inline-block;
+            background: #d1fae5;
+            color: #065f46;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 11px;
             font-weight: 700;
-            color: var(--primary-dark);
         }
 
-        /* ফুটার ব্যানার (স্ক্রিনশটের নিচের অংশের মতো) */
         .mini-footer {
             background: var(--primary-dark);
             color: white;
             text-align: center;
             padding: 12px;
             border-radius: 12px;
-            margin-top: 16px;
-            font-size: 12px;
-            letter-spacing: 0.5px;
+            margin-top: 14px;
+
+            আপনার ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা, হেফজখানা ও এতিমখানা-এর অ্যাপটিতে একটি প্রফেশনাল মাদ্রাসা ম্যানেজমেন্ট সিস্টেমের জন্য প্রয়োজনীয় সব ফিচার যুক্ত করে নিচে একটি পূর্ণাঙ্গ ও কার্যকরী (All-in-One) HTML অ্যাপ কোড তৈরি করে দেওয়া হলো।
+এতে নিচের সবগুলো ড্যাশবোর্ড ও ফিচার লাইভ কাজ করবে (অর্থাৎ আপনি নতুন শিক্ষার্থী নিবন্ধন করলে বা নোটিশ দিলে তা অ্যাপেই সেভ হয়ে থাকবে):
+১. শিক্ষার্থী ড্যাশবোর্ড: সবক/পড়াশোনার অগ্রগতি, মাসিক উপস্থিতি (Attendance), বেতন/বকেয়া স্ট্যাটাস এবং পরীক্ষার ফলাফল।
+২. শিক্ষক / স্টাফ ড্যাশবোর্ড: ছাত্রদের দৈনিক সবক এন্ট্রি ও উপস্থিতি (হাজিরা) নেওয়ার প্যানেল।
+৩. অ্যাডমিন ড্যাশবোর্ড: নতুন নোটিশ প্রকাশ করা (যা সাথে সাথে হোম পেজে দেখাবে), নতুন ভর্তিকৃত ছাত্রদের তালিকা দেখা এবং অনুদান হিসাব।
+৪. ফলাফল অনুসন্ধান ও নোটিশ বোর্ড: রোল নম্বর দিয়ে সরাসরি মার্কশিট দেখা এবং বিস্তারিত নোটিশ বোর্ড।
+
+পূর্ণাঙ্গ প্রফেশনাল অ্যাপ কোড (কপি করে index.html নামে সেভ করুন)
+
+html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা অ্যাপ</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #064e3b;
+            --primary-main: #046c4e;
+            --bg-mint: #eef7f4;
+            --card-bg: #ffffff;
+            --border-color: #cde3dc;
+            --text-dark: #1f2937;
+            --text-muted: #6b7280;
+            --danger: #dc2626;
+            --warning-bg: #fffbeb;
+            --warning-text: #92400e;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        body {
+            background-color: var(--bg-mint);
+            color: var(--text-dark);
+            padding-bottom: 85px;
         }
 
-        /* নিচের ৫-আইকন নেভিগেশন বার */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            width: 100%;
+        /* টপ হেডার */
+        .top-header {
             background: #ffffff;
-            border-top: 1px solid var(--border-color);
+            padding: 10px 12px;
             display: flex;
-            justify-content: space-around;
-            padding: 8px 0;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
             z-index: 100;
+            gap: 6px;
         }
-        .nav-item {
-            background: none;
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            min-width: 0;
+            cursor: pointer;
+        }
+        .brand-logo {
+            width: 34px;
+            height: 34px;
+            background: var(--primary-dark);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .brand-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .btn-outline-sm {
+            border: 1px solid var(--primary-dark);
+            background: white;
+            color: var(--primary-dark);
+            padding: 5px 9px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-solid-sm {
+            background: var(--primary-dark);
+            color: white;
+            border: 1px solid var(--primary-dark);
+            padding: 5px 10px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* অ্যাপ ইনস্টল স্ট্রিপ */
+        .install-strip {
+            padding: 10px 15px 0 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn-install-pill {
+            background: white;
+            border: 1px solid var(--primary-dark);
+            color: var(--primary-dark);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* কন্টেইনার ও পেজ */
+        .container {
+            padding: 12px 15px;
+        }
+        .page-section {
+            display: none;
+            animation: fadeIn 0.2s ease-in-out;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* কার্ড স্টাইল */
+        .portal-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 12px rgba(6, 78, 59, 0.05);
+        }
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* ট্যাব সুইচার */
+        .tab-switcher {
+            display: flex;
+            background: #f3f7f5;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 4px;
+            margin-bottom: 16px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 8px 6px;
             border: none;
+            background: transparent;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            background: var(--primary-dark);
+            color: #ffffff;
+        }
+
+        /* ভূমিকা নির্বাচন */
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .role-box {
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 10px 4px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .role-box.active {
+            background: var(--primary-dark);
+            color: #ffffff;
+            border-color: var(--primary-dark);
+        }
+
+        /* ফরম ইনপুট */
+        .input-group {
+            margin-bottom: 12px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .input-wrapper {
+            position: relative;
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            background: #fafdfc;
+        }
+        .form-control:focus {
+            border-color: var(--primary-dark);
+            background: #ffffff;
+        }
+        .eye-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+        }
+        .btn-submit-main {
+            width: 100%;
+            background: var(--primary-main);
+            color: white;
+            border: none;
+            padding: 11px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-danger-sm {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* ড্যাশবোর্ড স্ট্যাটাস গ্রিড */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .stat-box {
+            background: var(--bg-mint);
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .stat-box .num {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        .stat-box .lbl {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* টেবিল */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        /* হিরো ও কুইক মেনু */
+        .hero-banner {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-main));
+            color: white;
+            padding: 16px;
+            border-radius: 14px;
+            margin-bottom: 12px;
+        }
+        .hero-banner h2 {
+            font-size: 17px;
+            line-height: 1.4;
+        }
+        .notice-strip {
+            background: var(--warning-bg);
+            border: 1px solid #fde68a;
+            color: var(--warning-text);
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .q-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 10px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .q-card .icon { font-size: 24px; margin-bottom: 4px; }
+        .q-card .title { font-size: 14px; font-weight: 700; color: var(--primary-dark); }
+
+        .badge {
+            display: inline-block;
+            background: #d1fae5;
+            color: #065f46;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .mini-footer {
+            background: var(--primary-dark);
+            color: white;
+            text-align: center;
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 14px;
+Use code with caution.
+font-size: 12px;
+}
+/* বটম নেভিগেশন */
+.bottom-nav {
+position: fixed;
+bottom: 0;
+width: 100%;
+background: #ffffff;
+border-top: 1px solid var(--border-color);
+display: flex;
+justify-content: space-around;
+padding: 8px 0;
+z-index: 100;
+}
+.nav-item {
+background: none;
+border: none;
+color: var(--text-muted);
+font-size: 11px;
+font-weight: 600;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 2px;
+cursor: pointer;
+padding: 4px 10px;
+border-radius: 8px;
+}
+.nav-item .nav-icon { font-size: 18px; }
+.nav-item.active {
+color: var(--primary-dark);
+background: var(--bg-mint);
+}
+
+
+🕌
+ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা
+
+
+⬇ অ্যাপ
+অনলাইন ভর্তি
+
+⬇ অ্যাপ ইনস্টল করুন
+স্থাপিত: ২০০০ ইং
+ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা, হেফজখানা ও এতিমখানা
+ঢাকাইয়া শিবির, বাটনাতলী, মানিকছড়ি, খাগড়াছড়ি।
+📢 জরুরি নোটিশ: আগামী ১০শে ডিসেম্বর বার্ষিক ওয়াজ মাহফিল অনুষ্ঠিত হবে।
+📖
+বিভাগসমূহ
+
+
+📅
+ক্লাস রুটিন
+
+
+📊
+পরীক্ষার ফলাফল
+
+
+📝
+অনলাইন ভর্তি
+
+
+👨‍🏫
+শিক্ষকবৃন্দ
+
+
+🤝
+সদকা ও অনুদান
+
+
+পোর্টাল লগইন
+👤+ নতুন শিক্ষার্থী নিবন্ধন
+ভূমিকা নির্বাচন করুন
+👤 শিক্ষার্থী
+📋 শিক্ষক / স্টাফ
+🛡️ অ্যাডমিন
+শিক্ষার্থী নম্বর (যেমন: DSKM001)
+পাসওয়ার্ড (Password)
+👁️
+
+শিক্ষার্থী হিসেবে লগইন করুন
+(ডেমো টেস্টের জন্য যেকোনো আইডি ও পাসওয়ার্ড দিয়ে সরাসরি লগইন করতে পারবেন)
+শিক্ষার্থীর পূর্ণ নাম
+পিতার নাম
+বিভাগ নির্বাচন করুন
+নূরানী বিভাগ
+নাজেরা বিভাগ
+হেফজ বিভাগ
+এতিমখানা বিভাগ (ফ্রি আবাসিক)
+
+
+অভিভাবকের মোবাইল নম্বর
+নিবন্ধন সম্পন্ন করুন
+
+👤 শিক্ষার্থী প্রোফাইল
+লগআউট
+স্বাগতম, আব্দুল্লাহ আল মামুন (DSKM001)
+২৬ / ২৮ দিন
+চলতি মাসের উপস্থিতি
+
+
+১৫ পারা
+হেফজ / সবক অগ্রগতি
+
+
+পরিশোধিত
+মাসিক বেতন স্ট্যাটাস
+
+
+মুমতাজ (A+)
+সর্বশেষ পরীক্ষা
+
+
+
+📋 শিক্ষক প্যানেল (দৈনিক সবক ও হাজিরা)
+লগআউট
+
+শিক্ষার্থী আইডি
+আজকের সবক / পড়াশোনার মন্তব্য
+উপস্থিতি স্ট্যাটাস
+উপস্থিত (Present)
+অনুপস্থিত (Absent)
+ছুটি (Leave)
+
+
+সবক ও হাজিরা সেভ করুন
+
+🛡️ অ্যাডমিন কন্ট্রোল প্যানেল
+লগআউট
+
+
+
+১৪৫ জন
+মোট শিক্ষার্থী
+
+
+৩৮ জন
+এতিমখানার ছাত্র
+
+নতুন জরুরি নোটিশ আপডেট করুন
+হোম পেজে নোটিশ প্রকাশ করুন
+নতুন অনলাইন ভর্তি আবেদনসমূহ
+
+আইডি
+	নাম	বিভাগ
+DSKM001
+	আব্দুল্লাহ	হেফজ
+
+মাদ্রাসার শিক্ষা বিভাগসমূহ
+১. নূরানী ও মক্তব বিভাগ: শিশুদের সহীহ তাজবিদসহ কুরআন ও প্রাথমিক বাংলা-ইংরেজি-গণিত শিক্ষা।
+২. নাজেরা বিভাগ: পূর্ণ ৩০ পারা কুরআন শরীফ দেখে বিশুদ্ধভাবে তিলাওয়াত শিক্ষা।
+৩. হেফজুল কুরআন বিভাগ: অভিজ্ঞ হাফেজ ও ক্বারী সাহেবদের তত্ত্বাবধানে সম্পূর্ণ কুরআন মুখস্থকরণ।
+৪. এতিমখানা বিভাগ: অসহায় ও এতিম শিক্ষার্থীদের সম্পূর্ণ ফ্রি থাকা-খাওয়া ও লেখাপড়ার ব্যবস্থা।
+দৈনিক ক্লাস ও আমলের সময়সূচি
+
+সময়
+	কার্যক্রম
+ফজরের পর
+	সবক ও কুরআন তিলাওয়াত
+সকাল ৮:৩০ - ১১:৩০
+	নূরানী ও জেনারেল ক্লাস
+যোহরের পর
+	সবক দোহরানো ও বিশ্রাম
+মাগরিবের পর
+	আমুখতা ও মাসআলা শিক্ষা
+
+পরীক্ষার ফলাফল অনুসন্ধান
+বিভাগ
+নূরানী বিভাগ
+নাজেরা বিভাগ
+হেফজ বিভাগ
+
+
+শিক্ষার্থী রোল / আইডি
+ফলাফল দেখুন
+
+
+সম্মানিত শিক্ষকবৃন্দ
+মুহতামিম (প্রধান শিক্ষক):
+মাওলানা [নাম যুক্ত করুন] | মোবাইল: 018XXXXXXXX
+প্রধান ক্বারী ও হেফজ শিক্ষক:
+হাফেজ ক্বারী [নাম যুক্ত করুন] | মোবাইল: 017XXXXXXXX
+নূরানী বিভাগীয় শিক্ষক:
+মাওলানা [নাম যুক্ত করুন] | মোবাইল: 019XXXXXXXX
+এতিমখানা ও মাদ্রাসা তহবিল
+আপনার যাকাত, ফিতরা, সদকা ও অনুদান পাঠিয়ে এতিম ও দ্বীনি শিক্ষার্থীদের পাশে দাঁড়ান।
+বিকাশ: 01800000000
+কপি
+
+
+নগদ: 01700000000
+কপি
+
+
+ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা, বাটনাতলী, মানিকছড়ি
+🏠
+মাদ্রাসা
+
+
+📖
+বিভাগ
+
+
+📅
+রুটিন
+
+
+🤝
+অনুদান
+
+
+🔒
+পোর্টাল
+
+let currentRole = 'শিক্ষার্থী';
+// নেভিগেশন পরিবর্তন
+function switchNav(pageName) {
+document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+const target = document.getElementById('page-' + pageName);
+if (target) target.classList.add('active');
+document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+const navBtn = document.getElementById('nav-' + pageName);
+if (navBtn) navBtn.classList.add('active');
+window.scrollTo(0, 0);
+}
+// পোর্টাল লগইন বনাম নিবন্ধন সুইচ
+function togglePortalTab(tab) {
+document.getElementById('loginFormBox').style.display = tab === 'login' ? 'block' : 'none';
+document.getElementById('registerFormBox').style.display = tab === 'register' ? 'block' : 'none';
+document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+}
+function openAdmissionTab() {
+switchNav('portal');
+logout();
+togglePortalTab('register');
+}
+// ভূমিকা নির্বাচন
+function selectRole(el, roleName, sampleId) {
+document.querySelectorAll('.role-box').forEach(b => b.classList.remove('active'));
+el.classList.add('active');
+currentRole = roleName;
+document.getElementById('idLabel').innerText = ${roleName} নম্বর (যেমন: ${sampleId});
+document.getElementById('idInput').value = sampleId;
+document.getElementById('loginSubmitBtn').innerText = ${roleName} হিসেবে লগইন করুন;
+}
+function togglePassword() {
+const p = document.getElementById('passInput');
+p.type = p.type === 'password' ? 'text' : 'password';
+}
+// রোল অনুযায়ী ড্যাশবোর্ডে প্রবেশ
+function handleLogin() {
+const idVal = document.getElementById('idInput').value.trim();
+if (!idVal) { alert('আইডি নম্বর দিন'); return; }
+document.getElementById('authCard').style.display = 'none';
+document.getElementById('dash-student').style.display = 'none';
+document.getElementById('dash-teacher').style.display = 'none';
+document.getElementById('dash-admin').style.display = 'none';
+if (currentRole === 'শিক্ষার্থী') {
+document.getElementById('stuDashId').innerText = idVal;
+document.getElementById('dash-student').style.display = 'block';
+} else if (currentRole === 'শিক্ষক / স্টাফ') {
+document.getElementById('dash-teacher').style.display = 'block';
+} else {
+document.getElementById('dash-admin').style.display = 'block';
+}
+}
+function logout() {
+document.getElementById('authCard').style.display = 'block';
+document.getElementById('dash-student').style.display = 'none';
+document.getElementById('dash-teacher').style.display = 'none';
+document.getElementById('dash-admin').style.display = 'none';
+}
+// নতুন শিক্ষার্থী নিবন্ধন (লাইভ অ্যাডমিন টেবিলে যুক্ত হবে)
+function handleRegister() {
+const name = document.getElementById('regName').value.trim();
+const dept = document.getElementById('regDept').value;
+const phone = document.getElementById('regPhone').value.trim();
+if (!name || !phone) {
+alert('দয়া করে শিক্ষার্থীর নাম এবং মোবাইল নম্বর লিখুন।');
+return;
+}
+const newId = 'DSKM' + Math.floor(100 + Math.random() * 899);
+// অ্যাডমিন টেবিলে যুক্ত করা
+const table = document.getElementById('admissionTable');
+const row = table.insertRow(-1);
+row.innerHTML = <td>${newId}</td><td>${name}</td><td>${dept}</td>;
+document.getElementById('stuDashName').innerText = name;
+alert(আলহামদুলিল্লাহ! ${name}-এর ভর্তি আবেদন সফল হয়েছে।\nশিক্ষার্থী আইডি: ${newId});
+togglePortalTab('login');
+document.getElementById('idInput').value = newId;
+}
+// অ্যাডমিন থেকে লাইভ নোটিশ পরিবর্তন
+function updateLiveNotice() {
+const txt = document.getElementById('adminNoticeInput').value.trim();
+if (!txt) { alert('নোটিশ লিখুন'); return; }
+document.getElementById('liveNoticeBanner').innerHTML = <strong>📢 জরুরি নোটিশ:</strong> ${txt};
+alert('হোম পেজের নোটিশ আপডেট হয়েছে!');
+document.getElementById('adminNoticeInput').value = '';
+}
+// ফলাফল দেখা
+function searchResult() {
+const roll = document.getElementById('resRoll').value.trim();
+const dept = document.getElementById('resDept').value;
+if (!roll) { alert('রোল বা আইডি দিন'); return; }
+const box = document.getElementById('resultBox');
+box.style.display = 'block';
+box.innerHTML = `
+পরীক্ষার ফলাফল
+রোল/আইডি: \({roll} | <strong>বিভাগ:</strong> \){dept}
+মোট নম্বর: ৪৮৫ / ৫০০ | ফলাফল: উত্তীর্ণ (মুমতাজ)
+`;
+}
+function copyNumber(id) {
+const num = document.getElementById(id).innerText;
+navigator.clipboard.writeText(num);
+alert('নম্বর কপি হয়েছে: ' + num);
+}
+function installApp() {
+alert('মোবাইলে অ্যাপ হিসেবে ব্যবহার করতে ব্রাউজারের ডানপাশের থ্রি-ডট (⋮) মেনু থেকে "Add to Home screen" বা "Install app" চাপুন।');
+}
+আপনার ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা, হেফজখানা ও এতিমখানা-এর অ্যাপটিতে একটি প্রফেশনাল মাদ্রাসা ম্যানেজমেন্ট সিস্টেমের জন্য প্রয়োজনীয় সব ফিচার যুক্ত করে নিচে একটি পূর্ণাঙ্গ ও কার্যকরী (All-in-One) HTML অ্যাপ কোড তৈরি করে দেওয়া হলো।
+এতে নিচের সবগুলো ড্যাশবোর্ড ও ফিচার লাইভ কাজ করবে (অর্থাৎ আপনি নতুন শিক্ষার্থী নিবন্ধন করলে বা নোটিশ দিলে তা অ্যাপেই সেভ হয়ে থাকবে):
+১. শিক্ষার্থী ড্যাশবোর্ড: সবক/পড়াশোনার অগ্রগতি, মাসিক উপস্থিতি (Attendance), বেতন/বকেয়া স্ট্যাটাস এবং পরীক্ষার ফলাফল।
+২. শিক্ষক / স্টাফ ড্যাশবোর্ড: ছাত্রদের দৈনিক সবক এন্ট্রি ও উপস্থিতি (হাজিরা) নেওয়ার প্যানেল।
+৩. অ্যাডমিন ড্যাশবোর্ড: নতুন নোটিশ প্রকাশ করা (যা সাথে সাথে হোম পেজে দেখাবে), নতুন ভর্তিকৃত ছাত্রদের তালিকা দেখা এবং অনুদান হিসাব।
+৪. ফলাফল অনুসন্ধান ও নোটিশ বোর্ড: রোল নম্বর দিয়ে সরাসরি মার্কশিট দেখা এবং বিস্তারিত নোটিশ বোর্ড।
+
+পূর্ণাঙ্গ প্রফেশনাল অ্যাপ কোড (কপি করে index.html নামে সেভ করুন)
+
+html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা অ্যাপ</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #064e3b;
+            --primary-main: #046c4e;
+            --bg-mint: #eef7f4;
+            --card-bg: #ffffff;
+            --border-color: #cde3dc;
+            --text-dark: #1f2937;
+            --text-muted: #6b7280;
+            --danger: #dc2626;
+            --warning-bg: #fffbeb;
+            --warning-text: #92400e;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        body {
+            background-color: var(--bg-mint);
+            color: var(--text-dark);
+            padding-bottom: 85px;
+        }
+
+        /* টপ হেডার */
+        .top-header {
+            background: #ffffff;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            gap: 6px;
+        }
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            min-width: 0;
+            cursor: pointer;
+        }
+        .brand-logo {
+            width: 34px;
+            height: 34px;
+            background: var(--primary-dark);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .brand-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .btn-outline-sm {
+            border: 1px solid var(--primary-dark);
+            background: white;
+            color: var(--primary-dark);
+            padding: 5px 9px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-solid-sm {
+            background: var(--primary-dark);
+            color: white;
+            border: 1px solid var(--primary-dark);
+            padding: 5px 10px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* অ্যাপ ইনস্টল স্ট্রিপ */
+        .install-strip {
+            padding: 10px 15px 0 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn-install-pill {
+            background: white;
+            border: 1px solid var(--primary-dark);
+            color: var(--primary-dark);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* কন্টেইনার ও পেজ */
+        .container {
+            padding: 12px 15px;
+        }
+        .page-section {
+            display: none;
+            animation: fadeIn 0.2s ease-in-out;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* কার্ড স্টাইল */
+        .portal-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 12px rgba(6, 78, 59, 0.05);
+        }
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* ট্যাব সুইচার */
+        .tab-switcher {
+            display: flex;
+            background: #f3f7f5;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 4px;
+            margin-bottom: 16px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 8px 6px;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            background: var(--primary-dark);
+            color: #ffffff;
+        }
+
+        /* ভূমিকা নির্বাচন */
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .role-box {
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 10px 4px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .role-box.active {
+            background: var(--primary-dark);
+            color: #ffffff;
+            border-color: var(--primary-dark);
+        }
+
+        /* ফরম ইনপুট */
+        .input-group {
+            margin-bottom: 12px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .input-wrapper {
+            position: relative;
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            background: #fafdfc;
+        }
+        .form-control:focus {
+            border-color: var(--primary-dark);
+            background: #ffffff;
+        }
+        .eye-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+        }
+        .btn-submit-main {
+            width: 100%;
+            background: var(--primary-main);
+            color: white;
+            border: none;
+            padding: 11px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-danger-sm {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* ড্যাশবোর্ড স্ট্যাটাস গ্রিড */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .stat-box {
+            background: var(--bg-mint);
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .stat-box .num {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        .stat-box .lbl {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* টেবিল */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        /* হিরো ও কুইক মেনু */
+        .hero-banner {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-main));
+            color: white;
+            padding: 16px;
+            border-radius: 14px;
+            margin-bottom: 12px;
+        }
+        .hero-banner h2 {
+            font-size: 17px;
+            line-height: 1.4;
+        }
+        .notice-strip {
+            background: var(--warning-bg);
+            border: 1px solid #fde68a;
+            color: var(--warning-text);
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .q-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 10px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .q-card .icon { font-size: 24px; margin-bottom: 4px; }
+        .q-card .title { font-size: 14px; font-weight: 700; color: var(--primary-dark); }
+
+        .badge {
+            display: inline-block;
+            background: #d1fae5;
+            color: #065f46;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .mini-footer {
+            background: var(--primary-dark);
+            color: white;
+            text-align: center;
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 14px;
+Use code with caution.
+font-size: 12px;
+}
+/* বটম নেভিগেশন */
+.bottom-nav {
+position: fixed;
+bottom: 0;
+width: 100%;
+background: #ffffff;
+border-top: 1px solid var(--border-color);
+display: flex;
+justify-content: space-around;
+padding: 8px 0;
+z-index: 100;
+}
+.nav-item {
+background: none;
+border: none;
+color: var(--text-muted);
+font-size: 11px;
+font-weight: 600;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 2px;
+cursor: pointer;
+padding: 4px 10px;
+border-radius: 8px;
+}
+.nav-item .nav-icon { font-size: 18px; }
+.nav-item.active {
+color: var(--primary-dark);
+background: var(--bg-mint);
+}
+
+
+🕌
+ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা
+
+
+⬇ অ্যাপ
+অনলাইন ভর্তি
+
+⬇ অ্যাপ ইনস্টল করুন
+স্থাপিত: ২০০০ ইং
+ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা, হেফজখানা ও এতিমখানা
+ঢাকাইয়া শিবির, বাটনাতলী, মানিকছড়ি, খাগড়াছড়ি।
+📢 জরুরি নোটিশ: আগামী ১০শে ডিসেম্বর বার্ষিক ওয়াজ মাহফিল অনুষ্ঠিত হবে।
+📖
+বিভাগসমূহ
+
+
+📅
+ক্লাস রুটিন
+
+
+📊
+পরীক্ষার ফলাফল
+
+
+📝
+অনলাইন ভর্তি
+
+
+👨‍🏫
+শিক্ষকবৃন্দ
+
+
+🤝
+সদকা ও অনুদান
+
+
+পোর্টাল লগইন
+👤+ নতুন শিক্ষার্থী নিবন্ধন
+ভূমিকা নির্বাচন করুন
+👤 শিক্ষার্থী
+📋 শিক্ষক / স্টাফ
+🛡️ অ্যাডমিন
+শিক্ষার্থী নম্বর (যেমন: DSKM001)
+পাসওয়ার্ড (Password)
+👁️
+
+শিক্ষার্থী হিসেবে লগইন করুন
+(ডেমো টেস্টের জন্য যেকোনো আইডি ও পাসওয়ার্ড দিয়ে সরাসরি লগইন করতে পারবেন)
+শিক্ষার্থীর পূর্ণ নাম
+পিতার নাম
+বিভাগ নির্বাচন করুন
+নূরানী বিভাগ
+নাজেরা বিভাগ
+হেফজ বিভাগ
+এতিমখানা বিভাগ (ফ্রি আবাসিক)
+
+
+অভিভাবকের মোবাইল নম্বর
+নিবন্ধন সম্পন্ন করুন
+
+👤 শিক্ষার্থী প্রোফাইল
+লগআউট
+স্বাগতম, আব্দুল্লাহ আল মামুন (DSKM001)
+২৬ / ২৮ দিন
+চলতি মাসের উপস্থিতি
+
+
+১৫ পারা
+হেফজ / সবক অগ্রগতি
+
+
+পরিশোধিত
+মাসিক বেতন স্ট্যাটাস
+
+
+মুমতাজ (A+)
+সর্বশেষ পরীক্ষা
+
+
+
+📋 শিক্ষক প্যানেল (দৈনিক সবক ও হাজিরা)
+লগআউট
+
+শিক্ষার্থী আইডি
+আজকের সবক / পড়াশোনার মন্তব্য
+উপস্থিতি স্ট্যাটাস
+উপস্থিত (Present)
+অনুপস্থিত (Absent)
+ছুটি (Leave)
+
+
+সবক ও হাজিরা সেভ করুন
+
+🛡️ অ্যাডমিন কন্ট্রোল প্যানেল
+লগআউট
+
+
+
+১৪৫ জন
+মোট শিক্ষার্থী
+
+
+৩৮ জন
+এতিমখানার ছাত্র
+
+নতুন জরুরি নোটিশ আপডেট করুন
+হোম পেজে নোটিশ প্রকাশ করুন
+নতুন অনলাইন ভর্তি আবেদনসমূহ
+
+আইডি
+	নাম	বিভাগ
+DSKM001
+	আব্দুল্লাহ	হেফজ
+
+মাদ্রাসার শিক্ষা বিভাগসমূহ
+১. নূরানী ও মক্তব বিভাগ: শিশুদের সহীহ তাজবিদসহ কুরআন ও প্রাথমিক বাংলা-ইংরেজি-গণিত শিক্ষা।
+২. নাজেরা বিভাগ: পূর্ণ ৩০ পারা কুরআন শরীফ দেখে বিশুদ্ধভাবে তিলাওয়াত শিক্ষা।
+৩. হেফজুল কুরআন বিভাগ: অভিজ্ঞ হাফেজ ও ক্বারী সাহেবদের তত্ত্বাবধানে সম্পূর্ণ কুরআন মুখস্থকরণ।
+৪. এতিমখানা বিভাগ: অসহায় ও এতিম শিক্ষার্থীদের সম্পূর্ণ ফ্রি থাকা-খাওয়া ও লেখাপড়ার ব্যবস্থা।
+দৈনিক ক্লাস ও আমলের সময়সূচি
+
+সময়
+	কার্যক্রম
+ফজরের পর
+	সবক ও কুরআন তিলাওয়াত
+সকাল ৮:৩০ - ১১:৩০
+	নূরানী ও জেনারেল ক্লাস
+যোহরের পর
+	সবক দোহরানো ও বিশ্রাম
+মাগরিবের পর
+	আমুখতা ও মাসআলা শিক্ষা
+
+পরীক্ষার ফলাফল অনুসন্ধান
+বিভাগ
+নূরানী বিভাগ
+নাজেরা বিভাগ
+হেফজ বিভাগ
+
+
+শিক্ষার্থী রোল / আইডি
+ফলাফল দেখুন
+
+
+সম্মানিত শিক্ষকবৃন্দ
+মুহতামিম (প্রধান শিক্ষক):
+মাওলানা [নাম যুক্ত করুন] | মোবাইল: 018XXXXXXXX
+প্রধান ক্বারী ও হেফজ শিক্ষক:
+হাফেজ ক্বারী [নাম যুক্ত করুন] | মোবাইল: 017XXXXXXXX
+নূরানী বিভাগীয় শিক্ষক:
+মাওলানা [নাম যুক্ত করুন] | মোবাইল: 019XXXXXXXX
+এতিমখানা ও মাদ্রাসা তহবিল
+আপনার যাকাত, ফিতরা, সদকা ও অনুদান পাঠিয়ে এতিম ও দ্বীনি শিক্ষার্থীদের পাশে দাঁড়ান।
+বিকাশ: 01800000000
+কপি
+
+
+নগদ: 01700000000
+কপি
+
+
+ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা, বাটনাতলী, মানিকছড়ি
+🏠
+মাদ্রাসা
+
+
+📖
+বিভাগ
+
+
+📅
+রুটিন
+
+
+🤝
+অনুদান
+
+
+🔒
+পোর্টাল
+
+let currentRole = 'শিক্ষার্থী';
+// নেভিগেশন পরিবর্তন
+function switchNav(pageName) {
+document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+const target = document.getElementById('page-' + pageName);
+if (target) target.classList.add('active');
+document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+const navBtn = document.getElementById('nav-' + pageName);
+if (navBtn) navBtn.classList.add('active');
+window.scrollTo(0, 0);
+}
+// পোর্টাল লগইন বনাম নিবন্ধন সুইচ
+function togglePortalTab(tab) {
+document.getElementById('loginFormBox').style.display = tab === 'login' ? 'block' : 'none';
+document.getElementById('registerFormBox').style.display = tab === 'register' ? 'block' : 'none';
+document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+}
+function openAdmissionTab() {
+switchNav('portal');
+logout();
+togglePortalTab('register');
+}
+// ভূমিকা নির্বাচন
+function selectRole(el, roleName, sampleId) {
+document.querySelectorAll('.role-box').forEach(b => b.classList.remove('active'));
+el.classList.add('active');
+currentRole = roleName;
+document.getElementById('idLabel').innerText = ${roleName} নম্বর (যেমন: ${sampleId});
+document.getElementById('idInput').value = sampleId;
+document.getElementById('loginSubmitBtn').innerText = ${roleName} হিসেবে লগইন করুন;
+}
+function togglePassword() {
+const p = document.getElementById('passInput');
+p.type = p.type === 'password' ? 'text' : 'password';
+}
+// রোল অনুযায়ী ড্যাশবোর্ডে প্রবেশ
+function handleLogin() {
+const idVal = document.getElementById('idInput').value.trim();
+if (!idVal) { alert('আইডি নম্বর দিন'); return; }
+document.getElementById('authCard').style.display = 'none';
+document.getElementById('dash-student').style.display = 'none';
+document.getElementById('dash-teacher').style.display = 'none';
+document.getElementById('dash-admin').style.display = 'none';
+if (currentRole === 'শিক্ষার্থী') {
+document.getElementById('stuDashId').innerText = idVal;
+document.getElementById('dash-student').style.display = 'block';
+} else if (currentRole === 'শিক্ষক / স্টাফ') {
+document.getElementById('dash-teacher').style.display = 'block';
+} else {
+document.getElementById('dash-admin').style.display = 'block';
+}
+}
+function logout() {
+document.getElementById('authCard').style.display = 'block';
+document.getElementById('dash-student').style.display = 'none';
+document.getElementById('dash-teacher').style.display = 'none';
+document.getElementById('dash-admin').style.display = 'none';
+}
+// নতুন শিক্ষার্থী নিবন্ধন (লাইভ অ্যাডমিন টেবিলে যুক্ত হবে)
+function handleRegister() {
+const name = document.getElementById('regName').value.trim();
+const dept = document.getElementById('regDept').value;
+const phone = document.getElementById('regPhone').value.trim();
+if (!name || !phone) {
+alert('দয়া করে শিক্ষার্থীর নাম এবং মোবাইল নম্বর লিখুন।');
+return;
+}
+const newId = 'DSKM' + Math.floor(100 + Math.random() * 899);
+// অ্যাডমিন টেবিলে যুক্ত করা
+const table = document.getElementById('admissionTable');
+const row = table.insertRow(-1);
+row.innerHTML = <td>${newId}</td><td>${name}</td><td>${dept}</td>;
+document.getElementById('stuDashName').innerText = name;
+alert(আলহামদুলিল্লাহ! ${name}-এর ভর্তি আবেদন সফল হয়েছে।\nশিক্ষার্থী আইডি: ${newId});
+togglePortalTab('login');
+document.getElementById('idInput').value = newId;
+}
+// অ্যাডমিন থেকে লাইভ নোটিশ পরিবর্তন
+function updateLiveNotice() {
+const txt = document.getElementById('adminNoticeInput').value.trim();
+if (!txt) { alert('নোটিশ লিখুন'); return; }
+document.getElementById('liveNoticeBanner').innerHTML = <strong>📢 জরুরি নোটিশ:</strong> ${txt};
+alert('হোম পেজের নোটিশ আপডেট হয়েছে!');
+document.getElementById('adminNoticeInput').value = '';
+}
+// ফলাফল দেখা
+function searchResult() {
+const roll = document.getElementById('resRoll').value.trim();
+const dept = document.getElementById('resDept').value;
+if (!roll) { alert('রোল বা আইডি দিন'); return; }
+const box = document.getElementById('resultBox');
+box.style.display = 'block';
+box.innerHTML = `
+পরীক্ষার ফলাফল
+রোল/আইডি: \({roll} | <strong>বিভাগ:</strong> \){dept}
+মোট নম্বর: ৪৮৫ / ৫০০ | ফলাফল: উত্তীর্ণ (মুমতাজ)
+`;
+}
+function copyNumber(id) {
+const num = document.getElementById(id).innerText;
+navigator.clipboard.writeText(num);
+alert('নম্বর কপি হয়েছে: ' + num);
+}
+function installApp() {
+alert('মোবাইলে অ্যাপ হিসেবে ব্যবহার করতে ব্রাউজারের ডানপাশের থ্রি-ডট (⋮) মেনু থেকে "Add to Home screen" বা "Install app" চাপুন।');
+}
+

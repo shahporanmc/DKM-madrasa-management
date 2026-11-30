@@ -2,11 +2,11 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#10233f">
 <title>DKM Madrasa MIS</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#142b4d;--blue:#285da8;--gold:#c7a34a;--bg:#f4f6fa;--white:#fff;--text:#243449;--muted:#748196;--border:#e4e9f0;--green:#16845d;--red:#d64545;--shadow:0 5px 20px rgba(20,43,77,.05}
+:root{--navy:#142b4d;--blue:#285da8;--gold:#c7a34a;--bg:#f4f6fa;--white:#fff;--text:#243449;--muted:#748196;--border:#e4e9f0;--green:#16845d;--red:#d64545;--shadow:0 5px 20px rgba(20,43,77,.05)
 *{box-sizing:border-box}body{margin:0;font-family:'Noto Sans Bengali',sans-serif;background:var(--bg);color:var(--text)}button,input,select{font-family:inherit}button{cursor:pointer}
 .app{min-height:100vh;display:flex}.sidebar{width:250px;background:var(--navy);color:white;padding:18px 13px;position:fixed;inset:0 auto 0 0;overflow:auto;z-index:20;transition:.25s}
 .brand{display:flex;align-items:center;gap:11px;padding:5px 8px 20px;border-bottom:1px solid #ffffff20}.logo{width:44px;height:44px;border-radius:12px;background:var(--gold);display:grid;place-items:center;color:var(--navy);font-weight:700}.brand b{font-size:13px;line-height:1.5}.brand small{font-size:10px;color:#c3d1e3}.navlabel{padding:17px 10px 7px;color:#91a5bf;font-size:10px}.nav button{width:100%;border:0;background:none;color:#dbe5f1;padding:11px;border-radius:9px;text-align:left;font-size:12px;margin:2px 0}.nav button:hover,.nav button.active{background:#ffffff17;color:white}.nav button.active{border-left:3px solid var(--gold)}.nav button span{display:inline-block;width:25px}.sidefoot{padding:15px 10px;color:#9fb2ca;font-size:10px;line-height:1.8}
@@ -17,7 +17,7 @@
 @media(max-width:430px){.formgrid{grid-template-columns:1fr}.classgrid{grid-template-columns:1fr 1fr}}
 
 /* Premium, accessible dashboard refresh */
-:root{--navy:#10233f;--blue:#245b91;--gold:#e5b94f;--bg:#f3faf9;--white:#fff;--text:#18283b;--muted:#718094;--border:#e2eceb;--green:#16866b;--red:#d94d55;--shadow:0 8px 24px rgba(16,35,63,.055}
+:root{--navy:#10233f;--blue:#245b91;--gold:#e5b94f;--bg:#f3faf9;--white:#fff;--text:#18283b;--muted:#718094;--border:#e2eceb;--green:#16866b;--red:#d94d55;--shadow:0 8px 24px rgba(16,35,63,.055)
 body{background:linear-gradient(180deg,#f1faf8 0,#f6f8fc 55%,#f7f9fc 100%);color:#1a2c40;font-size:14px;letter-spacing:0}
 .sidebar{background:linear-gradient(180deg,#0d2340 0%,#12385a 55%,#0f3e52 100%);box-shadow:8px 0 28px rgba(12,33,58,.08)}
 .logo{background:linear-gradient(135deg,#f5d77e,#e4b448);box-shadow:0 5px 16px #e5b94f35;border-radius:14px}
@@ -35,6 +35,8 @@ body{background:linear-gradient(180deg,#f1faf8 0,#f6f8fc 55%,#f7f9fc 100%);color
 @media(max-width:760px){.wrap{padding:14px 12px 22px}.welcome{padding:21px 19px;border-radius:18px;margin-bottom:14px}.welcome h2{font-size:19px}.welcome p{font-size:12px}.grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:13px;border-radius:15px}.stat h2{font-size:24px;margin:12px 0 4px}.stathead{font-size:11px}.ico{width:36px;height:36px;font-size:17px;border-radius:11px}.classgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.classCard{padding:13px;border-radius:15px}.classCard h4{font-size:12px}.classCard .count{font-size:24px;margin:12px 0 4px}.classCard p{font-size:10px;line-height:1.5}.sectionhead{margin:20px 2px 12px}.sectionhead h3{font-size:14px}.actions{gap:10px}.quick{padding:14px;border-radius:14px}.quick b{font-size:12px}.quick small{font-size:10px}.panel{padding:14px;border-radius:15px}.mini{padding:11px}.mini b{font-size:16px}.top{height:60px}.top h1{font-size:14px}.foot{padding-bottom:28px}}
 @media(max-width:390px){.grid4,.classgrid{gap:8px}.stat{padding:11px}.stat h2{font-size:22px}.classCard{padding:11px}.welcome h2{font-size:18px}}
 
+
+.navgroup{margin:4px 0}.navgroup-head{width:100%;border:0;background:transparent;color:#aebbd0;padding:11px 13px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;cursor:pointer;border-radius:9px}.navgroup-head:hover{background:#ffffff0b;color:white}.navgroup-head .arrow{transition:transform .2s}.navgroup.open .arrow{transform:rotate(90deg)}.subnav{display:none;padding:3px 0 5px 10px}.navgroup.open .subnav{display:block}.subnav button{width:100%;border:0;background:transparent;color:#c2ccda;text-align:left;padding:10px 12px;border-radius:8px;font-size:12px;display:flex;gap:9px;align-items:center;cursor:pointer}.subnav button.active,.subnav button:hover{background:#ffffff12;color:#fff}.subnav button.active:before{content:'';width:3px;height:18px;background:#60a5fa;border-radius:3px;margin-left:-9px}
 </style>
 </head>
 <body>
@@ -43,16 +45,20 @@ body{background:linear-gradient(180deg,#f1faf8 0,#f6f8fc 55%,#f7f9fc 100%);color
 <div class="brand"><div class="logo">DKM</div><div><b>ঢাকাইয়া শিবির<br>ক্বেরাতুল কুরআন মাদ্রাসা</b><br><small>Management Information System</small></div></div>
 <div class="navlabel">প্রধান</div><nav class="nav">
 <button class="active" data-page="dashboard"><span>▦</span> ড্যাশবোর্ড</button>
-<button data-page="students"><span>♙</span> শিক্ষার্থী</button>
-<button data-page="attendance"><span>▣</span> হাজিরা</button>
-<button data-page="fees"><span>৳</span> ছাত্র বেতন</button>
-<button data-page="teachers"><span>♧</span> শিক্ষক-কর্মচারী</button>
-<button data-page="salary"><span>৳</span> শিক্ষক-কর্মচারী বেতন</button>
-</nav>
-<div class="navlabel">একাডেমিক ও রিপোর্ট</div><nav class="nav">
-<button data-page="classes"><span>▤</span> শ্রেণি ব্যবস্থাপনা</button>
-<button data-page="reports"><span>▥</span> রিপোর্ট</button>
+<div class="navgroup open" data-group="students"><button class="navgroup-head" onclick="toggleNavGroup('students')"><span>♙ শিক্ষার্থী ও একাডেমিক</span><span class="arrow">›</span></button><div class="subnav">
+<button data-page="students"><span>♙</span> শিক্ষার্থী তালিকা / ভর্তি</button>
+<button data-page="classes"><span>▤</span> শ্রেণি ও বিভাগ</button>
+<button data-page="attendance"><span>▣</span> দৈনিক হাজিরা</button>
+<button data-page="fees"><span>৳</span> মাসিক ফি ও বকেয়া</button>
+</div></div>
+<div class="navgroup" data-group="staff"><button class="navgroup-head" onclick="toggleNavGroup('staff')"><span>♧ শিক্ষক ও কর্মচারী</span><span class="arrow">›</span></button><div class="subnav">
+<button data-page="teachers"><span>♧</span> শিক্ষক-কর্মচারী তালিকা</button>
+<button data-page="salary"><span>৳</span> বেতন ও প্রদান হিসাব</button>
+</div></div>
+<div class="navgroup" data-group="reports"><button class="navgroup-head" onclick="toggleNavGroup('reports')"><span>▥ রিপোর্ট ও সেটিংস</span><span class="arrow">›</span></button><div class="subnav">
+<button data-page="reports"><span>▥</span> মাসিক রিপোর্ট</button>
 <button data-page="backup"><span>⇧</span> ডেটা ব্যাকআপ</button>
+</div></div>
 </nav>
 <div class="sidefoot">DKM MIS • Version 1.0<br>Batnatoli, Manikchari</div>
 </aside>
@@ -77,7 +83,8 @@ function dateBN(d){try{return new Date(d+'T00:00:00').toLocaleDateString('bn-BD'
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
 function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
-function go(p){page=p;document.getElementById('sidebar').classList.remove('open');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
+function toggleNavGroup(g){document.querySelector(`[data-group=\"${g}\"]`)?.classList.toggle('open')}
+function go(p){page=p;document.getElementById('sidebar').classList.remove('open');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));let group=p==='students'||p==='classes'||p==='attendance'||p==='fees'?'students':p==='teachers'||p==='salary'?'staff':p==='reports'||p==='backup'?'reports':'';if(group)document.querySelector(`[data-group=\"${group}\"]`)?.classList.add('open');render()}
 document.getElementById('todayText').textContent=new Date().toLocaleDateString('bn-BD',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 function render(){let title={dashboard:'ড্যাশবোর্ড',students:'শিক্ষার্থী ব্যবস্থাপনা',attendance:'দৈনিক হাজিরা',fees:'শিক্ষার্থীদের মাসিক ফি',teachers:'শিক্ষক ও কর্মচারী',salary:'শিক্ষক-কর্মচারী বেতন',classes:'শ্রেণি ব্যবস্থাপনা',reports:'রিপোর্ট',backup:'ডেটা ব্যাকআপ'}[page]||'DKM MIS';document.getElementById('pageTitle').textContent=title;let v=document.getElementById('view');if(page==='dashboard')v.innerHTML=dashboard();else if(page==='students')v.innerHTML=studentsPage();else if(page==='attendance')v.innerHTML=attendancePage();else if(page==='fees')v.innerHTML=feesPage();else if(page==='teachers')v.innerHTML=teachersPage();else if(page==='salary')v.innerHTML=salaryPage();else if(page==='classes')v.innerHTML=classesPage();else if(page==='reports')v.innerHTML=reportsPage();else if(page==='backup')v.innerHTML=backupPage();bindPageEvents()}
 function dashboard(){let stu=db.students.length,teach=db.teachers.length,paid=db.fees.filter(x=>x.month===monthNow()).reduce((a,x)=>a+Number(x.amount),0),due=db.students.reduce((sum,s)=>sum+Math.max(0,Number(s.monthlyFee||0)-db.fees.filter(f=>f.studentId===s.id&&f.month===monthNow()).reduce((a,f)=>a+Number(f.amount),0)),0);let att=db.attendance[today()]||{};let present=Object.values(att).filter(x=>x==='P').length;let countClass=c=>db.students.filter(s=>s.className===c).length;

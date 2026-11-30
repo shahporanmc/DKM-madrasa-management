@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>মাদ্রাসা অ্যাপ - ড্যাশবোর্ড</title>
+    <title>ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা অ্যাপ</title>
     <style>
         * {
             margin: 0;
@@ -14,63 +14,195 @@
         body {
             background-color: #f0f4f3;
             color: #333;
+            padding-bottom: 80px;
         }
         /* হেডার অংশ */
         header {
-            background-color: #0d6e43;
+            background: linear-gradient(135deg, #0d6e43, #084c2e);
             color: white;
             padding: 20px 15px;
             text-align: center;
-            border-bottom-left-radius: 20px;
-            border-bottom-right-radius: 20px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-bottom-left-radius: 22px;
+            border-bottom-right-radius: 22px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
         header h1 {
-            font-size: 22px;
+            font-size: 19px;
+            line-height: 1.4;
             margin-bottom: 5px;
         }
         header p {
-            font-size: 13px;
+            font-size: 12px;
             opacity: 0.9;
+        }
+        /* ব্যাক বাটন বার (সাব-পেজের জন্য) */
+        .top-bar {
+            display: none;
+            background: #e2ede8;
+            padding: 10px 15px;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #cce0d7;
+        }
+        .back-btn {
+            background: #0d6e43;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .page-title {
+            font-weight: bold;
+            color: #0d6e43;
+            font-size: 16px;
         }
         /* নোটিশ ব্যানার */
         .notice-bar {
             background-color: #fff3cd;
             color: #856404;
-            padding: 10px 15px;
+            padding: 12px 15px;
             margin: 15px;
-            border-radius: 8px;
+            border-radius: 10px;
             border-left: 5px solid #ffc107;
             font-size: 14px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
         /* অ্যাপ মেনু গ্রিড */
         .menu-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
+            gap: 14px;
             padding: 0 15px;
-            margin-bottom: 80px;
         }
         .menu-card {
             background: white;
             padding: 20px 10px;
-            border-radius: 12px;
+            border-radius: 14px;
             text-align: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
             text-decoration: none;
             color: #0d6e43;
-            transition: transform 0.2s;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: 1px solid #e8f0ec;
         }
         .menu-card:active {
-            transform: scale(0.96);
+            transform: scale(0.95);
+            background-color: #f4fbf8;
         }
         .menu-icon {
             font-size: 32px;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
         .menu-title {
             font-size: 15px;
             font-weight: bold;
+        }
+        /* পেজ কন্টেইনার (সব সাব-পেজের জন্য) */
+        .page-section {
+            display: none;
+            padding: 15px;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* কার্ড ও ফরম স্টাইল */
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+        .card h3 {
+            color: #0d6e43;
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+        .card p {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #555;
+        }
+        .badge {
+            display: inline-block;
+            background: #e6f4ed;
+            color: #0d6e43;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+        /* টেবিল স্টাইল */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #0d6e43;
+            color: white;
+        }
+        /* ইনপুট ও বাটন */
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .btn-primary {
+            width: 100%;
+            background: #0d6e43;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-primary:active {
+            background: #094d2f;
+        }
+        .copy-btn {
+            background: #ffc107;
+            color: #000;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-left: 8px;
         }
         /* নিচের নেভিগেশন বার */
         .bottom-nav {
@@ -81,15 +213,25 @@
             display: flex;
             justify-content: space-around;
             padding: 10px 0;
-            box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+            z-index: 100;
         }
-        .bottom-nav a {
-            text-decoration: none;
-            color: #555;
-            font-size: 13px;
+        .bottom-nav button {
+            background: none;
+            border: none;
+            color: #666;
+            font-size: 12px;
             text-align: center;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
-        .bottom-nav a.active {
+        .bottom-nav button span {
+            font-size: 18px;
+            margin-bottom: 2px;
+        }
+        .bottom-nav button.active {
             color: #0d6e43;
             font-weight: bold;
         }
@@ -99,57 +241,80 @@
 
     <!-- হেডার -->
     <header>
-        <h1>ঢাকাইয়া শিবির- ক্বেরাতুল কুরআন - মাদ্রাসা হেফজখানা ও - এতিমখানা  মাদ্রাসা </h1>
-        <p>স্থাপিত: ২০০০ ইং | ঢাকাইয়া শিবির, বাটনাতলী,  মানিকছড়ি । </p>
+        <h1>ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা, হেফজখানা ও এতিমখানা</h1>
+        <p>স্থাপিত: ২০০০ ইং | ঢাকাইয়া শিবির, বাটনাতলী, মানিকছড়ি।</p>
     </header>
 
-    <!-- জরুরি নোটিশ -->
-    <div class="notice-bar">
-        <strong>জরুরি নোটিশ:</strong> আগামী ১০/১২/২৬ইং মাদ্রাসার বার্ষিক ওয়াজ মাহফিল   </div>
-
-    <!-- মূল ফিচারসমূহ -->
-    <div class="menu-grid">
-        <a href="#notice" class="menu-card">
-            <div class="menu-icon">📢</div>
-            <div class="menu-title">নোটিশ বোর্ড</div>
-        </a>
-        <a href="#routine" class="menu-card">
-            <div class="menu-icon">📅</div>
-            <div class="menu-title">ক্লাস রুটিন</div>
-        </a>
-        <a href="#result" class="menu-card">
-            <div class="menu-icon">📊</div>
-            <div class="menu-title">পরীক্ষার ফলাফল</div>
-        </a>
-        <a href="#admission" class="menu-card">
-            <div class="menu-icon">📝</div>
-            <div class="menu-title">অনলাইন ভর্তি</div>
-        </a>
-        <a href="#teachers" class="menu-card">
-            <div class="menu-icon">👨‍🏫</div>
-            <div class="menu-title">শিক্ষকবৃন্দ</div>
-        </a>
-        <a href="#donation" class="menu-card">
-            <div class="menu-icon">🤝</div>
-            <div class="menu-title">সদকা ও অনুদান</div>
-        </a>
-        <a href="#library" class="menu-card">
-            <div class="menu-icon">📚</div>
-            <div class="menu-title">ইসলামিক লাইব্রেরি</div>
-        </a>
-        <a href="#contact" class="menu-card">
-            <div class="menu-icon">📞</div>
-            <div class="menu-title">যোগাযোগ</div>
-        </a>
+    <!-- সাব-পেজ ব্যাক বাটন বার -->
+    <div class="top-bar" id="topBar">
+        <button class="back-btn" onclick="openPage('home', 'হোম')">← ফিরে যান</button>
+        <span class="page-title" id="currentPageTitle">মেনু</span>
     </div>
 
-    <!-- বটম নেভিগেশন -->
-    <nav class="bottom-nav">
-        <a href="#home" class="active">হোম</a>
-        <a href="#student">ছাত্র লগইন</a>
-        <a href="#gallery">গ্যালারি</a>
-        <a href="#about">পরিচিতি</a>
-    </nav>
+    <!-- ১. হোম পেজ -->
+    <div id="home" class="page-section active" style="padding: 0;">
+        <div class="notice-bar">
+            <strong>📢 জরুরি নোটিশ:</strong> আগামী ১০শে ডিসেম্বর বার্ষিক ওয়াজ মাহফিল অনুষ্ঠিত হবে। সকলের উপস্থিতি কাম্য।
+        </div>
 
-</body>
-</html>
+        <div class="menu-grid">
+            <div class="menu-card" onclick="openPage('notice', 'নোটিশ বোর্ড')">
+                <div class="menu-icon">📢</div>
+                <div class="menu-title">নোটিশ বোর্ড</div>
+            </div>
+            <div class="menu-card" onclick="openPage('routine', 'ক্লাস রুটিন')">
+                <div class="menu-icon">📅</div>
+                <div class="menu-title">ক্লাস রুটিন</div>
+            </div>
+            <div class="menu-card" onclick="openPage('result', 'পরীক্ষার ফলাফল')">
+                <div class="menu-icon">📊</div>
+                <div class="menu-title">পরীক্ষার ফলাফল</div>
+            </div>
+            <div class="menu-card" onclick="openPage('admission', 'অনলাইন ভর্তি')">
+                <div class="menu-icon">📝</div>
+                <div class="menu-title">অনলাইন ভর্তি</div>
+            </div>
+            <div class="menu-card" onclick="openPage('teachers', 'শিক্ষকবৃন্দ')">
+                <div class="menu-icon">👨‍🏫</div>
+                <div class="menu-title">শিক্ষকবৃন্দ</div>
+            </div>
+            <div class="menu-card" onclick="openPage('donation', 'সদকা ও অনুদান')">
+                <div class="menu-icon">🤝</div>
+                <div class="menu-title">সদকা ও অনুদান</div>
+            </div>
+            <div class="menu-card" onclick="openPage('library', 'ইসলামিক লাইব্রেরি')">
+                <div class="menu-icon">📚</div>
+                <div class="menu-title">ইসলামিক লাইব্রেরি</div>
+            </div>
+            <div class="menu-card" onclick="openPage('contact', 'যোগাযোগ')">
+                <div class="menu-icon">📞</div>
+                <div class="menu-title">যোগাযোগ</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ২. নোটিশ বোর্ড পেজ -->
+    <div id="notice" class="page-section">
+        <div class="card">
+            <span class="badge">০১ ডিসেম্বর, ২০২৬</span>
+            <h3>বার্ষিক ওয়াজ ও দোয়া মাহফিল</h3>
+            <p>আগামী ১০ই ডিসেম্বর বাদ আসর মাদ্রাসা ময়দানে বার্ষিক ওয়াজ মাহফিল অনুষ্ঠিত হবে।</p>
+        </div>
+        <div class="card">
+            <span class="badge">২৫ নভেম্বর, ২০২৬</span>
+            <h3>নতুন শিক্ষাবর্ষে ভর্তি বিজ্ঞপ্তি</h3>
+            <p>নূরানী, নাজেরা ও হেফজ বিভাগে সীমিত আসনে ছাত্র ভর্তি চলছে।</p>
+        </div>
+    </div>
+
+    <!-- ৩. ক্লাস রুটিন পেজ -->
+    <div id="routine" class="page-section">
+        <div class="card">
+            <h3>দৈনিক ক্লাস ও আমলের সময়সূচি</h3>
+            <table>
+                <tr>
+                    <th>সময়</th>
+                    <th>বিভাগ / বিষয়</th>
+                </tr>
+                <tr>
+                    <td>ফজরের পর</td>

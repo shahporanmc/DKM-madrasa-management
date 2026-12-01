@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#164b37">
+<title>ভর্তি আবেদন | ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#164b37;--green2:#226447;--gold:#c6a45c;--ink:#24382d;--muted:#66766b;--line:#e2e9e3;--soft:#f5f8f5;--red:#b74436}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f3;color:var(--ink);font-family:"Noto Sans Bengali",sans-serif;line-height:1.75}
+.wrap{width:min(880px,calc(100% - 24px));margin:22px auto 40px}
+.hero{background:linear-gradient(135deg,#103c2c,#1d6043);color:#fff;border-radius:20px;padding:30px 22px;text-align:center;position:relative;overflow:hidden;box-shadow:0 12px 28px rgba(22,75,55,.12)}
+.hero:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;border:1px solid rgba(226,202,145,.18);right:-90px;top:-95px;box-shadow:0 0 0 25px rgba(226,202,145,.035),0 0 0 55px rgba(226,202,145,.025}
+.seal{width:56px;height:56px;margin:0 auto 10px;border:1px solid rgba(218,194,127,.65);border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.09);font-size:27px}
+.hero .small{margin:0;color:#dfd0a2;font-size:13px}
+.hero h1{font-size:clamp(22px,4vw,30px);line-height:1.6;margin:5px 0;font-weight:700}
+.hero .desc{margin:4px auto 0;max-width:620px;color:#e8f0eb;font-size:13px}
+.fee-pill{display:inline-flex;margin-top:16px;background:#d8bd78;color:#163e2e;border-radius:30px;padding:7px 16px;font-weight:700;font-size:14px}
+.progress{margin:18px 0 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.progress-row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:#53665a}
+.progressbar{height:6px;border-radius:9px;background:#e8eee9;margin-top:9px;overflow:hidden}
+.progressbar span{display:block;width:0;height:100%;background:var(--green2);transition:width .2s}
+.section{background:#fff;border:1px solid var(--line);border-radius:17px;margin-top:15px;padding:20px;box-shadow:0 3px 13px rgba(20,50,32,.025)}
+.section-head{display:flex;align-items:center;gap:11px;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid #edf1ed}
+.section-icon{width:40px;height:40px;border-radius:12px;background:#eaf2ec;display:grid;place-items:center;font-size:20px}
+.section-head h2{margin:0;font-size:17px;color:var(--green);font-weight:700}
+.section-head p{margin:1px 0 0;color:var(--muted);font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:#344d3d}
+.req{color:var(--red)}
+input,select,textarea{font-family:inherit;font-size:14px;width:100%;border:1px solid #dce5de;border-radius:10px;background:#fff;padding:11px 12px;color:#263a30;outline:none;transition:border .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:#5b9875;box-shadow:0 0 0 3px rgba(37,105,70,.09)}
+textarea{min-height:92px;resize:vertical}
+.hint{font-size:11px;color:#718075;margin:5px 0 0}
+.upload{border:1px dashed #c9d8cd;background:#f8fbf8;border-radius:12px;padding:13px}
+.upload input{padding:8px;border:0;background:transparent}
+.preview{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}
+.preview img{width:72px;height:72px;object-fit:cover;border:1px solid #dce6df;border-radius:9px;background:#fff}
+.preview .filename{font-size:12px;align-self:center;color:#4d6254;overflow-wrap:anywhere}
+.payment-box{border:1px solid #e4ebdf;border-radius:13px;background:#f8faf7;padding:15px}
+.payment-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.amount{font-size:24px;font-weight:700;color:var(--green)}
+.pay-number{font-size:18px;font-weight:700;letter-spacing:.4px}
+.copy-btn{border:1px solid #cbd9ce;border-radius:8px;padding:8px 11px;background:#fff;color:var(--green);font-family:inherit;font-weight:600;cursor:pointer}
+.payment-note{font-size:12px;color:#5e7163;margin:10px 0 0}
+.methods{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.method{display:flex;gap:7px;align-items:center;border:1px solid #dce5de;border-radius:9px;padding:9px 12px;font-size:13px;background:#fff}
+.method input{width:auto;margin:0;accent-color:var(--green)}
+.notice{background:#fff8e8;border:1px solid #f0dfb8;color:#6c5728;border-radius:11px;padding:12px;font-size:12px;line-height:1.75;margin-top:12px}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#526458}
+.checkline input{width:auto;margin-top:5px;accent-color:var(--green)}
+.submit-row{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.submit{flex:1;min-width:190px;border:0;border-radius:11px;background:var(--green);color:#fff;padding:13px 16px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.submit:hover{background:#103d2d}
+.reset{border:1px solid #dce5de;background:#fff;color:#4b6152;border-radius:11px;padding:12px 16px;font-family:inherit;font-weight:600;cursor:pointer}
+.status{display:none;margin-top:16px;padding:15px;border-radius:12px;border:1px solid #d4e4d7;background:#edf6ef;color:#24563a}
+.status.show{display:block}
+.status h3{margin:0 0 7px;font-size:16px}
+.status p{font-size:13px;margin:4px 0}
+.footer{text-align:center;color:#6c7b70;font-size:12px;padding:20px 10px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#173f2e;color:#fff;border-radius:10px;padding:10px 16px;font-size:13px;transition:.2s;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:620px){.wrap{width:calc(100% - 18px);margin:10px auto 26px}.hero{padding:25px 15px;border-radius:16px}.section{padding:16px;border-radius:14px}.grid{grid-template-columns:1fr;gap:12px}.field.full{grid-column:auto}.section-head h2{font-size:16px}.submit-row{flex-direction:column}.reset{width:100%}}
+@media print{body{background:#fff}.wrap{width:100%;margin:0}.hero,.section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="seal" aria-hidden="true">🕌</div>
+    <p class="small">অনলাইন ভর্তি আবেদন</p>
+    <h1>ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা</h1>
+    <p class="desc">হেফজখানা ও এতিমখানা · বাটনাতলী, মানিকছড়ি, খাগড়াছড়ি</p>
+    <div class="fee-pill">ভর্তি আবেদন ফি · ১০০ টাকা</div>
+  </header>
+
+  <div class="progress" aria-label="ফর্ম পূরণের অগ্রগতি">
+    <div class="progress-row"><span>আবেদন ফর্ম পূরণের অগ্রগতি</span><strong id="progressText">0%</strong></div>
+    <div class="progressbar"><span id="progressBar"></span></div>
+  </div>
+
+  <form id="admissionForm">
+    <section class="section">
+      <div class="section-head"><div class="section-icon">👨‍🎓</div><div><h2>শিক্ষার্থীর তথ্য</h2><p>যে শিক্ষার্থী ভর্তি হতে ইচ্ছুক তার তথ্য দিন</p></div></div>
+      <div class="grid">
+        <div class="field"><label for="studentName">শিক্ষার্থীর পূর্ণ নাম <span class="req">*</span></label><input id="studentName" name="studentName" required placeholder="বাংলায় পূর্ণ নাম"></div>
+        <div class="field"><label for="birthDate">জন্ম তারিখ <span class="req">*</span></label><input type="date" id="birthDate" name="birthDate" required></div>
+        <div class="field"><label for="gender">লিঙ্গ <span class="req">*</span></label><select id="gender" name="gender" required><option value="">নির্বাচন করুন</option><option>ছেলে</option><option>মেয়ে</option></select></div>
+        <div class="field"><label for="department">ভর্তির বিভাগ / শ্রেণি <span class="req">*</span></label><select id="department" name="department" required><option value="">বিভাগ নির্বাচন করুন</option><option>নার্সারি</option><option>১ম শ্রেণি</option><option>২য় শ্রেণি</option><option>৩য় শ্রেণি</option><option>৪র্থ শ্রেণি</option><option>নূরানি</option><option>নাজেরা</option><option>হিফজুল কুরআন</option><option>অন্যান্য</option></select></div>
+        <div class="field"><label for="previousSchool">পূর্ববর্তী শিক্ষা প্রতিষ্ঠান</label><input id="previousSchool" name="previousSchool" placeholder="যদি থাকে"></div>
+        <div class="field"><label for="residence">আবাসিক ব্যবস্থা <span class="req">*</span></label><select id="residence" name="residence" required><option value="">নির্বাচন করুন</option><option>আবাসিক</option><option>অনাবাসিক</option><option>ডে-কেয়ার / অন্যান্য</option></select></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div class="section-icon">👪</div><div><h2>অভিভাবকের তথ্য</h2><p>যোগাযোগের জন্য সঠিক তথ্য প্রদান করুন</p></div></div>
+      <div class="grid">
+        <div class="field"><label for="fatherName">পিতার নাম <span class="req">*</span></label><input id="fatherName" name="fatherName" required></div>
+        <div class="field"><label for="motherName">মাতার নাম <span class="req">*</span></label><input id="motherName" name="motherName" required></div>
+        <div class="field"><label for="guardianName">অভিভাবকের নাম (প্রযোজ্য হলে)</label><input id="guardianName" name="guardianName" placeholder="পিতা/মাতা ছাড়া অন্য অভিভাবক"></div>
+        <div class="field"><label for="guardianRelation">শিক্ষার্থীর সঙ্গে সম্পর্ক</label><input id="guardianRelation" name="guardianRelation" placeholder="যেমন: চাচা, দাদা"></div>
+        <div class="field"><label for="fatherPhone">পিতার মোবাইল নম্বর <span class="req">*</span></label><input id="fatherPhone" name="fatherPhone" type="tel" inputmode="tel" required placeholder="01XXXXXXXXX"></div>
+        <div class="field"><label for="motherPhone">মাতার মোবাইল নম্বর</label><input id="motherPhone" name="motherPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+        <div class="field"><label for="guardianPhone">অভিভাবকের মোবাইল নম্বর</label><input id="guardianPhone" name="guardianPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+        <div class="field"><label for="occupation">পিতা / অভিভাবকের পেশা</label><input id="occupation" name="occupation"></div>
+        <div class="field full"><label for="address">বর্তমান ঠিকানা <span class="req">*</span></label><textarea id="address" name="address" required placeholder="গ্রাম, ইউনিয়ন, উপজেলা, জেলা"></textarea></div>
+        <div class="field full"><label for="permanentAddress">স্থায়ী ঠিকানা (বর্তমান ঠিকানা থেকে আলাদা হলে)</label><textarea id="permanentAddress" name="permanentAddress" placeholder="স্থায়ী ঠিকানা লিখুন"></textarea></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div class="section-icon">🗂️</div><div><h2>প্রয়োজনীয় ছবি ও কাগজপত্র</h2><p>ছবি পরিষ্কার এবং লেখা পড়া যায় এমনভাবে আপলোড করুন</p></div></div>
+      <div class="grid">
+        <div class="field">
+          <label>শিক্ষার্থীর ১ কপি ছবি <span class="req">*</span></label>
+          <div class="upload"><input type="file" id="studentPhoto" name="studentPhoto" accept="image/*" required><div class="preview" id="studentPhotoPreview"></div><p class="hint">JPG, PNG বা WebP · সর্বোচ্চ ৫ MB</p></div>
+        </div>
+        <div class="field">
+          <label>জন্মনিবন্ধনের ছবি <span class="req">*</span></label>
+          <div class="upload"><input type="file" id="birthCert" name="birthCert" accept="image/*" required><div class="preview" id="birthCertPreview"></div><p class="hint">জন্মনিবন্ধনের তথ্য স্পষ্ট থাকতে হবে · সর্বোচ্চ ৫ MB</p></div>
+        </div>
+        <div class="field">
+          <label>মা অথবা বাবার NID-এর ছবি <span class="req">*</span></label>
+          <div class="upload"><input type="file" id="parentNid" name="parentNid" accept="image/*" required><div class="preview" id="parentNidPreview"></div><p class="hint">যেকোনো একজন অভিভাবকের পরিচয়পত্র · সর্বোচ্চ ৫ MB</p></div>
+        </div>
+        <div class="field">
+          <label>পরিচয়পত্রের পেছনের অংশ (ঐচ্ছিক)</label>
+          <div class="upload"><input type="file" id="nidBack" name="nidBack" accept="image/*"><div class="preview" id="nidBackPreview"></div><p class="hint">প্রয়োজন হলে পেছনের অংশও দিন · সর্বোচ্চ ৫ MB</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div class="section-icon">💳</div><div><h2>আবেদন ফি পরিশোধ</h2><p>আবেদন জমা দেওয়ার আগে ১০০ টাকা ফি প্রদান করুন</p></div></div>
+      <div class="payment-box">
+        <div class="payment-top">
+          <div><div class="hint">আবেদন ফি</div><div class="amount">৳ ১০০</div></div>
+          <div><div class="hint">পেমেন্ট নম্বর</div><div class="pay-number" id="paymentNumber">01629430718</div></div>
+          <button type="button" class="copy-btn" onclick="copyPaymentNumber()">নম্বর কপি করুন</button>
+        </div>
+        <p class="payment-note">এই নম্বরে নির্ধারিত মোবাইল ব্যাংকিং সেবার মাধ্যমে ১০০ টাকা পাঠান। টাকা পাঠানোর আগে নম্বর ও সেবার ধরন দায়িত্বপ্রাপ্ত ব্যক্তির সঙ্গে নিশ্চিত করুন।</p>
+        <div class="methods">
+          <label class="method"><input type="radio" name="paymentMethod" value="বিকাশ" required> বিকাশ</label>
+          <label class="method"><input type="radio" name="paymentMethod" value="নগদ"> নগদ</label>
+          <label class="method"><input type="radio" name="paymentMethod" value="রকেট"> রকেট</label>
+          <label class="method"><input type="radio" name="paymentMethod" value="অন্যান্য"> অন্যান্য</label>
+        </div>
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <div class="field"><label for="payerPhone">যে নম্বর থেকে টাকা পাঠানো হয়েছে <span class="req">*</span></label><input id="payerPhone" name="payerPhone" type="tel" inputmode="tel" required placeholder="01XXXXXXXXX"></div>
+        <div class="field"><label for="transactionId">ট্রানজেকশন আইডি (TrxID) <span class="req">*</span></label><input id="transactionId" name="transactionId" required placeholder="পেমেন্টের TrxID লিখুন"></div>
+        <div class="field full"><label>পেমেন্টের স্ক্রিনশট (ঐচ্ছিক)</label><div class="upload"><input type="file" id="paymentProof" name="paymentProof" accept="image/*"><div class="preview" id="paymentProofPreview"></div><p class="hint">পেমেন্ট নিশ্চিত করার সহায়ক প্রমাণ · সর্বোচ্চ ৫ MB</p></div></div>
+      </div>
+      <div class="notice"><strong>গুরুত্বপূর্ণ:</strong> এই HTML ফর্মে পেমেন্ট তথ্য নেওয়া হচ্ছে, কিন্তু এটি স্বয়ংক্রিয়ভাবে টাকা গ্রহণ বা TrxID যাচাই করে না। কর্তৃপক্ষ পেমেন্ট যাচাই করে আবেদন নিশ্চিত করবেন। অনলাইনে সত্যিকারের জমা ও ফাইল গ্রহণ চালু করতে নিরাপদ সার্ভার/Firebase সংযোগ প্রয়োজন।</div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div class="section-icon">☑️</div><div><h2>ঘোষণা ও সম্মতি</h2><p>আবেদন জমা দেওয়ার আগে নিশ্চিত করুন</p></div></div>
+      <label class="checkline"><input type="checkbox" id="consent" required><span>আমি নিশ্চিত করছি যে উপরে দেওয়া তথ্য সঠিক। ভর্তি কর্তৃপক্ষ প্রয়োজনে তথ্য ও কাগজপত্র যাচাই করতে পারবেন। <span class="req">*</span></span></label>
+      <div class="submit-row">
+        <button type="submit" class="submit">আবেদন যাচাই ও জমা দিন</button>
+        <button type="reset" class="reset">ফর্ম মুছুন</button>
+      </div>
+      <div class="status" id="submissionStatus" aria-live="polite">
+        <h3>ফর্মের তথ্য যাচাই সম্পন্ন হয়েছে</h3>
+        <p id="statusMessage"></p>
+        <p><strong>নোট:</strong> এই নমুনা ফর্মে তথ্য আপনার ডিভাইসের বাইরে পাঠানো হচ্ছে না। অনলাইন জমার ব্যবস্থা চালু করতে সার্ভার সংযুক্ত করতে হবে।</p>
+        <button type="button" class="copy-btn" onclick="downloadSummary()">আবেদনের সারাংশ ডাউনলোড</button>
+      </div>
+    </section>
+  </form>
+
+  <footer class="footer">ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা, হেফজখানা ও এতিমখানা<br>বাটনাতলী, মানিকছড়ি, খাগড়াছড়ি পার্বত্য জেলা</footer>
+</div>
+<div class="toast" id="toast">কপি হয়েছে</div>
+<script>
+const fileInputs = [
+  ['studentPhoto','studentPhotoPreview'],
+  ['birthCert','birthCertPreview'],
+  ['parentNid','parentNidPreview'],
+  ['nidBack','nidBackPreview'],
+  ['paymentProof','paymentProofPreview']
+];
+fileInputs.forEach(([inputId,previewId])=>{
+  const input=document.getElementById(inputId), preview=document.getElementById(previewId);
+  input.addEventListener('change',()=>{
+    preview.innerHTML='';
+    const file=input.files[0];
+    if(!file)return;
+    if(file.size>5*1024*1024){alert('ফাইল ৫ MB-এর বেশি। ছোট ফাইল নির্বাচন করুন।');input.value='';return;}
+    if(!file.type.startsWith('image/')){alert('ছবি ফাইল নির্বাচন করুন।');input.value='';return;}
+    if(file.type.startsWith('image/')){
+      const img=document.createElement('img');img.alt='আপলোড করা ছবির প্রিভিউ';
+      img.src=URL.createObjectURL(file);preview.appendChild(img);
+    }
+    const label=document.createElement('span');label.className='filename';label.textContent=file.name;preview.appendChild(label);
+  });
+});
+const form=document.getElementById('admissionForm');
+function updateProgress(){
+  const required=[...form.querySelectorAll('[required]')];
+  let filled=0;
+  required.forEach(el=>{
+    if(el.type==='checkbox'||el.type==='radio'){
+      if(el.type==='checkbox'){if(el.checked)filled++;}
+      else if(form.querySelector('input[name="'+el.name+'"]:checked'))filled++;
+    } else if(el.type==='file'){if(el.files.length)filled++;}
+    else if(el.value.trim())filled++;
+  });
+  const percent=Math.round(filled/required.length*100);
+  document.getElementById('progressText').textContent=percent+'%';
+  document.getElementById('progressBar').style.width=percent+'%';
+}
+form.addEventListener('input',updateProgress);
+form.addEventListener('change',updateProgress);
+form.addEventListener('reset',()=>setTimeout(()=>{fileInputs.forEach(([i,p])=>document.getElementById(p).innerHTML='');document.getElementById('submissionStatus').classList.remove('show');updateProgress();},0));
+function showToast(msg){
+ const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);
+}
+function copyPaymentNumber(){
+ const num='01629430718';
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(num).then(()=>showToast('পেমেন্ট নম্বর কপি হয়েছে')).catch(()=>fallbackCopy(num));
+ else fallbackCopy(num);
+}
+function fallbackCopy(num){
+ const t=document.createElement('textarea');t.value=num;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();
+ try{document.execCommand('copy');showToast('পেমেন্ট নম্বর কপি হয়েছে')}catch(e){alert('পেমেন্ট নম্বর: '+num)}
+ t.remove();
+}
+let lastSummary='';
+form.addEventListener('submit',function(e){
+ e.preventDefault();
+ if(!form.reportValidity())return;
+ const fd=new FormData(form);
+ const data={};
+ for(const [k,v] of fd.entries()){
+   if(v instanceof File){data[k]=v.name||'(ফাইল নির্বাচন করা হয়নি)';}
+   else data[k]=v;
+ }
+ data['আবেদন ফি']='১০০ টাকা';
+ data['পেমেন্ট নম্বর']='01629430718';
+ const names={
+ studentName:'শিক্ষার্থীর নাম',birthDate:'জন্ম তারিখ',gender:'লিঙ্গ',department:'বিভাগ/শ্রেণি',previousSchool:'পূর্ববর্তী প্রতিষ্ঠান',residence:'আবাসিক ব্যবস্থা',
+ fatherName:'পিতার নাম',motherName:'মাতার নাম',guardianName:'অভিভাবকের নাম',guardianRelation:'সম্পর্ক',fatherPhone:'পিতার ফোন',motherPhone:'মাতার ফোন',guardianPhone:'অভিভাবকের ফোন',occupation:'পেশা',address:'বর্তমান ঠিকানা',permanentAddress:'স্থায়ী ঠিকানা',
+ studentPhoto:'শিক্ষার্থীর ছবি',birthCert:'জন্মনিবন্ধন',parentNid:'অভিভাবকের NID',nidBack:'NID পেছনের অংশ',paymentMethod:'পেমেন্ট মাধ্যম',payerPhone:'পেমেন্টকারী নম্বর',transactionId:'TrxID',paymentProof:'পেমেন্ট স্ক্রিনশট'
+ };
+ let lines=['ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা — ভর্তি আবেদন সারাংশ',''];
+ Object.entries(names).forEach(([key,label])=>{if(data[key])lines.push(label+': '+data[key]);});
+ lines.push('আবেদন ফি: ১০০ টাকা','পেমেন্ট নম্বর: 01629430718');
+ lastSummary=lines.join('\n');
+ document.getElementById('statusMessage').textContent='আবেদনকারীর তথ্য ও প্রয়োজনীয় ফাইল নির্বাচন করা হয়েছে। সারাংশ ডাউনলোড করে অফিসে জমা/দেখাতে পারেন।';
+ document.getElementById('submissionStatus').classList.add('show');
+ document.getElementById('submissionStatus').scrollIntoView({behavior:'smooth',block:'center'});
+});
+function downloadSummary(){
+ if(!lastSummary){return}
+ const blob=new Blob([lastSummary],{type:'text/plain;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ভর্তি-আবেদন-সারাংশ.txt';a.click();URL.revokeObjectURL(a.href);
+}
+updateProgress();
+</script>
+</body>
+</html>

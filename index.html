@@ -1,54 +1,475 @@
-cd /home/claude && cat > patch.py <<'PYEOF'
-p='/mnt/user-data/outputs/madrasa-mis.html'
-s=open(p,encoding='utf8').read()
-def R(a,b):
+import pathlib
+
+p = pathlib.Path('/mnt/user-data/outputs/madrasa-mis.html')
+s = p.read_text(encoding='utf-8')
+
+
+def replace_once(old: str, new: str, label: str = '') -> None:
     global s
-    assert a in s, a[:60]
-    s=s.replace(a,b,1)
-# nav + dispatcher
-R("['not','📢','নোটিশ','ats'],","['exam','📝','পরীক্ষা','at'],['acc','📊','হিসাব','as'],['staff','👥','কর্মী','a'],['rtn','📅','রুটিন','ats'],['orp','🏠','এতিমখানা','at'],['lib','📚','লাইব্রেরি','ats'],['not','📢','নোটিশ','ats'],")
-R("set:vSet})[view]()}","set:vSet,exam:vExam,acc:()=>vCrud('acc'),staff:()=>vCrud('staff'),rtn:()=>vCrud('rtn'),orp:()=>vCrud('orp'),lib:()=>vCrud('lib')})[view]()}")
-# print css fix
-R("@media print{body>*:not(#rcpt){display:none!important}#rcpt{display:block!important;padding:20px;color:#000;background:#fff}body{padding:0}}","@media print{.nav,.top,.tbar,.btn,dialog{display:none!important}body{padding:0;background:#fff}body.rp #app{display:none!important}body.rp #rcpt{display:block!important;padding:20px;color:#000;background:#fff}}")
-R("setTimeout(()=>window.print(),150)}","doPrint()}")
-# student id fix + pending
-R("id:'DKQ'+String(db.students.length+1+Math.floor(Math.random()*0)).padStart(3,'0'),","id:nid(),pend:!me,")
-R("const ids=db.students.map(s=>s.id);if(new Set(ids).size<ids.length){db.students[db.students.length-1].id='DKQ'+Date.now().toString().slice(-5)}","")
-R("log('student save');save();dlg.close();toast('সংরক্ষিত হয়েছে');shell()}","log('student save');save();dlg.close();toast(me?'সংরক্ষিত হয়েছে':'নিবন্ধন সম্পন্ন, অনুমোদনের অপেক্ষায়');draw()}")
-R("পিতা: ${esc(s.father)}</small>","পিতা: ${esc(s.father)}${s.pend?' • ⏳ অপেক্ষমাণ':''}</small>")
-R("${me.role!='s'?`<button class=\"btn ghost sm\" onclick=\"stuForm('${s.id}')\">","${s.pend&&me.role=='a'?`<button class=\"btn sm\" onclick=\"appr('${s.id}')\">✔</button>`:''}${me.role!='s'?`<button class=\"btn ghost sm\" onclick=\"stuForm('${s.id}')\">")
-# login extras
-R("বদলান।</p></div></main>","বদলান।</p></div><div class=\"card\"><h3>🎓 ফলাফল দেখুন</h3><input id=\"rq\" placeholder=\"শিক্ষার্থী আইডি (যেমন DKQ001)\"><button class=\"btn gold\" style=\"width:100%\" onclick=\"pubRes()\">ফলাফল দেখুন</button><div id=\"ro\"></div></div><button class=\"btn ghost\" style=\"width:100%\" onclick=\"stuForm()\">📝 নতুন শিক্ষার্থী নিবন্ধন</button></main>")
-new=r"""
-const nid=()=>'DKQ'+String(Math.max(0,...db.students.map(s=>+s.id.slice(3)||0))+1).padStart(3,'0');
-function appr(id){db.students.find(s=>s.id==id).pend=false;log('approve '+id);save();shell()}
-function doPrint(){document.body.classList.add('rp');setTimeout(()=>{print();document.body.classList.remove('rp')},150)}
-const gr=m=>m>=80?'A+':m>=70?'A':m>=60?'A-':m>=50?'B':m>=33?'পাস':'অকৃতকার্য';
-const res=r=>r.some(e=>e.marks<33)?'অকৃতকার্য':gr(r.reduce((a,e)=>a+e.marks,0)/r.length);
-let xe='';
-function vExam(){db.exam=db.exam||[];const ex=[...new Set(db.exam.map(e=>e.name))];if(!ex.includes(xe))xe=ex[0]||'';const by={};db.exam.filter(e=>e.name==xe).forEach(e=>(by[e.sid]=by[e.sid]||[]).push(e));
-const L=Object.entries(by).map(([sid,r])=>({sid,r,t:r.reduce((a,e)=>a+e.marks,0)})).sort((a,b)=>b.t-a.t);
-$('#m').innerHTML=`<div class="tbar"><select onchange="xe=this.value;vExam()">${ex.map(e=>`<option ${e==xe?'selected':''}>${esc(e)}</option>`).join('')||'<option>—</option>'}</select><button class="btn gold" onclick="exForm()">➕ নম্বর</button></div><div class="card"><h3>🏆 মেধাতালিকা</h3>${L.map((o,i)=>`<div class="row"><b>${i+1}</b>${av(S(o.sid))}<div class="grow"><b>${esc(S(o.sid).name)}</b><small>মোট ${o.t} • ${res(o.r)}</small></div><button class="btn ghost sm" onclick="mk('${o.sid}',xe)">🖨️</button><button class="btn red sm" onclick="exDel('${o.sid}')">🗑️</button></div>`).join('')||'<small>কোনো ফলাফল নেই</small>'}</div>`}
-function exForm(){$('#dlg').innerHTML=`<h3>পরীক্ষার নম্বর</h3><label>শিক্ষার্থী</label><select id="e1">${db.students.filter(s=>!s.pend).map(s=>`<option value="${s.id}">${esc(s.name)} (${s.id})</option>`).join('')}</select><label>পরীক্ষার নাম</label><input id="e2" value="${esc(xe||'বার্ষিক '+today.slice(0,4))}"><label>বিষয়</label><input id="e3"><label>নম্বর (০-১০০)</label><input id="e4" type="number" min="0" max="100"><div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="exSave()">সংরক্ষণ</button><button class="btn ghost" onclick="dlg.close()">বাতিল</button></div>`;dlg.showModal()}
-function exSave(){const sid=$('#e1').value,n=$('#e2').value.trim(),sub=$('#e3').value.trim(),m=+$('#e4').value;if(!sid||!n||!sub||$('#e4').value===''||m<0||m>100)return toast('সব ঘর ঠিকভাবে পূরণ করুন');db.exam=db.exam.filter(e=>!(e.sid==sid&&e.name==n&&e.sub==sub));db.exam.push({sid,name:n,sub,marks:m});xe=n;log('exam save');save();dlg.close();shell()}
-function exDel(sid){if(confirm('এই শিক্ষার্থীর এই পরীক্ষার নম্বর মুছবেন?')){db.exam=db.exam.filter(e=>!(e.sid==sid&&e.name==xe));save();shell()}}
-function mk(sid,x){const s=S(sid),r=db.exam.filter(e=>e.sid==sid&&e.name==x);if(!r.length)return;$('#rcpt').innerHTML=`<div style="border:2px solid #000;padding:16px;max-width:520px;margin:auto"><img src="${LOGO}" style="display:block;margin:0 auto 6px;height:70px"><h2 style="text-align:center;margin:0">ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা</h2><p style="text-align:center">মার্কশিট — ${esc(x)}</p><p>নাম: ${esc(s.name)} (${s.id})<br>শ্রেণি: ${esc(s.cls)}</p><table border="1" cellpadding="6" style="width:100%;border-collapse:collapse"><tr><th>বিষয়</th><th>নম্বর</th><th>গ্রেড</th></tr>${r.map(e=>`<tr><td>${esc(e.sub)}</td><td>${e.marks}</td><td>${gr(e.marks)}</td></tr>`).join('')}</table><h3>মোট: ${r.reduce((a,e)=>a+e.marks,0)} • ফলাফল: ${res(r)}</h3></div>`;doPrint()}
-function pubRes(){const id=$('#rq').value.trim().toUpperCase(),s=db.students.find(x=>x.id==id&&!x.pend),ex=[...new Set((db.exam||[]).filter(e=>e.sid==id).map(e=>e.name))];$('#ro').innerHTML=s&&ex.length?ex.map(x=>{const r=db.exam.filter(e=>e.sid==id&&e.name==x);return`<p><b>${esc(s.name)}</b> — ${esc(x)}: মোট ${r.reduce((a,e)=>a+e.marks,0)}, ${res(r)}</p>`}).join(''):'<p>ফলাফল পাওয়া যায়নি</p>'}
-const DAY=['শনি','রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র'];
-const M={staff:{t:'শিক্ষক ও কর্মচারী',w:'a',f:[['name','নাম'],['post','পদবি'],['phone','মোবাইল','tel'],['sal','মাসিক বেতন (৳)','number']]},
-acc:{t:'আয়-ব্যয়, দান, সদকা ও যাকাত',w:'as',h:r=>`${r.type}: ৳${r.amt}`,f:[['type','ধরন',['আয়','ব্যয়']],['cat','খাত',['দান','সদকা','যাকাত','অনুদান','বেতন','খাবার','অন্যান্য']],['amt','টাকা','number'],['note','বিবরণ']]},
-rtn:{t:'ক্লাস রুটিন',w:'a',h:r=>`${r.day} • ${r.time}`,f:[['day','দিন',DAY],['time','সময়'],['sub','বিষয়'],['cls','শ্রেণি',CL]]},
-orp:{t:'এতিমখানা',w:'a',f:[['name','নাম'],['age','বয়স','number'],['guard','অভিভাবক/অবস্থা'],['phone','মোবাইল','tel']]},
-lib:{t:'লাইব্রেরি ও বই',w:'at',f:[['name','বইয়ের নাম'],['auth','লেখক'],['qty','সংখ্যা','number']]}};
-function vCrud(k){const m=M[k],l=(db[k]=db[k]||[]).filter(r=>!q||JSON.stringify(r).includes(q)),w=m.w.includes(me.role);let sm='';
-if(k=='acc'){const i=db.acc.filter(r=>r.type=='আয়').reduce((a,r)=>a+(+r.amt||0),0)+db.fees.reduce((a,f)=>a+f.amt,0),o=db.acc.filter(r=>r.type=='ব্যয়').reduce((a,r)=>a+(+r.amt||0),0);sm=`<div class="grid"><div class="stat c1"><p>মোট আয় (ফিসহ)</p><h2>৳${i}</h2></div><div class="stat c3"><p>মোট ব্যয়</p><h2>৳${o}</h2></div></div><div class="card" style="margin-top:12px"><b>ব্যালেন্স: ৳${i-o}</b></div>`}
-$('#m').innerHTML=sm+`<div class="tbar"><input placeholder="🔍 খুঁজুন" value="${esc(q)}" oninput="q=this.value;vCrud('${k}');document.querySelector('.tbar input').focus()">${w?`<button class="btn gold" onclick="cForm('${k}')">➕ নতুন</button>`:''}</div><div class="card"><h3>${m.t}</h3>${l.map(r=>`<div class="row"><div class="grow"><b>${esc(m.h?m.h(r):r[m.f[0][0]])}</b><small>${m.f.slice(m.h?0:1).map(f=>esc(r[f[0]])).join(' • ')}</small></div>${w?`<button class="btn ghost sm" onclick="cForm('${k}',${r.id})">✏️</button><button class="btn red sm" onclick="cDel('${k}',${r.id})">🗑️</button>`:''}</div>`).join('')||'<small>কিছু নেই</small>'}</div>`}
-function cForm(k,id){const m=M[k],r=(db[k]||[]).find(x=>x.id==id)||{};$('#dlg').innerHTML=`<h3>${m.t}</h3>${m.f.map((f,i)=>`<label>${f[1]}</label>${Array.isArray(f[2])?`<select id="c${i}">${f[2].map(o=>`<option ${o==r[f[0]]?'selected':''}>${o}</option>`).join('')}</select>`:`<input id="c${i}" type="${f[2]||'text'}" value="${esc(r[f[0]])}">`}`).join('')}<div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="cSave('${k}','${id||''}')">সংরক্ষণ</button><button class="btn ghost" onclick="dlg.close()">বাতিল</button></div>`;dlg.showModal()}
-function cSave(k,id){const m=M[k],o={};m.f.forEach((f,i)=>o[f[0]]=$('#c'+i).value.trim());if(!o[m.f[0][0]])return toast('প্রথম ঘরটি পূরণ করুন');db[k]=db[k]||[];if(id)Object.assign(db[k].find(x=>x.id==id),o);else db[k].push({id:Date.now(),d:today,...o});log(k+' save');save();dlg.close();shell()}
-function cDel(k,id){if(confirm('মুছে ফেলবেন?')){db[k]=db[k].filter(x=>x.id!=id);log(k+' del');save();shell()}}
+    assert old in s, f"Missing target block: {label or old[:60]}"
+    s = s.replace(old, new, 1)
+
+
+# 1. Navigation & View Dispatcher (avoid duplicate 'not' nav item)
+nav_target = "['not','📢','নোটিশ','ats'],"
+if "['exam','📝','পরীক্ষা','at']" not in s:
+    replace_once(
+        nav_target,
+        "['exam','📝','পরীক্ষা','at'],"
+        "['acc','📊','হিসাব','as'],"
+        "['staff','👥','কর্মী','a'],"
+        "['rtn','📅','রুটিন','ats'],"
+        "['orp','🏠','এতিমখানা','at'],"
+        "['lib','📚','লাইব্রেরি','ats'],"
+        "['not','📢','নোটিশ','ats'],",
+        "nav_items"
+    )
+
+replace_once(
+    "set:vSet})[view]()}",
+    "set:vSet,"
+    "exam:vExam,"
+    "acc:()=>vCrud('acc'),"
+    "staff:()=>vCrud('staff'),"
+    "rtn:()=>vCrud('rtn'),"
+    "orp:()=>vCrud('orp'),"
+    "lib:()=>vCrud('lib')"
+    "})[view]()}",
+    "view_dispatcher"
+)
+
+# 2. Color Palette & Print Styles
+theme_css = """
+:root{
+  --bg:#f8fafc;
+  --surface:#ffffff;
+  --ink:#0f172a;
+  --muted:#475569;
+  --line:#e2e8f0;
+  --pri:#0f5132;
+  --pri-ink:#ffffff;
+  --gold:#b45309;
+  --gold-soft:#fef3c7;
+  --ok:#15803d;
+  --ok-soft:#dcfce7;
+  --bad:#b91c1c;
+  --bad-soft:#fee2e2;
+}
+body{background:var(--bg);color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.btn{background:var(--pri);color:var(--pri-ink)}
+.btn.gold{background:var(--gold);color:#ffffff}
+.btn.red{background:var(--bad);color:#ffffff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.stat.c1{background:var(--ok-soft);color:var(--ink);border-left:4px solid var(--ok)}
+.stat.c3{background:var(--bad-soft);color:var(--ink);border-left:4px solid var(--bad)}
+.badge-pend{background:var(--gold-soft);color:var(--gold);padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}
 """
-R("\ninit();\n</script>",new+"\ninit();\n</script>")
-open(p,'w',encoding='utf8').write(s)
-print('ok',len(s))
-PYEOF
-python3 patch.py
+
+replace_once(
+    "@media print{body>*:not(#rcpt){display:none!important}#rcpt{display:block!important;padding:20px;color:#000;background:#fff}body{padding:0}}",
+    theme_css + "@media print{.nav,.top,.tbar,.btn,dialog{display:none!important}body{padding:0;background:#fff}body.rp #app{display:none!important}body.rp #rcpt{display:block!important;padding:20px;color:#000;background:#fff}}",
+    "print_and_theme_css"
+)
+
+replace_once("setTimeout(()=>window.print(),150)}", "doPrint()}", "print_trigger")
+
+# 3. Student ID Generation & Pending Approval Flow
+replace_once(
+    "id:'DKQ'+String(db.students.length+1+Math.floor(Math.random()*0)).padStart(3,'0'),",
+    "id:nid(),pend:!me,",
+    "student_id_init"
+)
+
+replace_once(
+    "const ids=db.students.map(s=>s.id);if(new Set(ids).size<ids.length){db.students[db.students.length-1].id='DKQ'+Date.now().toString().slice(-5)}",
+    "",
+    "remove_legacy_dup_fix"
+)
+
+replace_once(
+    "log('student save');save();dlg.close();toast('সংরক্ষিত হয়েছে');shell()}",
+    "log('student save');save();dlg.close();toast(me?'সংরক্ষিত হয়েছে':'নিবন্ধন সম্পন্ন, অনুমোদনের অপেক্ষায়');shell()}",
+    "student_save_toast"
+)
+
+replace_once(
+    "পিতা: ${esc(s.father)}</small>",
+    "পিতা: ${esc(s.father)}</small>${s.pend?'<span class=\"badge-pend\">⏳ অপেক্ষমাণ</span>':''}",
+    "student_pending_badge"
+)
+
+replace_once(
+    "${me.role!='s'?`<button class=\"btn ghost sm\" onclick=\"stuForm('${s.id}')\">",
+    "${s.pend&&me.role=='a'?`<button class=\"btn sm\" onclick=\"appr('${s.id}')\">✔ অনুমোদন</button>`:''}${me.role!='s'?`<button class=\"btn ghost sm\" onclick=\"stuForm('${s.id}')\">",
+    "student_approve_btn"
+)
+
+# 4. Public Result Lookup & New Student Registration on Login Screen
+login_extras = (
+    '<div class="card" style="margin-top:14px">'
+    '<h3>🎓 ফলাফল দেখুন</h3>'
+    '<input id="rq" placeholder="শিক্ষার্থী আইডি (যেমন DKQ001)">'
+    '<button class="btn gold" style="width:100%;margin-top:8px" onclick="pubRes()">ফলাফল দেখুন</button>'
+    '<div id="ro" style="margin-top:10px"></div>'
+    '</div>'
+    '<button class="btn ghost" style="width:100%;margin-top:10px" onclick="stuForm()">📝 নতুন শিক্ষার্থী নিবন্ধন</button>'
+    '</main>'
+)
+replace_once("বদলান।</p></div></main>", "বদলান।</p></div>" + login_extras, "login_extras")
+
+# 5. Modular Feature Functions (Approval, Print, Exam & Marksheet, CRUD Modules)
+feature_block = r"""
+const nid = () => {
+  const maxNum = Math.max(0, ...(db.students || []).map(s => parseInt(String(s.id || '').slice(3), 10) || 0));
+  return 'DKQ' + String(maxNum + 1).padStart(3, '0');
+};
+
+function appr(id) {
+  const st = (db.students || []).find(s => s.id === id);
+  if (!st) return;
+  st.pend = false;
+  log('approve ' + id);
+  save();
+  toast('শিক্ষার্থী অনুমোদিত হয়েছে');
+  shell();
+}
+
+function doPrint() {
+  document.body.classList.add('rp');
+  setTimeout(() => {
+    window.print();
+    document.body.classList.remove('rp');
+  }, 150);
+}
+
+const gr = m => m >= 80 ? 'A+' : m >= 70 ? 'A' : m >= 60 ? 'A-' : m >= 50 ? 'B' : m >= 33 ? 'পাস' : 'অকৃতকার্য';
+const res = r => !r.length ? '—' : (r.some(e => Number(e.marks) < 33) ? 'অকৃতকার্য' : gr(r.reduce((a, e) => a + Number(e.marks), 0) / r.length));
+
+let xe = '';
+
+function vExam() {
+  db.exam = db.exam || [];
+  const exams = [...new Set(db.exam.map(e => e.name))];
+  if (!exams.includes(xe)) xe = exams[0] || '';
+
+  const grouped = {};
+  db.exam.filter(e => e.name === xe).forEach(e => {
+    (grouped[e.sid] = grouped[e.sid] || []).push(e);
+  });
+
+  const ranked = Object.entries(grouped)
+    .map(([sid, r]) => ({
+      sid,
+      r,
+      t: r.reduce((a, e) => a + Number(e.marks || 0), 0)
+    }))
+    .sort((a, b) => b.t - a.t);
+
+  $('#m').innerHTML = `
+    <div class="tbar">
+      <select onchange="xe=this.value;vExam()">
+        ${exams.length ? exams.map(e => `<option value="${esc(e)}" ${e === xe ? 'selected' : ''}>${esc(e)}</option>`).join('') : '<option value="">পরীক্ষা নেই</option>'}
+      </select>
+      <button class="btn gold" onclick="exForm()">➕ নম্বর</button>
+    </div>
+    <div class="card">
+      <h3>🏆 মেধাতালিকা</h3>
+      ${ranked.length ? ranked.map((o, i) => {
+        const st = S(o.sid) || { name: o.sid, cls: '' };
+        return `
+          <div class="row">
+            <b>${i + 1}</b>
+            ${av(st)}
+            <div class="grow">
+              <b>${esc(st.name)}</b>
+              <small>মোট ${o.t} • ফলাফল: ${esc(res(o.r))}</small>
+            </div>
+            <button class="btn ghost sm" title="মার্কশিট প্রিন্ট" onclick="mk('${esc(o.sid)}', xe)">🖨️</button>
+            <button class="btn red sm" title="মুছুন" onclick="exDel('${esc(o.sid)}')">🗑️</button>
+          </div>
+        `;
+      }).join('') : '<small>কোনো ফলাফল পাওয়া যায়নি</small>'}
+    </div>
+  `;
+}
+
+function exForm() {
+  const activeStudents = (db.students || []).filter(s => !s.pend);
+  $('#dlg').innerHTML = `
+    <h3>পরীক্ষার নম্বর যুক্ত করুন</h3>
+    <label>শিক্ষার্থী</label>
+    <select id="e1">
+      ${activeStudents.map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.id)})</option>`).join('')}
+    </select>
+    <label>পরীক্ষার নাম</label>
+    <input id="e2" value="${esc(xe || ('বার্ষিক ' + today.slice(0, 4)))}">
+    <label>বিষয়</label>
+    <input id="e3" placeholder="যেমন: কুরআন মাজীদ / আরবি">
+    <label>নম্বর (০-১০০)</label>
+    <input id="e4" type="number" min="0" max="100">
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn" style="flex:1" onclick="exSave()">সংরক্ষণ</button>
+      <button class="btn ghost" onclick="dlg.close()">বাতিল</button>
+    </div>
+  `;
+  dlg.showModal();
+}
+
+function exSave() {
+  const sid = $('#e1').value;
+  const name = $('#e2').value.trim();
+  const sub = $('#e3').value.trim();
+  const rawMarks = $('#e4').value;
+  const marks = Number(rawMarks);
+
+  if (!sid || !name || !sub || rawMarks === '' || Number.isNaN(marks) || marks < 0 || marks > 100) {
+    return toast('সব ঘর সঠিকভাবে পূরণ করুন (০-১০০)');
+  }
+
+  db.exam = (db.exam || []).filter(e => !(e.sid === sid && e.name === name && e.sub === sub));
+  db.exam.push({ sid, name, sub, marks });
+  xe = name;
+  log('exam save');
+  save();
+  dlg.close();
+  toast('নম্বর সংরক্ষিত হয়েছে');
+  shell();
+}
+
+function exDel(sid) {
+  if (!confirm('এই শিক্ষার্থীর এই পরীক্ষার নম্বর মুছে ফেলবেন?')) return;
+  db.exam = (db.exam || []).filter(e => !(e.sid === sid && e.name === xe));
+  log('exam del');
+  save();
+  toast('নম্বর মুছে ফেলা হয়েছে');
+  shell();
+}
+
+function mk(sid, x) {
+  const s = S(sid);
+  const r = (db.exam || []).filter(e => e.sid === sid && e.name === x);
+  if (!s || !r.length) return toast('মার্কশিট তৈরির মতো তথ্য নেই');
+
+  const total = r.reduce((a, e) => a + Number(e.marks || 0), 0);
+  $('#rcpt').innerHTML = `
+    <div style="border:2px solid #0f172a;padding:18px;max-width:540px;margin:auto;font-family:sans-serif">
+      <img src="${LOGO}" style="display:block;margin:0 auto 8px;height:70px" alt="Logo">
+      <h2 style="text-align:center;margin:0;color:#0f5132">ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা</h2>
+      <p style="text-align:center;margin:4px 0 12px;font-weight:600">মার্কশিট — ${esc(x)}</p>
+      <p style="margin:0 0 12px">
+        <b>নাম:</b> ${esc(s.name)} (${esc(s.id)})<br>
+        <b>শ্রেণি:</b> ${esc(s.cls || '—')}
+      </p>
+      <table border="1" cellpadding="6" style="width:100%;border-collapse:collapse">
+        <thead>
+          <tr style="background:#f1f5f9">
+            <th align="left">বিষয়</th>
+            <th align="right">নম্বর</th>
+            <th align="center">গ্রেড</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${r.map(e => `
+            <tr>
+              <td>${esc(e.sub)}</td>
+              <td align="right">${Number(e.marks)}</td>
+              <td align="center">${esc(gr(Number(e.marks)))}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+      <h3 style="margin-top:14px">মোট নম্বর: ${total} • ফলাফল: ${esc(res(r))}</h3>
+    </div>
+  `;
+  doPrint();
+}
+
+function pubRes() {
+  const id = ($('#rq').value || '').trim().toUpperCase();
+  const s = (db.students || []).find(x => x.id === id && !x.pend);
+  const exams = [...new Set((db.exam || []).filter(e => e.sid === id).map(e => e.name))];
+
+  if (!s || !exams.length) {
+    $('#ro').innerHTML = '<p style="color:#b91c1c">ফলাফল পাওয়া যায়নি</p>';
+    return;
+  }
+
+  $('#ro').innerHTML = exams.map(x => {
+    const r = (db.exam || []).filter(e => e.sid === id && e.name === x);
+    const total = r.reduce((a, e) => a + Number(e.marks || 0), 0);
+    return `<p style="margin:6px 0"><b>${esc(s.name)}</b> — ${esc(x)}: মোট ${total}, <b>${esc(res(r))}</b></p>`;
+  }).join('');
+}
+
+const DAY = ['শনি', 'রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র'];
+
+const M = {
+  staff: {
+    t: 'শিক্ষক ও কর্মচারী',
+    w: 'a',
+    f: [
+      ['name', 'নাম'],
+      ['post', 'পদবি'],
+      ['phone', 'মোবাইল', 'tel'],
+      ['sal', 'মাসিক বেতন (৳)', 'number']
+    ]
+  },
+  acc: {
+    t: 'আয়-ব্যয়, দান, সদকা ও যাকাত',
+    w: 'as',
+    h: r => `${r.type}: ৳${Number(r.amt || 0)}`,
+    f: [
+      ['type', 'ধরন', ['আয়', 'ব্যয়']],
+      ['cat', 'খাত', ['দান', 'সদকা', 'যাকাত', 'অনুদান', 'বেতন', 'খাবার', 'অন্যান্য']],
+      ['amt', 'টাকা', 'number'],
+      ['note', 'বিবরণ']
+    ]
+  },
+  rtn: {
+    t: 'ক্লাস রুটিন',
+    w: 'a',
+    h: r => `${r.day} • ${r.time}`,
+    f: [
+      ['day', 'দিন', DAY],
+      ['time', 'সময়'],
+      ['sub', 'বিষয়'],
+      ['cls', 'শ্রেণি', CL]
+    ]
+  },
+  orp: {
+    t: 'এতিমখানা',
+    w: 'a',
+    f: [
+      ['name', 'নাম'],
+      ['age', 'বয়স', 'number'],
+      ['guard', 'অভিভাবক/অবস্থা'],
+      ['phone', 'মোবাইল', 'tel']
+    ]
+  },
+  lib: {
+    t: 'লাইব্রেরি ও বই',
+    w: 'at',
+    f: [
+      ['name', 'বইয়ের নাম'],
+      ['auth', 'লেখক'],
+      ['qty', 'সংখ্যা', 'number']
+    ]
+  }
+};
+
+function renderCrudRows(k) {
+  const m = M[k];
+  const query = (q || '').trim().toLowerCase();
+  const rows = (db[k] || []).filter(r => !query || JSON.stringify(r).toLowerCase().includes(query));
+  const canWrite = m.w.includes(me.role);
+
+  return rows.length ? rows.map(r => `
+    <div class="row">
+      <div class="grow">
+        <b>${esc(m.h ? m.h(r) : r[m.f[0][0]])}</b>
+        <small>${m.f.slice(m.h ? 0 : 1).map(f => esc(r[f[0]] || '')).filter(Boolean).join(' • ')}</small>
+      </div>
+      ${canWrite ? `
+        <button class="btn ghost sm" onclick="cForm('${k}', ${r.id})">✏️</button>
+        <button class="btn red sm" onclick="cDel('${k}', ${r.id})">🗑️</button>
+      ` : ''}
+    </div>
+  `).join('') : '<small>কোনো তথ্য পাওয়া যায়নি</small>';
+}
+
+function vCrud(k) {
+  const m = M[k];
+  db[k] = db[k] || [];
+  const canWrite = m.w.includes(me.role);
+  let summaryHtml = '';
+
+  if (k === 'acc') {
+    const accIncome = (db.acc || []).filter(r => r.type === 'আয়').reduce((a, r) => a + (Number(r.amt) || 0), 0);
+    const feeIncome = (db.fees || []).reduce((a, f) => a + (Number(f.amt) || 0), 0);
+    const totalIncome = accIncome + feeIncome;
+    const totalExpense = (db.acc || []).filter(r => r.type === 'ব্যয়').reduce((a, r) => a + (Number(r.amt) || 0), 0);
+    const balance = totalIncome - totalExpense;
+
+    summaryHtml = `
+      <div class="grid">
+        <div class="stat c1"><p>মোট আয় (ফিসহ)</p><h2>৳${totalIncome}</h2></div>
+        <div class="stat c3"><p>মোট ব্যয়</p><h2>৳${totalExpense}</h2></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <b>বর্তমান ব্যালেন্স: ৳${balance}</b>
+      </div>
+    `;
+  }
+
+  $('#m').innerHTML = `
+    ${summaryHtml}
+    <div class="tbar" style="margin-top:${summaryHtml ? '12px' : '0'}">
+      <input id="crud-q" placeholder="🔍 খুঁজুন" value="${esc(q)}" oninput="q=this.value;$('#crud-list').innerHTML=renderCrudRows('${k}')">
+      ${canWrite ? `<button class="btn gold" onclick="cForm('${k}')">➕ নতুন</button>` : ''}
+    </div>
+    <div class="card">
+      <h3>${esc(m.t)}</h3>
+      <div id="crud-list">${renderCrudRows(k)}</div>
+    </div>
+  `;
+}
+
+function cForm(k, id) {
+  const m = M[k];
+  const r = (db[k] || []).find(x => String(x.id) === String(id)) || {};
+
+  $('#dlg').innerHTML = `
+    <h3>${esc(m.t)}</h3>
+    ${m.f.map((f, i) => `
+      <label>${esc(f[1])}</label>
+      ${Array.isArray(f[2])
+        ? `<select id="c${i}">${f[2].map(o => `<option value="${esc(o)}" ${o === r[f[0]] ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+        : `<input id="c${i}" type="${esc(f[2] || 'text')}" value="${esc(r[f[0]] ?? '')}">`
+      }
+    `).join('')}
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn" style="flex:1" onclick="cSave('${k}', '${id ? esc(id) : ''}')">সংরক্ষণ</button>
+      <button class="btn ghost" onclick="dlg.close()">বাতিল</button>
+    </div>
+  `;
+  dlg.showModal();
+}
+
+function cSave(k, id) {
+  const m = M[k];
+  const item = {};
+  m.f.forEach((f, i) => {
+    item[f[0]] = $('#c' + i).value.trim();
+  });
+
+  if (!item[m.f[0][0]]) return toast('প্রথম ঘরটি পূরণ করুন');
+
+  db[k] = db[k] || [];
+  if (id) {
+    const existing = db[k].find(x => String(x.id) === String(id));
+    if (existing) Object.assign(existing, item);
+  } else {
+    db[k].push({ id: Date.now(), d: today, ...item });
+  }
+
+  log(k + ' save');
+  save();
+  dlg.close();
+  toast('সংরক্ষিত হয়েছে');
+  shell();
+}
+
+function cDel(k, id) {
+  if (!confirm('মুছে ফেলবেন?')) return;
+  db[k] = (db[k] || []).filter(x => String(x.id) !== String(id));
+  log(k + ' del');
+  save();
+  toast('মুছে ফেলা হয়েছে');
+  shell();
+}
+"""
+
+replace_once("\ninit();\n</script>", feature_block + "\ninit();\n</script>", "append_feature_block")
+p.write_text(s, encoding='utf-8')
+print("Successfully patched:", len(s), "bytes")

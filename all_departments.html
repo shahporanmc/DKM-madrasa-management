@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#104b38">
+<title>সকল বিভাগ | DKM Madrasa</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap');
+:root{--green:#104b38;--green2:#17634a;--gold:#c5a45b;--bg:#f3f7f5;--ink:#18362d;--muted:#6b8178;--line:#dce7e1;--white:#fff;--shadow:0 8px 26px rgba(16,75,56,.08}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Bengali',sans-serif}
+header{background:linear-gradient(135deg,#104b38,#1a6b50);color:white;padding:20px 16px 24px;border-bottom:4px solid var(--gold)}
+.head{max-width:1100px;margin:auto;display:flex;gap:14px;align-items:center}.logo{width:58px;height:58px;border:2px solid #d7bd7a;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--green);font-size:25px;flex-shrink:0}
+h1{font-size:clamp(20px,4vw,28px);margin:0;font-weight:800}.subtitle{font-size:13px;color:#d8e9e1;margin-top:4px}
+main{max-width:1100px;margin:20px auto;padding:0 14px 40px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.back{display:inline-flex;text-decoration:none;color:var(--green);font-weight:700;background:white;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.search{flex:1;min-width:200px;max-width:380px;border:1px solid var(--line);border-radius:12px;background:white;padding:12px 14px;font:inherit;outline:none}
+.search:focus,input:focus,select:focus{border-color:var(--green2);box-shadow:0 0 0 3px #17634a18}
+.intro{background:#e8f2ed;border:1px solid #d1e4d9;border-left:4px solid var(--gold);padding:14px 16px;border-radius:14px;margin-bottom:18px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow);transition:.18s}
+.card:hover{transform:translateY(-2px);border-color:#b9d3c5}
+.dept{cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.dept .emoji{font-size:30px;margin-bottom:8px}.dept h2{font-size:19px;margin:0 0 7px;color:var(--green)}.dept p{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.6}
+.stats{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}.count{font-weight:800;color:var(--green);background:#e8f2ed;padding:5px 10px;border-radius:20px}
+.panel{display:none;margin-top:18px}.panel.active{display:block}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.panel-head h2{margin:0;color:var(--green);font-size:21px}
+.btn{border:0;background:var(--green);color:white;border-radius:11px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}.btn.secondary{background:#e8f2ed;color:var(--green);border:1px solid var(--line)}.btn.danger{background:#b33c36}
+.table-wrap{overflow-x:auto;background:white;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:650px}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid var(--line);font-size:14px}th{background:#edf5f0;color:var(--green);font-weight:700}tr:last-child td{border-bottom:0}.empty{text-align:center;color:var(--muted);padding:30px}
+.actions{display:flex;gap:6px}.small{padding:6px 9px;font-size:12px;border-radius:8px}
+.modal{display:none;position:fixed;inset:0;background:#0b251db8;z-index:10;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.modalbox{background:white;border-radius:18px;padding:20px;width:min(100%,480px);max-height:90vh;overflow:auto}.modalbox h3{margin:0 0 15px;color:var(--green)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700}.field input,.field select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.note{margin-top:18px;color:var(--muted);font-size:12px;line-height:1.7;text-align:center}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:540px){.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel-head{align-items:flex-start}.card{padding:15px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="logo">🕌</div><div><h1>ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা</h1><div class="subtitle">হেফজখানা ও এতিমখানা • সকল বিভাগ</div></div></div></header>
+<main>
+<div class="topbar"><a class="back" href="index.html">← মূল পেজে ফিরুন</a><input class="search" id="search" placeholder="বিভাগ বা শিক্ষার্থীর নাম খুঁজুন…" oninput="renderDepartments()"></div>
+<div class="intro"><b>সকল বিভাগ</b><br>বিভাগ নির্বাচন করে শিক্ষার্থীদের তালিকা দেখুন। এই পেজে শিক্ষার্থী যোগ, সম্পাদনা ও মুছে ফেলা যাবে। ডেটা এই ডিভাইসের ব্রাউজারে সংরক্ষিত থাকবে।</div>
+<div class="grid" id="departments"></div>
+<section class="panel card" id="studentPanel">
+<div class="panel-head"><h2 id="panelTitle">শিক্ষার্থী তালিকা</h2><div><button class="btn secondary" onclick="closePanel()">বিভাগসমূহ</button> <button class="btn" onclick="openForm()">+ শিক্ষার্থী যোগ</button></div></div>
+<div class="table-wrap"><table><thead><tr><th>ক্রম</th><th>শিক্ষার্থীর নাম</th><th>রোল</th><th>অভিভাবক</th><th>মোবাইল</th><th>অ্যাকশন</th></tr></thead><tbody id="students"></tbody></table></div>
+<div class="note">শিক্ষার্থীর তথ্য স্থানীয় ব্রাউজারে সেভ হয়। অন্য মোবাইল/কম্পিউটারে নিজে থেকে যাবে না।</div>
+</section>
+</main>
+<footer>© ২০২৬ DKM Madrasa Management • সকল বিভাগ</footer>
+<div class="modal" id="modal"><div class="modalbox"><h3 id="formTitle">শিক্ষার্থী যোগ করুন</h3><form id="studentForm"><div class="formgrid">
+<div class="field full"><label>শিক্ষার্থীর নাম *</label><input name="name" required></div>
+<div class="field"><label>রোল</label><input name="roll"></div>
+<div class="field"><label>অভিভাবকের নাম</label><input name="guardian"></div>
+<div class="field"><label>মোবাইল নম্বর</label><input name="phone" inputmode="tel"></div>
+<div class="field"><label>ভর্তির বছর</label><input name="year" placeholder="২০২৬"></div>
+<div class="field full"><label>ঠিকানা</label><input name="address"></div>
+</div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeForm()">বাতিল</button><button class="btn" type="submit">সংরক্ষণ</button></div></form></div></div>
+<script>
+const departments=[
+ {id:'nursery',name:'নার্সারি',emoji:'🌱',desc:'প্রাথমিক প্রস্তুতি ও শিশুদের ভিত্তিমূলক শিক্ষা'},
+ {id:'class1',name:'১ম শ্রেণি',emoji:'📘',desc:'প্রথম শ্রেণির শিক্ষার্থীদের বিভাগ'},
+ {id:'class2',name:'২য় শ্রেণি',emoji:'📗',desc:'দ্বিতীয় শ্রেণির শিক্ষার্থীদের বিভাগ'},
+ {id:'class3',name:'৩য় শ্রেণি',emoji:'📙',desc:'তৃতীয় শ্রেণির শিক্ষার্থীদের বিভাগ'},
+ {id:'class4',name:'৪র্থ শ্রেণি',emoji:'📕',desc:'চতুর্থ শ্রেণির শিক্ষার্থীদের বিভাগ'},
+ {id:'hifz',name:'হেফজখানা',emoji:'📖',desc:'কুরআন হিফজ ও পুনরাবৃত্তির বিভাগ'}
+];
+const STORAGE='dkm_department_students_v1';
+let data=JSON.parse(localStorage.getItem(STORAGE)||'{}'),activeDept='',editingId=null;
+function save(){localStorage.setItem(STORAGE,JSON.stringify(data))}
+function list(id){return data[id]||[]}
+function renderDepartments(){
+ let q=document.getElementById('search').value.trim().toLowerCase();
+ document.getElementById('departments').innerHTML=departments.filter(d=>d.name.toLowerCase().includes(q)||d.desc.toLowerCase().includes(q)||list(d.id).some(s=>s.name.toLowerCase().includes(q))).map(d=>`<button class="card dept" onclick="openDepartment('${d.id}')"><div class="emoji">${d.emoji}</div><h2>${d.name}</h2><p>${d.desc}</p><div class="stats"><span>শিক্ষার্থী সংখ্যা</span><span class="count">${list(d.id).length} জন</span></div></button>`).join('');
+}
+function openDepartment(id){activeDept=id;document.getElementById('studentPanel').classList.add('active');document.getElementById('panelTitle').textContent=departments.find(d=>d.id===id).name+' • শিক্ষার্থী তালিকা';renderStudents();document.getElementById('studentPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+function closePanel(){document.getElementById('studentPanel').classList.remove('active');activeDept=''}
+function renderStudents(){
+ const arr=list(activeDept);const q=document.getElementById('search').value.trim().toLowerCase();
+ const filtered=arr.filter(s=>[s.name,s.roll,s.guardian,s.phone].join(' ').toLowerCase().includes(q));
+ document.getElementById('students').innerHTML=filtered.length?filtered.map((s,i)=>`<tr><td>${i+1}</td><td><b>${esc(s.name)}</b></td><td>${esc(s.roll||'—')}</td><td>${esc(s.guardian||'—')}</td><td>${esc(s.phone||'—')}</td><td><div class="actions"><button class="btn secondary small" onclick="editStudent('${s.id}')">সম্পাদনা</button><button class="btn danger small" onclick="deleteStudent('${s.id}')">মুছুন</button></div></td></tr>`).join(''):`<tr><td colspan="6" class="empty">এ বিভাগে শিক্ষার্থী নেই। “+ শিক্ষার্থী যোগ” বাটনে চাপ দিয়ে যোগ করুন।</td></tr>`;
+}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openForm(student=null){editingId=student?.id||null;document.getElementById('formTitle').textContent=student?'শিক্ষার্থীর তথ্য সম্পাদনা':'শিক্ষার্থী যোগ করুন';const f=document.getElementById('studentForm');f.reset();if(student)Object.keys(student).forEach(k=>{if(f.elements[k])f.elements[k].value=student[k]||''});document.getElementById('modal').classList.add('show')}
+function closeForm(){document.getElementById('modal').classList.remove('show')}
+function editStudent(id){const s=list(activeDept).find(x=>x.id===id);if(s)openForm(s)}
+function deleteStudent(id){if(!confirm('এই শিক্ষার্থীকে তালিকা থেকে মুছে ফেলবেন?'))return;data[activeDept]=list(activeDept).filter(s=>s.id!==id);save();renderStudents();renderDepartments()}
+document.getElementById('studentForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const student={id:editingId||('s'+Date.now()),name:f.elements.name.value.trim(),roll:f.elements.roll.value.trim(),guardian:f.elements.guardian.value.trim(),phone:f.elements.phone.value.trim(),year:f.elements.year.value.trim(),address:f.elements.address.value.trim()};if(!student.name)return;const arr=list(activeDept);if(editingId){const i=arr.findIndex(s=>s.id===editingId);if(i>=0)arr[i]=student}else arr.push(student);data[activeDept]=arr;save();closeForm();renderStudents();renderDepartments()});
+document.getElementById('search').addEventListener('input',()=>{if(activeDept)renderStudents()});
+renderDepartments();
+</script>
+</body>
+</html>

@@ -114,7 +114,7 @@ function openAdmission(){goPage('portal');switchAuth('register')}
 function switchAuth(mode){document.getElementById('loginForm').classList.toggle('hide',mode!=='login');document.getElementById('registerForm').classList.toggle('hide',mode!=='register');document.getElementById('loginTab').classList.toggle('active',mode==='login');document.getElementById('registerTab').classList.toggle('active',mode==='register');}
 function pickRole(el,role,sample){document.querySelectorAll('.role').forEach(x=>x.classList.remove('active'));el.classList.add('active');selectedRole=role;document.getElementById('loginIdLabel').textContent=role+' নম্বর (যেমন: '+sample+')';document.getElementById('loginId').placeholder='যেমন: '+sample;}
 async function hashPassword(value){if(window.crypto?.subtle){let data=new TextEncoder().encode(String(value)),digest=await crypto.subtle.digest('SHA-256',data);return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('')}return 'legacy:'+String(value)}async function verifyPassword(stored,value){if(!stored)return false;if(String(stored).startsWith('legacy:'))return stored.slice(7)===value;if(String(stored).length===64)return (await hashPassword(value))===stored;return stored===value}
-async function login(){let id=document.getElementById('loginId').value.trim(),pass=document.getElementById('loginPass').value;if(!id||!pass){alert('আইডি ও পাসওয়ার্ড লিখুন।');return}let students=JSON.parse(localStorage.getItem('dskm_students')||'[]'),teachers=JSON.parse(localStorage.getItem('dskm_teachers')||'[]');if(selectedRole==='শিক্ষার্থী'){let rec=students.find(x=>String(x.id).toLowerCase()===id.toLowerCase());if(!rec||!await verifyPassword(rec.passwordHash||rec.password,pass)){alert('শিক্ষার্থী আইডি অথবা পাসওয়ার্ড সঠিক নয়।');return}if(rec.password&&!rec.passwordHash){rec.passwordHash=await hashPassword(pass);delete rec.password;localStorage.setItem('dskm_students',JSON.stringify(students))}document.getElementById('authCard').classList.add('hide');['studentPanel','teacherPanel','adminPanel'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById('stuId').textContent=rec.id;document.getElementById('stuName').textContent=rec.name;setStudentProfile(rec);renderStudentStats(rec);document.getElementById('studentPanel').classList.remove('hide')}else if(selectedRole==='শিক্ষক / স্টাফ'){let rec=teachers.find(x=>String(x.id||x.mobile||'').toLowerCase()===id.toLowerCase());if(!rec||!await verifyPassword(rec.passwordHash||rec.password,pass)){alert('শিক্ষক আইডি অথবা পাসওয়ার্ড সঠিক নয়।');return}if(rec.password&&!rec.passwordHash){rec.passwordHash=await hashPassword(pass);delete rec.password;localStorage.setItem('dskm_teachers',JSON.stringify(teachers))}localStorage.setItem('dskm_current_teacher',rec.id||rec.mobile);document.getElementById('authCard').classList.add('hide');['studentPanel','teacherPanel','adminPanel'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById('teacherPanel').classList.remove('hide');document.getElementById('teacherName').value=rec.name||'';document.getElementById('teacherDesignation').value=rec.title||'';document.getElementById('teacherPhone').value=rec.mobile||'';document.getElementById('teacherDept').value=rec.dept||'';document.getElementById('teacherProfileName').textContent=rec.name||'শিক্ষক';if(rec.photo)document.getElementById('teacherPhoto').src=rec.photo}else{let adminHash=localStorage.getItem('dskm_admin_password_hash'),adminPass=localStorage.getItem('dskm_admin_password')||'DKM2000';if(id.toUpperCase()!=='ADMIN'||(adminHash?!await verifyPassword(adminHash,pass):pass!==adminPass)){alert('অ্যাডমিন আইডি অথবা পাসওয়ার্ড সঠিক নয়। প্রথমবারের ডিফল্ট পাসওয়ার্ড: DKM2000');return}if(!adminHash){localStorage.setItem('dskm_admin_password_hash',await hashPassword(pass));localStorage.removeItem('dskm_admin_password')}document.getElementById('authCard').classList.add('hide');['studentPanel','teacherPanel','adminPanel'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById('adminPanel').classList.remove('hide');renderAdminStats();renderAdmissionRows();renderStudentCards();renderTeachers();renderAdminResults()} }
+ 
 function logout(){document.getElementById('authCard').classList.remove('hide');['studentPanel','teacherPanel','adminPanel'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById('loginPass').value='';}
 async function registerStudent(){let name=document.getElementById('regName').value.trim(),father=document.getElementById('regFather').value.trim(),dept=document.getElementById('regDept').value,mob=document.getElementById('regMobile').value.trim(),pass=document.getElementById('regPass').value;if(!name||!mob||!pass){alert('নাম, মোবাইল নম্বর ও পাসওয়ার্ড পূরণ করুন।');return}if(pass.length<4){alert('পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের দিন।');return}let students=JSON.parse(localStorage.getItem('dskm_students')||'[]');if(students.some(x=>x.mob===mob)){alert('এই মোবাইল নম্বর দিয়ে আগে নিবন্ধন করা হয়েছে।');return}let photo=await readPhotoFile(document.getElementById('regPhoto')?.files?.[0]);let id='DSKM'+String(++studentCount).padStart(3,'0');let record={id,name,father,dept,mob,photo,passwordHash:await hashPassword(pass),createdAt:new Date().toISOString()};students.push(record);localStorage.setItem('dskm_students',JSON.stringify(students));syncStudentToDepartment(record);renderStudentCards();renderAdmissionRows();renderAdminStats();alert('নিবন্ধন সম্পন্ন হয়েছে। আপনার শিক্ষার্থী আইডি: '+id+'\nএটি লিখে রাখুন।');switchAuth('login');document.getElementById('loginId').value=id;document.getElementById('loginPass').value='';['regName','regFather','regMobile','regPass'].forEach(x=>document.getElementById(x).value='');document.getElementById('regPhoto').value='';document.getElementById('regPhotoPreview').classList.add('hide');}
 function escapeHTML(s){s=String(s??'');return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -123,7 +123,46 @@ function loadNotice(){let txt=localStorage.getItem('dskm_notice');if(txt){let h=
 function findResult(){let roll=document.getElementById('resRoll').value.trim().toLowerCase();if(!roll){alert('রোল বা আইডি লিখুন।');return}let dept=document.getElementById('resDept').value,records=results().filter(r=>(String(r.roll||'').toLowerCase()===roll||String(r.id||'').toLowerCase()===roll||String(r.name||'').toLowerCase()===roll)&&(!dept||r.dept===dept)),groups=resultGroups(records),out=document.getElementById('resOutput');out.classList.remove('hide');if(!groups.length){out.textContent='এই রোল / আইডির কোনো প্রকাশিত ফলাফল পাওয়া যায়নি।';return}out.innerHTML=groups.map(g=>`<strong>${escapeHTML(g.exam)} • ${escapeHTML(g.year)}</strong><br>নাম: ${escapeHTML(g.name)}<br>বিভাগ: ${escapeHTML(g.dept)}<br>মোট নম্বর: ${g.marks}/${g.full}<br>শতকরা: ${g.percent.toFixed(1)}%<br>গ্রেড: ${g.grade} • GPA: ${g.gpa}<br>ফলাফল: ${g.status}<br><b>বিষয়ভিত্তিক:</b><br>${g.subjects.map(r=>`${escapeHTML(r.subject)}: ${r.marks}/${r.full} (${r.grade}, ${r.status})`).join('<br>')}`).join('<hr>')}
 function copyNum(id){let val=document.getElementById(id).textContent; if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(val).then(()=>alert('নম্বর কপি হয়েছে: '+val)).catch(()=>alert('নম্বর: '+val))}else alert('নম্বর: '+val)}
 function saveTeacherEntry(){let id=document.getElementById('teachStudentId').value.trim(),note=document.getElementById('teachNote').value.trim(),att=document.getElementById('teachAttendance').value;if(!id){alert('শিক্ষার্থী আইডি লিখুন।');return}let rows=JSON.parse(localStorage.getItem('dskm_teacher_daily_v1')||'[]');rows.push({id:'T'+Date.now(),studentId:id,date:new Date().toISOString().slice(0,10),attendance:att,note,teacher:localStorage.getItem('dskm_current_teacher')||'শিক্ষক',createdAt:new Date().toISOString()});localStorage.setItem('dskm_teacher_daily_v1',JSON.stringify(rows));let box=document.getElementById('teacherSaved');box.classList.remove('hide');box.textContent='সংরক্ষিত: '+id+' | '+att+' | '+(note||'মন্তব্য নেই');alert('তথ্য সংরক্ষণ হয়েছে।')}
+async function login(){
+    let id=document.getElementById('loginId').value.trim(),pass=document.getElementById('loginPass').value;
+    if(!id||!pass){alert('আইডি ও পাসওয়ার্ড লিখুন।');return}
+    
+    // Firebase-এ ইমেইল দিয়ে লগইন করতে হয়, তাই আমরা ID এর শেষে @dkm.com যোগ করছি
+    // আপনি যদি সরাসরি ইমেইল লিখতে চান, তবে কন্ডিশনটা বাদ দিতে পারেন
+    let email = id.includes('@') ? id : id + '@dkm.com';
 
+    try {
+        // ১. Firebase Auth দিয়ে লগইন
+        const userCredential = await signInWithEmailAndPassword(window.firebaseAuth, email, pass);
+        const user = userCredential.user;
+
+        // ২. ডেটাবেস থেকে ইউজারের রোল চেক করা
+        const dbRef = window.firebaseRef(window.firebaseDb, 'users/' + user.uid);
+        const snapshot = await window.firebaseGet(dbRef);
+        
+        if (snapshot.exists()) {
+            let data = snapshot.val();
+            let role = data.role;
+
+            document.getElementById('authCard').classList.add('hide');
+            ['studentPanel','teacherPanel','adminPanel'].forEach(x=>document.getElementById(x).classList.add('hide'));
+
+            if (role === 'admin' || selectedRole === 'অ্যাডমিন') {
+                document.getElementById('adminPanel').classList.remove('hide');
+                renderAdminStats(); renderAdmissionRows(); renderStudentCards(); renderTeachers(); renderAdminResults();
+            } else if (role === 'teacher') {
+                document.getElementById('teacherPanel').classList.remove('hide');
+            } else {
+                document.getElementById('studentPanel').classList.remove('hide');
+            }
+            alert("লগইন সফল হয়েছে!");
+        } else {
+            alert("আপনার রোল ডেটাবেসে সেট করা নেই! Firebase Console-এ গিয়ে users/UID এ role: 'admin' সেট করুন।");
+        }
+    } catch (error) {
+        alert("লগইন ব্যর্থ! (ইমেইল/পাসওয়ার্ড ভুল অথবা Firebase Rules ব্লক করছে)\n\nError: " + error.message);
+    }
+}
 function readPhotoFile(file){return new Promise(resolve=>{if(!file){resolve('');return}if(!file.type.startsWith('image/')){alert('শুধু ছবির ফাইল নির্বাচন করুন।');resolve('');return}let reader=new FileReader();reader.onload=()=>{let img=new Image();img.onload=()=>{let max=900,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',.78))};img.onerror=()=>resolve('');img.src=reader.result};reader.onerror=()=>resolve('');reader.readAsDataURL(file)})}
 function previewImage(input,imgId){let f=input.files&&input.files[0];if(!f)return;if(f.size>2*1024*1024){alert('ছবির আকার ২ এমবির কম রাখুন।');input.value='';return}let img=document.getElementById(imgId);img.src=URL.createObjectURL(f);img.classList.remove('hide')}
 function setStudentProfile(rec){document.getElementById('stuProfileName').textContent=rec.name||'শিক্ষার্থী';document.getElementById('stuProfileDept').textContent=rec.dept||'বিভাগ উল্লেখ নেই';document.getElementById('profileStuId').textContent=rec.id||'—';document.getElementById('profileStuDept').textContent=rec.dept||'—';let im=document.getElementById('stuPhoto');if(rec.photo){im.src=rec.photo;im.classList.remove('photo-placeholder')}else{im.removeAttribute('src');im.classList.add('photo-placeholder');im.alt='ছবি যুক্ত করা হয়নি'}}
@@ -196,4 +235,33 @@ const db   = getDatabase(app);
 // টেস্ট: কনসোলে দেখাবে Firebase ঠিকমতো লোড হয়েছে কি না
 console.log("Firebase initialized:", app.name);
 </script><script src="//cdn.jsdelivr.net/npm/eruda"></script>
-<script>eruda.init();</script></html>
+<script>eruda.init();</script><script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+  import { getDatabase, ref, get, set, push } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBzXra5L39ZAd1cFS6BEfPr3Mq1oHCrv6k",
+    authDomain: "management-dkm-app.firebaseapp.com",
+    databaseURL: "https://management-dkm-app-default-rtdb.firebaseio.com",
+    projectId: "management-dkm-app",
+    storageBucket: "management-dkm-app.firebasestorage.app",
+    messagingSenderId: "330717789567",
+    appId: "1:330717789567:web:8e72e95dc9d3a9cf2fee4a"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getDatabase(app);
+
+  // গ্লোবালি এক্সেস করার জন্য window-এ সেভ করা হচ্ছে
+  window.firebaseAuth = auth;
+  window.firebaseDb = db;
+  window.firebaseRef = ref;
+  window.firebaseGet = get;
+  window.firebaseSet = set;
+  window.firebasePush = push;
+  window.signInWithEmailAndPassword = signInWithEmailAndPassword;
+
+  console.log("Firebase initialized and ready!");
+</script></html>

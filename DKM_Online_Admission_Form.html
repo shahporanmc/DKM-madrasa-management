@@ -2,317 +2,568 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#104b38">
-<title>ভর্তি আবেদন | ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা</title>
+<title>ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
 <style>
-:root{
-  --green:#104b38;
-  --green2:#17664b;
-  --gold:#c7a45b;
-  --mint:#eaf4ef;
-  --bg:#f4f7f5;
-  --white:#fff;
-  --ink:#18332a;
-  --muted:#687b73;
-  --line:#d7e5dd;
-  --red:#c83e43;
-  --shadow:0 8px 24px rgba(16,75,56,.08);
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri',sans-serif;line-height:1.75;-webkit-tap-highlight-color:transparent}
-.wrap{width:min(880px,calc(100% - 24px));margin:22px auto 40px}
-
-/* হিরো সেকশন */
-.hero{background:linear-gradient(135deg, #104b38, #1c7052);color:#fff;border-radius:20px;padding:30px 22px;text-align:center;position:relative;overflow:hidden;box-shadow:0 12px 28px rgba(16,75,56,.15)}
-.hero:after{content:'۞';position:absolute;right:-20px;bottom:-40px;font-size:150px;color:rgba(255,255,255,.05)}
-.seal{width:60px;height:60px;margin:0 auto 12px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);font-size:28px}
-.hero .small{margin:0;color:#e4f2e9;font-size:14px;font-weight:500}
-.hero h1{font-size:clamp(22px,4vw,28px);line-height:1.5;margin:6px 0;font-weight:700}
-.hero .desc{margin:4px auto 0;max-width:620px;color:#c9dfd4;font-size:14px}
-.fee-pill{display:inline-flex;margin-top:16px;background:var(--gold);color:#20392e;border-radius:30px;padding:8px 20px;font-weight:700;font-size:14px;box-shadow:0 4px 10px rgba(0,0,0,.1)}
-
-/* প্রোগ্রেস বার */
-.progress{margin:18px 0 0;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 20px;box-shadow:var(--shadow)}
-.progress-row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--green);font-weight:600}
-.progressbar{height:8px;border-radius:9px;background:var(--mint);margin-top:10px;overflow:hidden}
-.progressbar span{display:block;width:0;height:100%;background:linear-gradient(90deg, var(--green), var(--green2));transition:width .3s ease}
-
-/* সেকশন কার্ড */
-.section{background:var(--white);border:1px solid var(--line);border-radius:16px;margin-top:16px;padding:22px;box-shadow:0 4px 15px rgba(16,75,56,.04);transition:transform .2s}
-.section:hover{transform:translateY(-2px)}
-.section-head{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:18px;border-bottom:1px dashed var(--line)}
-.section-icon{width:44px;height:44px;border-radius:12px;background:var(--mint);color:var(--green);display:grid;place-items:center;font-size:22px}
-.section-head h2{margin:0;font-size:18px;color:var(--green);font-weight:700}
-.section-head p{margin:2px 0 0;color:var(--muted);font-size:12px}
-
-/* ফর্ম গ্রিড */
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.field{min-width:0}
-.field.full{grid-column:1/-1}
-label{display:block;font-size:14px;font-weight:600;margin:0 0 8px;color:var(--ink)}
-.req{color:var(--red)}
-input,select,textarea{font-family:inherit;font-size:14px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--white);padding:12px 14px;color:var(--ink);outline:none;transition:all .2s}
-input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(16,75,56,.1)}
-textarea{min-height:90px;resize:vertical}
-.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
-
-/* ফাইল আপলোড */
-.upload{border:2px dashed var(--line);background:#fafcfb;border-radius:12px;padding:16px;transition:border-color .2s}
-.upload:hover{border-color:var(--green)}
-.upload input{padding:8px;border:0;background:transparent;cursor:pointer}
-.preview{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-.preview img{width:80px;height:80px;object-fit:cover;border:2px solid var(--mint);border-radius:10px;background:var(--white);box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.preview .filename{font-size:13px;align-self:center;color:var(--muted);overflow-wrap:anywhere}
-
-/* পেমেন্ট সেকশন */
-.payment-box{border:1px solid #e4ebdf;border-radius:14px;background:linear-gradient(to right bottom, #f8faf7, #fff);padding:18px;box-shadow:inset 0 2px 10px rgba(0,0,0,.01)}
-.payment-top{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
-.amount{font-size:26px;font-weight:800;color:var(--green)}
-.pay-number{font-size:20px;font-weight:700;letter-spacing:.5px;color:var(--green2)}
-.copy-btn{border:1px solid var(--line);border-radius:8px;padding:9px 14px;background:var(--white);color:var(--green);font-family:inherit;font-weight:600;cursor:pointer;transition:all .2s}
-.copy-btn:hover{background:var(--mint);border-color:var(--green)}
-.payment-note{font-size:13px;color:var(--muted);margin:14px 0 0;line-height:1.6}
-.methods{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
-.method{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:14px;background:var(--white);cursor:pointer;transition:all .2s}
-.method:hover{border-color:var(--green);background:var(--mint)}
-.method input{width:auto;margin:0;accent-color:var(--green)}
-
-/* নোটিশ ও চেকলিস্ট */
-.notice{background:#fff8e7;border:1px solid #ecd69a;color:#76541b;border-radius:12px;padding:14px;font-size:13px;line-height:1.7;margin-top:16px}
+:root{--green:#104b38;--green2:#17664b;--gold:#c7a45b;--mint:#eaf4ef;--bg:#f4f7f5;--white:#fff;--ink:#18332a;--muted:#687b73;--line:#d7e5dd;--red:#c83e43;--shadow:0 8px 24px rgba(16,75,56,.08)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Hind Siliguri',sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);padding-bottom:82px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 4px 16px rgba(16,75,56,.045);backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1;cursor:pointer}
+.logo{width:42px;height:42px;border-radius:50%;background:var(--mint);border:2px solid var(--gold);display:grid;place-items:center;color:var(--green);font-size:20px;flex-shrink:0}
+.logo img{width:100%;height:100%;object-fit:contain;border-radius:inherit;display:block}
+.brand-name{font-weight:700;font-size:14px;line-height:1.25}
+.brand-name small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.top-actions{display:flex;gap:6px}
+.btn{border:0;border-radius:10px;padding:9px 12px;font-weight:600;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.btn:active{transform:scale(.98)}
+.btn-green{background:var(--green);color:#fff}
+.btn-outline{background:white;border:1px solid var(--line);color:var(--green)}
+.btn-gold{background:var(--gold);color:#20392e}
+.main{max-width:760px;margin:auto;padding:14px}
+.page{display:none;animation:fade .18s}.page.active{display:block}
+@keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hero{background:radial-gradient(circle at top right,#2b8663 0,transparent 38%),linear-gradient(135deg,#104b38,#17664b 70%,#1c7052);color:white;border-radius:20px;padding:24px 18px;text-align:center;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:'۞';position:absolute;right:-12px;bottom:-35px;font-size:120px;color:#ffffff10}
+.hero .logo{margin:0 auto 12px;background:#ffffff16;color:white;border-color:var(--gold);width:58px;height:58px;font-size:27px}
+.hero h1{font-size:22px;line-height:1.45;margin-bottom:7px}
+.hero p{font-size:13px;color:#e4f2e9}
+.hero .est{color:#f0d79b;margin-top:8px;font-size:12px}
+.notice{margin:13px 0;background:#fff8e7;border:1px solid #ecd69a;border-radius:12px;padding:12px;color:#76541b;font-size:13px}
 .notice strong{color:#6a4910}
-.checkline{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink);cursor:pointer}
-.checkline input{width:auto;margin-top:6px;accent-color:var(--green);transform:scale(1.2)}
-
-/* সাবমিট বাটন */
-.submit-row{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
-.submit{flex:1;min-width:200px;border:0;border-radius:12px;background:linear-gradient(135deg, var(--green), var(--green2));color:#fff;padding:15px 20px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 6px 15px rgba(16,75,56,.2);transition:all .2s}
-.submit:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,75,56,.3)}
-.reset{border:1px solid var(--line);background:var(--white);color:var(--muted);border-radius:12px;padding:14px 20px;font-family:inherit;font-weight:600;cursor:pointer;transition:all .2s}
-.reset:hover{background:#f0f0f0;color:var(--ink)}
-
-/* সাকসেস স্টেটাস */
-.status{display:none;margin-top:20px;padding:20px;border-radius:14px;border:1px solid #b7dfc4;background:#edf7f0;color:#1e4d30;box-shadow:0 4px 15px rgba(30,77,48,.05)}
-.status.show{display:block;animation:fade .3s}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.status h3{margin:0 0 8px;font-size:18px;color:var(--green)}
-.status p{font-size:14px;margin:6px 0}
-
-.footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 10px}
-
-/* টোস্ট মেসেজ */
-.toast{position:fixed;bottom:30px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--green);color:#fff;border-radius:30px;padding:12px 24px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.2);transition:.3s;z-index:50}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-
-@media(max-width:620px){
-  .wrap{width:calc(100% - 20px);margin:10px auto 30px}
-  .hero{padding:24px 16px;border-radius:16px}
-  .section{padding:18px;border-radius:14px}
-  .grid{grid-template-columns:1fr;gap:14px}
-  .field.full{grid-column:auto}
-  .submit-row{flex-direction:column}
-  .reset{width:100%}
-}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;margin:13px 0;box-shadow:0 6px 22px rgba(16,75,56,.045)}
+.card-title{font-size:17px;color:var(--green);font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quick{background:white;border:1px solid var(--line);border-radius:13px;padding:14px 10px;text-align:center;color:var(--green);font-weight:600;box-shadow:0 5px 16px rgba(16,75,56,.04);min-height:96px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;transition:all .16s ease}
+.quick:hover{border-color:var(--gold);box-shadow:0 8px 18px rgba(16,75,56,.08)}
+.quick .ico{font-size:23px;display:block;margin-bottom:5px}
+.dept{border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:9px}
+.dept b{color:var(--green);display:block;margin-bottom:3px}
+.dept p{font-size:13px;color:var(--muted)}
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:400px;font-size:13px}
+th,td{border:1px solid var(--line);padding:9px;text-align:left}
+th{background:var(--green);color:#fff}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
+.input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:white;outline:0}
+.input:focus{border-color:var(--green);box-shadow:0 0 0 3px #104b3812}
+.seg{display:flex;background:var(--mint);padding:4px;border-radius:11px;margin-bottom:15px}
+.seg button{flex:1;border:0;background:transparent;padding:9px;border-radius:8px;color:var(--green);font-weight:600}
+.seg button.active{background:var(--green);color:white}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0 14px}
+.role{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 3px;font-size:12px;color:var(--green);font-weight:600}
+.role.active{background:var(--green);color:#fff;border-color:var(--green)}
+.hint{text-align:center;color:var(--muted);font-size:12px;margin-top:12px}
+.hint a{color:var(--green);font-weight:700;text-decoration:underline;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.stat{background:var(--mint);border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center}
+.stat strong{display:block;color:var(--green);font-size:18px}
+.stat span{font-size:12px;color:var(--muted)}
+.dash-hero{background:var(--green);color:white;border-radius:14px;padding:15px;margin-bottom:12px}
+.dash-hero h3{font-size:17px}
+.dash-hero p{font-size:12px;opacity:.85}
+.logout{background:var(--red);color:white;border:0;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:60;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 3px calc(7px + env(safe-area-inset-bottom))}
+.nav{border:0;background:transparent;color:var(--muted);padding:5px 9px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600}
+.nav span{font-size:19px}
+.nav.active{color:var(--green);background:var(--mint)}
+.footer{margin:18px 0 0;background:var(--green);color:white;text-align:center;padding:14px;border-radius:13px;font-size:12px}
+.small{font-size:12px;color:var(--muted)}
+.hide{display:none!important}
+.profile-head{display:flex;align-items:center;gap:13px;background:var(--mint);padding:13px;border-radius:13px;margin-bottom:13px}
+.profile-photo{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);background:#fff;flex-shrink:0}
+.photo-placeholder{display:grid;place-items:center;color:var(--green);font-size:27px}
+.photo-upload{display:block;margin-top:8px;font-size:12px;color:var(--green);font-weight:600}
+.photo-upload input{display:block;width:100%;margin-top:5px;font-size:12px}
+.profile-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.profile-detail{padding:10px;background:#f7faf8;border:1px solid var(--line);border-radius:10px;font-size:13px}
+.profile-detail small{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}
+.teacher-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.teacher-card{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:#fff}
+.teacher-card img{width:64px;height:64px;object-fit:cover;border-radius:50%;border:2px solid var(--gold);margin-bottom:6px}
+.teacher-card b{display:block;color:var(--green);font-size:13px}
+.teacher-card small{color:var(--muted);font-size:11px}
+.section-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;padding:13px 14px;background:var(--mint);border:1px solid var(--line);border-radius:12px;color:var(--green);font-weight:700;text-align:left;margin:9px 0}
+.admin-section{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fff}
+.student-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.student-card{border:1px solid var(--line);border-radius:13px;background:#fff;padding:10px;text-align:center;box-shadow:0 3px 12px rgba(16,75,56,.035)}
+.student-card img{width:66px;height:66px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin-bottom:7px}
+.student-card b{display:block;color:var(--green);font-size:13px;line-height:1.4}
+.student-card small{display:block;color:var(--muted);font-size:11px;margin-top:3px;word-break:break-word}
+.searchbox{margin:9px 0}
+.badge{display:inline-block;background:var(--mint);color:var(--green);border:1px solid var(--line);border-radius:30px;padding:3px 9px;font-size:11px}
+.empty-state{background:#f7faf8;border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--muted);font-size:13px}
+@media(min-width:600px){.student-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:600px){.hero h1{font-size:27px}.main{padding:20px}.grid{grid-template-columns:repeat(3,1fr)}}
+#deptStudentsList table,#attendanceReportBox table,#adminResultList table,#publishedResults table{min-width:620px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="hero">
-    <div class="seal" aria-hidden="true">🕌</div>
-    <p class="small">অনলাইন ভর্তি আবেদন</p>
-    <h1>ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা</h1>
-    <p class="desc">হেফজখানা ও এতিমখানা · বাটনাতলী, মানিকছড়ি, খাগড়াছড়ি</p>
-    <div class="fee-pill">ভর্তি আবেদন ফি · ১০০ টাকা</div>
-  </header>
 
-  <div class="progress" aria-label="ফর্ম পূরণের অগ্রগতি">
-    <div class="progress-row"><span>আবেদন ফর্ম পূরণের অগ্রগতি</span><strong id="progressText">0%</strong></div>
-    <div class="progressbar"><span id="progressBar"></span></div>
-  </div>
+<header class="topbar">
+    <div class="brand" onclick="goPage('home')">
+        <div class="logo"><img src="logo.png" alt="Logo"></div>
+        <div class="brand-name">ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা<small>হেফজখানা ও এতিমখানা</small></div>
+    </div>
+    <div class="top-actions">
+        <button class="btn btn-outline" onclick="goPage('portal')">লগইন</button>
+        <button class="btn btn-green" onclick="openAdmission()">ভর্তি</button>
+    </div>
+</header>
 
-  <form id="admissionForm">
-    <section class="section">
-      <div class="section-head"><div class="section-icon">👨‍🎓</div><div><h2>শিক্ষার্থীর তথ্য</h2><p>যে শিক্ষার্থী ভর্তি হতে ইচ্ছুক তার তথ্য দিন</p></div></div>
-      <div class="grid">
-        <div class="field"><label for="studentName">শিক্ষার্থীর পূর্ণ নাম <span class="req">*</span></label><input id="studentName" name="studentName" required placeholder="বাংলায় পূর্ণ নাম"></div>
-        <div class="field"><label for="birthDate">জন্ম তারিখ <span class="req">*</span></label><input type="date" id="birthDate" name="birthDate" required></div>
-        <div class="field"><label for="gender">লিঙ্গ <span class="req">*</span></label><select id="gender" name="gender" required><option value="">নির্বাচন করুন</option><option>ছেলে</option><option>মেয়ে</option></select></div>
-        <div class="field"><label for="department">ভর্তির বিভাগ / শ্রেণি <span class="req">*</span></label><select id="department" name="department" required><option value="">বিভাগ নির্বাচন করুন</option><option>নার্সারি</option><option>১ম শ্রেণি</option><option>২য় শ্রেণি</option><option>৩য় শ্রেণি</option><option>৪র্থ শ্রেণি</option><option>নূরানি</option><option>নাজেরা</option><option>হিফজুল কুরআন</option><option>অন্যান্য</option></select></div>
-        <div class="field"><label for="previousSchool">পূর্ববর্তী শিক্ষা প্রতিষ্ঠান</label><input id="previousSchool" name="previousSchool" placeholder="যদি থাকে"></div>
-        <div class="field"><label for="residence">আবাসিক ব্যবস্থা <span class="req">*</span></label><select id="residence" name="residence" required><option value="">নির্বাচন করুন</option><option>আবাসিক</option><option>অনাবাসিক</option><option>ডে-কেয়ার / অন্যান্য</option></select></div>
-      </div>
+<main class="main">
+    <!-- হোম পেজ -->
+    <section id="page-home" class="page active">
+        <div class="hero">
+            <div class="logo"><img src="logo.png" alt="Logo"></div>
+            <h1>ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা</h1>
+            <p>হেফজখানা ও এতিমখানা</p>
+            <div class="est">স্থাপিত: ২০০০ ইং</div>
+        </div>
+        <div id="homeNotice" class="notice"><strong>জরুরি নোটিশ:</strong> আগামী ১০ই ডিসেম্বর ২০২৬, বৃহস্পতিবার ৮ম বার্ষিক ওয়াজ মাহফিল ও হাফেজদের দস্তরবন্দি অনুষ্ঠিত হবে।</div>
+        <div class="grid">
+            <button class="quick" onclick="goPage('departments')"><span class="ico">📖</span>বিভাগসমূহ</button>
+            <button class="quick" onclick="goPage('routine')"><span class="ico">📅</span>ক্লাস রুটিন</button>
+            <button class="quick" onclick="goPage('results')"><span class="ico">📊</span>পরীক্ষার ফলাফল</button>
+            <button class="quick" onclick="openAdmission()"><span class="ico">📝</span>অনলাইন ভর্তি</button>
+            <button class="quick" onclick="goPage('teachers')"><span class="ico">👨‍🏫</span>শিক্ষকবৃন্দ</button>
+            <button class="quick" onclick="goPage('donation')"><span class="ico">🤝</span>সদকা ও অনুদান</button>
+        </div>
+        <div class="card" id="institutionOptions">
+            <h2 class="card-title">🏛️ প্রতিষ্ঠান ও ভর্তি তথ্য</h2>
+            <div class="grid">
+                <a class="quick" href="madrasa_porichiti.html" target="_blank" rel="noopener" style="text-decoration:none"><span class="ico">🕌</span>মাদ্রাসার বিস্তারিত পরিচিতি</a>
+                <a class="quick" href="vorti_যোগাযোগ.html" target="_blank" rel="noopener" style="text-decoration:none"><span class="ico">☎️</span>ভর্তি ও যোগাযোগ</a>
+                <a class="quick" href="DKM_Online_Admission_Form.html" target="_blank" rel="noopener" style="text-decoration:none"><span class="ico">📝</span>অনলাইন ভর্তি আবেদন</a>
+            </div>
+        </div>
+        <div class="card"><h2 class="card-title">মাদ্রাসার পরিচিতি</h2><p style="font-size:14px;line-height:1.8">দ্বীনি শিক্ষা, সহীহ কুরআন তিলাওয়াত, হিফজুল কুরআন এবং সাধারণ শিক্ষার সমন্বয়ে শিক্ষার্থীদের আদর্শ মানুষ হিসেবে গড়ে তোলাই আমাদের লক্ষ্য।</p></div>
+        <div class="card"><h2 class="card-title">📌 ভর্তি সংক্রান্ত তথ্য</h2><p>২৫ ডিসেম্বর ২০২৬ থেকে ১০ জানুয়ারি ২০২৭ পর্যন্ত নার্সারি, ১ম–৪র্থ শ্রেণি ও হেফজখানায় ভর্তি কার্যক্রম চলবে। ভর্তি ফি ও মাসিক বেতন বিভাগ অনুযায়ী জানতে মাদ্রাসা কর্তৃপক্ষের সঙ্গে যোগাযোগ করুন।</p><button class="btn btn-green" style="width:100%;margin-top:12px" onclick="openAdmission()">অনলাইন ভর্তি ফর্ম</button></div>
     </section>
 
-    <section class="section">
-      <div class="section-head"><div class="section-icon">👪</div><div><h2>অভিভাবকের তথ্য</h2><p>যোগাযোগের জন্য সঠিক তথ্য প্রদান করুন</p></div></div>
-      <div class="grid">
-        <div class="field"><label for="fatherName">পিতার নাম <span class="req">*</span></label><input id="fatherName" name="fatherName" required></div>
-        <div class="field"><label for="motherName">মাতার নাম <span class="req">*</span></label><input id="motherName" name="motherName" required></div>
-        <div class="field"><label for="guardianName">অভিভাবকের নাম (প্রযোজ্য হলে)</label><input id="guardianName" name="guardianName" placeholder="পিতা/মাতা ছাড়া অন্য অভিভাবক"></div>
-        <div class="field"><label for="guardianRelation">শিক্ষার্থীর সঙ্গে সম্পর্ক</label><input id="guardianRelation" name="guardianRelation" placeholder="যেমন: চাচা, দাদা"></div>
-        <div class="field"><label for="fatherPhone">পিতার মোবাইল নম্বর <span class="req">*</span></label><input id="fatherPhone" name="fatherPhone" type="tel" inputmode="tel" required placeholder="01XXXXXXXXX"></div>
-        <div class="field"><label for="motherPhone">মাতার মোবাইল নম্বর</label><input id="motherPhone" name="motherPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX"></div>
-        <div class="field"><label for="guardianPhone">অভিভাবকের মোবাইল নম্বর</label><input id="guardianPhone" name="guardianPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX"></div>
-        <div class="field"><label for="occupation">পিতা / অভিভাবকের পেশা</label><input id="occupation" name="occupation"></div>
-        <div class="field full"><label for="address">বর্তমান ঠিকানা <span class="req">*</span></label><textarea id="address" name="address" required placeholder="গ্রাম, ইউনিয়ন, উপজেলা, জেলা"></textarea></div>
-        <div class="field full"><label for="permanentAddress">স্থায়ী ঠিকানা (বর্তমান ঠিকানা থেকে আলাদা হলে)</label><textarea id="permanentAddress" name="permanentAddress" placeholder="স্থায়ী ঠিকানা লিখুন"></textarea></div>
-      </div>
+    <!-- বিভাগ পেজ -->
+    <section id="page-departments" class="page">
+        <div class="card"><h2 class="card-title">📖 মাদ্রাসার বিভাগসমূহ</h2><div class="dept"><b>১. নূরানী ও মক্তব বিভাগ</b><p>শিশুদের সহীহ তাজবিদসহ কুরআন ও প্রাথমিক বাংলা, ইংরেজি এবং গণিত শিক্ষা।</p></div><div class="dept"><b>২. নাজেরা বিভাগ</b><p>পূর্ণ ৩০ পারা কুরআন শরীফ দেখে বিশুদ্ধভাবে তিলাওয়াত শিক্ষা।</p></div><div class="dept"><b>৩. হেফজুল কুরআন বিভাগ</b><p>অভিজ্ঞ হাফেজ ও ক্বারী সাহেবদের তত্ত্বাবধানে সম্পূর্ণ কুরআন মুখস্থকরণ।</p></div><div class="dept"><b>৪. এতিমখানা বিভাগ</b><p>অসহায় ও এতিম শিক্ষার্থীদের বিনামূল্যে থাকা, খাওয়া ও লেখাপড়ার ব্যবস্থা।</p></div></div>
+        <div class="card" id="deptManagerCard">
+            <h2 class="card-title">🧑‍🎓 সকল বিভাগ ও শিক্ষার্থী ব্যবস্থাপনা</h2>
+            <p class="small">নার্সারি, ১ম–৪র্থ শ্রেণি ও হেফজখানার শিক্ষার্থী যোগ, খোঁজা, সম্পাদনা ও মুছে ফেলার ব্যবস্থা।</p>
+            <div class="field"><label>বিভাগ নির্বাচন</label><select id="deptManageSelect" class="input" onchange="renderDeptStudents()"><option>নার্সারি</option><option>১ম শ্রেণি</option><option>২য় শ্রেণি</option><option>৩য় শ্রেণি</option><option>৪র্থ শ্রেণি</option><option>হেফজখানা</option><option>নাজেরা বিভাগ</option></select></div>
+            <div class="field"><label>নাম / রোল / অভিভাবক / মোবাইল খুঁজুন</label><input id="deptSearch" class="input" oninput="renderDeptStudents()" placeholder="অনুসন্ধান করুন"></div>
+            <div class="field"><label>শিক্ষার্থীর নাম *</label><input id="deptStudentName" class="input" placeholder="নাম"></div>
+            <div class="grid"><div class="field"><label>রোল / আইডি</label><input id="deptStudentRoll" class="input" placeholder="রোল"></div><div class="field"><label>অভিভাবকের নাম</label><input id="deptStudentGuardian" class="input" placeholder="অভিভাবক"></div><div class="field"><label>মোবাইল নম্বর</label><input id="deptStudentPhone" class="input" inputmode="tel" placeholder="মোবাইল"></div><div class="field"><label>ঠিকানা</label><input id="deptStudentAddress" class="input" placeholder="ঠিকানা"></div></div>
+            <button class="btn btn-green" style="width:100%" onclick="saveDeptStudent()">শিক্ষার্থী যোগ / আপডেট</button>
+            <button class="btn btn-outline" style="width:100%;margin-top:8px" onclick="cancelDeptEdit()">ফর্ম পরিষ্কার</button>
+            <div id="deptStudentsList" class="table-wrap" style="margin-top:12px"></div>
+        </div>
+        <div class="card" id="attendanceModule">
+            <h2 class="card-title">📅 দৈনিক হাজিরা ব্যবস্থাপনা</h2>
+            <div class="grid"><div class="field"><label>বিভাগ</label><select id="attDept" class="input"><option>নার্সারি</option><option>১ম শ্রেণি</option><option>২য় শ্রেণি</option><option>৩য় শ্রেণি</option><option>৪র্থ শ্রেণি</option><option>হেফজখানা</option><option>নাজেরা বিভাগ</option></select></div><div class="field"><label>তারিখ</label><input type="date" id="attDate" class="input"></div></div>
+            <button class="btn btn-outline" onclick="loadAttendanceList()">শিক্ষার্থী তালিকা দেখুন</button>
+            <button class="btn btn-green" onclick="markAllPresent()">সবাই উপস্থিত</button>
+            <div id="attendanceList" style="margin-top:12px"></div>
+            <button class="btn btn-green" style="width:100%;margin-top:10px" onclick="saveAttendance()">হাজিরা সংরক্ষণ</button>
+            <div class="field" style="margin-top:14px"><label>মাসিক রিপোর্ট</label><div class="grid"><input type="month" id="attMonth" class="input"><button class="btn btn-outline" onclick="attendanceReport()">রিপোর্ট দেখুন</button></div></div>
+            <div id="attendanceReportBox" class="notice hide"></div>
+        </div>
     </section>
 
-    <section class="section">
-      <div class="section-head"><div class="section-icon">🗂️</div><div><h2>প্রয়োজনীয় ছবি ও কাগজপত্র</h2><p>ছবি পরিষ্কার এবং লেখা পড়া যায় এমনভাবে আপলোড করুন</p></div></div>
-      <div class="grid">
-        <div class="field">
-          <label>শিক্ষার্থীর ১ কপি ছবি <span class="req">*</span></label>
-          <div class="upload"><input type="file" id="studentPhoto" name="studentPhoto" accept="image/*" required><div class="preview" id="studentPhotoPreview"></div><p class="hint">JPG, PNG বা WebP · সর্বোচ্চ ৫ MB</p></div>
-        </div>
-        <div class="field">
-          <label>জন্মনিবন্ধনের ছবি <span class="req">*</span></label>
-          <div class="upload"><input type="file" id="birthCert" name="birthCert" accept="image/*" required><div class="preview" id="birthCertPreview"></div><p class="hint">জন্মনিবন্ধনের তথ্য স্পষ্ট থাকতে হবে · সর্বোচ্চ ৫ MB</p></div>
-        </div>
-        <div class="field">
-          <label>মা অথবা বাবার NID-এর ছবি <span class="req">*</span></label>
-          <div class="upload"><input type="file" id="parentNid" name="parentNid" accept="image/*" required><div class="preview" id="parentNidPreview"></div><p class="hint">যেকোনো একজন অভিভাবকের পরিচয়পত্র · সর্বোচ্চ ৫ MB</p></div>
-        </div>
-        <div class="field">
-          <label>পরিচয়পত্রের পেছনের অংশ (ঐচ্ছিক)</label>
-          <div class="upload"><input type="file" id="nidBack" name="nidBack" accept="image/*"><div class="preview" id="nidBackPreview"></div><p class="hint">প্রয়োজন হলে পেছনের অংশও দিন · সর্বোচ্চ ৫ MB</p></div>
-        </div>
-      </div>
+    <!-- রুটিন পেজ -->
+    <section id="page-routine" class="page"><div class="card"><h2 class="card-title">📅 দৈনিক ক্লাস ও আমলের সময়সূচি</h2><div class="table-wrap"><table><thead><tr><th>সময়</th><th>কার্যক্রম</th></tr></thead><tbody><tr><td>ফজরের আগে ও পরে</td><td>সবক ও কুরআন তিলাওয়াত</td></tr><tr><td>সকাল ৮:০০ – ১:০০</td><td>নূরানী ও সাধারণ ক্লাস</td></tr><tr><td>যোহরের পর</td><td>সবকের পারা</td></tr><tr><td>মাগরিবের পর</td><td>আমুখতা ও মাসআলা শিক্ষা</td></tr></tbody></table></div><p class="small" style="margin-top:10px">বিশেষ প্রয়োজনে সময়সূচি পরিবর্তিত হতে পারে।</p></div></section>
+
+    <!-- রেজাল্ট পেজ -->
+    <section id="page-results" class="page">
+        <div class="card"><h2 class="card-title">📊 পরীক্ষার ফলাফল অনুসন্ধান</h2><div class="field"><label>বিভাগ নির্বাচন করুন</label><select class="input" id="resDept"><option>নার্সারি</option><option>১ম শ্রেণি</option><option>২য় শ্রেণি</option><option>৩য় শ্রেণি</option><option>৪র্থ শ্রেণি</option><option>হেফজখানা</option><option>নাজেরা বিভাগ</option></select></div><div class="field"><label>শিক্ষার্থী নম্বর / রোল</label><input class="input" id="resRoll" placeholder="আইডি বা রোল লিখুন"></div><button class="btn btn-green" style="width:100%" onclick="findResult()">ফলাফল দেখুন</button><div id="resOutput" class="notice hide" style="margin-top:14px"></div>
+        <div class="card" style="margin-top:12px"><h3 style="color:var(--green);margin-bottom:8px">প্রকাশিত ফলাফল</h3><div class="field"><label>পরীক্ষা / বছর / শিক্ষার্থী</label><input id="resExamFilter" class="input" placeholder="খুঁজুন" oninput="renderPublishedResults()"></div><div id="publishedResults"></div></div></div>
     </section>
 
-    <section class="section">
-      <div class="section-head"><div class="section-icon">💳</div><div><h2>আবেদন ফি পরিশোধ</h2><p>আবেদন জমা দেওয়ার আগে ১০০ টাকা ফি প্রদান করুন</p></div></div>
-      <div class="payment-box">
-        <div class="payment-top">
-          <div><div class="hint">আবেদন ফি</div><div class="amount">৳ ১০০</div></div>
-          <div><div class="hint">পেমেন্ট নম্বর</div><div class="pay-number" id="paymentNumber">01629430718</div></div>
-          <button type="button" class="copy-btn" onclick="copyPaymentNumber()">নম্বর কপি করুন</button>
+    <!-- শিক্ষক পেজ -->
+    <section id="page-teachers" class="page"><div class="card"><h2 class="card-title">👨‍🏫 সম্মানিত শিক্ষকবৃন্দ</h2><div id="publicTeacherList" class="teacher-list"></div><p class="small">অ্যাডমিন প্যানেল থেকে শিক্ষক যোগ করা হলে এখানে ছবি ও পরিচিতিসহ দেখানো হবে।</p></div></section>
+
+    <!-- অনুদান পেজ -->
+    <section id="page-donation" class="page"><div class="card"><h2 class="card-title">🤝 সদকা, যাকাত ও অনুদান</h2><p style="line-height:1.7">এতিমখানা ও মাদ্রাসার উন্নয়নে আপনার অনুদান সহযোগিতা কাম্য।</p><div class="dept"><b>বিকাশ</b><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><strong id="bkash">01854990042</strong><button class="btn btn-outline" onclick="copyNum('bkash')">কপি</button></div></div><div class="dept"><b>নগদ</b><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><strong id="nagad">01629430718</strong><button class="btn btn-outline" onclick="copyNum('nagad')">কপি</button></div></div><p class="small">অনুদান পাঠানোর আগে মাদ্রাসা কর্তৃপক্ষের সঙ্গে নম্বরটি নিশ্চিত করুন।</p></div></section>
+
+    <!-- পোর্টাল পেজ -->
+    <section id="page-portal" class="page">
+        <div class="card" id="authCard">
+            <h2 class="card-title">🔐 শিক্ষার্থী ও কর্মী পোর্টাল</h2>
+            <div class="seg"><button id="loginTab" class="active" onclick="switchAuth('login')">পোর্টাল লগইন</button><button id="registerTab" onclick="switchAuth('register')">নতুন নিবন্ধন</button></div>
+            <div id="loginForm">
+                <label class="field-label">ভূমিকা নির্বাচন করুন</label>
+                <div class="roles"><button class="role active" onclick="pickRole(this,'শিক্ষার্থী','DSKM001')">🎓 শিক্ষার্থী</button><button class="role" onclick="pickRole(this,'শিক্ষক / স্টাফ','TCH001')">👨‍🏫 শিক্ষক / স্টাফ</button><button class="role" onclick="pickRole(this,'অ্যাডমিন','ADMIN')">⚙️ অ্যাডমিন</button></div>
+                <div class="field"><label id="loginIdLabel">শিক্ষার্থী নম্বর</label><input id="loginId" class="input" placeholder="যেমন: DSKM001"></div>
+                <div class="field"><label>পাসওয়ার্ড</label><input id="loginPass" class="input" type="password" placeholder="পাসওয়ার্ড লিখুন"></div>
+                <button class="btn btn-green" style="width:100%" onclick="login()">লগইন করুন</button>
+                <p class="hint">প্রথমবার অ্যাডমিন লগইন: আইডি ADMIN, পাসওয়ার্ড DKM2000। লগইনের পর পাসওয়ার্ড পরিবর্তন করুন।<br>নতুন শিক্ষার্থী? <a onclick="switchAuth('register')">এখনই নিবন্ধন করুন</a></p>
+            </div>
+            <div id="registerForm" class="hide">
+                <div class="field"><label>শিক্ষার্থীর পূর্ণ নাম</label><input id="regName" class="input" placeholder="পূর্ণ নাম"></div>
+                <div class="field"><label>পিতার নাম</label><input id="regFather" class="input" placeholder="পিতার নাম"></div>
+                <div class="field"><label>ভর্তিচ্ছু বিভাগ</label><select id="regDept" class="input"><option>নূরানী বিভাগ</option><option>নাজেরা বিভাগ</option><option>হেফজ বিভাগ</option><option>এতিমখানা বিভাগ (ফ্রি আবাসিক)</option></select></div>
+                <div class="field"><label>অভিভাবকের মোবাইল নম্বর</label><input id="regMobile" class="input" inputmode="tel" placeholder="মোবাইল নম্বর"></div>
+                <div class="field"><label>পাসওয়ার্ড সেট করুন</label><input id="regPass" class="input" type="password" placeholder="কমপক্ষে ৪ অক্ষর"></div>
+                <div class="field"><label>শিক্ষার্থীর ছবি (ঐচ্ছিক)</label><input id="regPhoto" class="input" type="file" accept="image/*" onchange="previewImage(this,'regPhotoPreview')"><img id="regPhotoPreview" class="profile-photo hide" alt="শিক্ষার্থীর ছবির পূর্বরূপ" style="margin-top:8px"></div>
+                <button class="btn btn-green" style="width:100%" onclick="registerStudent()">নিবন্ধন সম্পন্ন করুন</button>
+                <p class="hint">পূর্বে নিবন্ধন করা আছে? <a onclick="switchAuth('login')">পোর্টাল লগইন করুন</a></p>
+            </div>
         </div>
-        <p class="payment-note">এই নম্বরে নির্ধারিত মোবাইল ব্যাংকিং সেবার মাধ্যমে ১০০ টাকা পাঠান। টাকা পাঠানোর আগে নম্বর ও সেবার ধরন দায়িত্বপ্রাপ্ত ব্যক্তির সঙ্গে নিশ্চিত করুন।</p>
-        <div class="methods">
-          <label class="method"><input type="radio" name="paymentMethod" value="বিকাশ" required> বিকাশ</label>
-          <label class="method"><input type="radio" name="paymentMethod" value="নগদ"> নগদ</label>
-          <label class="method"><input type="radio" name="paymentMethod" value="রকেট"> রকেট</label>
-          <label class="method"><input type="radio" name="paymentMethod" value="অন্যান্য"> অন্যান্য</label>
+
+        <!-- স্টুডেন্ট প্যানেল -->
+        <div id="studentPanel" class="card hide">
+            <div class="card-title" style="justify-content:space-between">শিক্ষার্থী ড্যাশবোর্ড <button class="logout" onclick="logout()">লগআউট</button></div>
+            <div class="dash-hero"><h3>আসসালামু আলাইকুম, <span id="stuName">শিক্ষার্থী</span></h3><p>শিক্ষার্থী নম্বর: <span id="stuId"></span></p></div>
+            <div class="profile-head"><img id="stuPhoto" class="profile-photo photo-placeholder" src="" alt="শিক্ষার্থীর ছবি"><div><b id="stuProfileName">শিক্ষার্থীর নাম</b><div class="small" id="stuProfileDept">বিভাগ</div><label class="photo-upload">ছবি পরিবর্তন করুন<input type="file" accept="image/*" onchange="updateProfilePhoto(this,'student')"></label></div></div>
+            <div class="profile-details"><div class="profile-detail"><small>শিক্ষার্থী আইডি</small><b id="profileStuId">—</b></div><div class="profile-detail"><small>বিভাগ</small><b id="profileStuDept">—</b></div></div>
+            <div class="stats"><div class="stat"><strong id="stuAttendanceStat">—</strong><span>এই মাসে উপস্থিতি</span></div><div class="stat"><strong id="stuHifzStat">—</strong><span>সর্বশেষ হিফজ অগ্রগতি</span></div><div class="stat"><strong id="stuFeeStat">তথ্য নেই</strong><span>মাসিক বেতন</span></div><div class="stat"><strong id="stuResultStat">—</strong><span>সর্বশেষ ফলাফল</span></div></div>
         </div>
-      </div>
-      <div class="grid" style="margin-top:16px">
-        <div class="field"><label for="payerPhone">যে নম্বর থেকে টাকা পাঠানো হয়েছে <span class="req">*</span></label><input id="payerPhone" name="payerPhone" type="tel" inputmode="tel" required placeholder="01XXXXXXXXX"></div>
-        <div class="field"><label for="transactionId">ট্রানজেকশন আইডি (TrxID) <span class="req">*</span></label><input id="transactionId" name="transactionId" required placeholder="পেমেন্টের TrxID লিখুন"></div>
-        <div class="field full"><label>পেমেন্টের স্ক্রিনশট (ঐচ্ছিক)</label><div class="upload"><input type="file" id="paymentProof" name="paymentProof" accept="image/*"><div class="preview" id="paymentProofPreview"></div><p class="hint">পেমেন্ট নিশ্চিত করার সহায়ক প্রমাণ · সর্বোচ্চ ৫ MB</p></div></div>
-      </div>
-      <div class="notice"><strong>গুরুত্বপূর্ণ:</strong> এই HTML ফর্মে পেমেন্ট তথ্য নেওয়া হচ্ছে, কিন্তু এটি স্বয়ংক্রিয়ভাবে টাকা গ্রহণ বা TrxID যাচাই করে না। কর্তৃপক্ষ পেমেন্ট যাচাই করে আবেদন নিশ্চিত করবেন।</div>
+
+        <!-- টিচার প্যানেল -->
+        <div id="teacherPanel" class="card hide">
+            <div class="card-title" style="justify-content:space-between">শিক্ষক / স্টাফ প্যানেল <button class="logout" onclick="logout()">লগআউট</button></div>
+            <div class="profile-head"><img id="teacherPhoto" class="profile-photo photo-placeholder" src="" alt="শিক্ষকের ছবি"><div><b id="teacherProfileName">শিক্ষক / স্টাফ</b><div class="small">নিজের প্রোফাইল ছবি যোগ করুন</div><label class="photo-upload">ছবি আপলোড<input type="file" accept="image/*" onchange="updateProfilePhoto(this,'teacher')"></label></div></div>
+            <div class="profile-details"><div class="profile-detail"><small>নাম</small><b><input id="teacherName" class="input" placeholder="শিক্ষকের নাম"></b></div><div class="profile-detail"><small>পদবি</small><b><input id="teacherDesignation" class="input" placeholder="পদবি"></b></div><div class="profile-detail"><small>মোবাইল</small><b><input id="teacherPhone" class="input" inputmode="tel" placeholder="মোবাইল নম্বর"></b></div><div class="profile-detail"><small>বিভাগ</small><b><input id="teacherDept" class="input" placeholder="বিভাগ"></b></div></div>
+            <button class="btn btn-outline" style="width:100%;margin:10px 0" onclick="saveTeacherProfile()">শিক্ষক প্রোফাইল সংরক্ষণ</button>
+            <div class="field"><label>শিক্ষার্থী আইডি</label><input class="input" id="teachStudentId" placeholder="DSKM001"></div>
+            <div class="field"><label>আজকের সবক ও মন্তব্য</label><textarea class="input" id="teachNote" rows="3" placeholder="সবক, সবকি, আমুখতা ও মন্তব্য লিখুন"></textarea></div>
+            <div class="field"><label>হাজিরা অবস্থা</label><select class="input" id="teachAttendance"><option>উপস্থিত</option><option>অনুপস্থিত</option><option>ছুটি</option></select></div>
+            <button class="btn btn-green" style="width:100%" onclick="saveTeacherEntry()">তথ্য সংরক্ষণ করুন</button>
+            <div class="admin-section" style="margin-top:14px"><h3 style="color:var(--green);margin-bottom:8px">📖 দৈনিক হিফজ / সবক রিপোর্ট</h3><div class="grid"><div class="field"><label>তারিখ</label><input id="hifzDate" type="date" class="input"></div><div class="field"><label>শিক্ষার্থী আইডি / রোল</label><input id="hifzStudent" class="input" placeholder="আইডি বা রোল"></div><div class="field"><label>সাবক</label><input id="hifzSabak" class="input" placeholder="আজকের নতুন সবক"></div><div class="field"><label>সাবকি</label><input id="hifzSabqi" class="input" placeholder="পূর্বের পড়া"></div><div class="field"><label>আমুখতা / দৌর</label><input id="hifzDaur" class="input" placeholder="পুনরাবৃত্তি"></div><div class="field"><label>মান / মূল্যায়ন</label><select id="hifzGrade" class="input"><option>মুমতাজ</option><option>জায়্যিদ জিদ্দান</option><option>জায়্যিদ</option><option>মাকবুল</option><option>দুর্বল</option></select></div></div><div class="field"><label>শিক্ষকের মন্তব্য</label><textarea id="hifzNote" class="input" rows="2" placeholder="মন্তব্য"></textarea></div><button class="btn btn-green" style="width:100%" onclick="saveHifzRecord()">হিফজ রিপোর্ট সংরক্ষণ</button><div id="hifzRecords" style="margin-top:10px"></div></div>
+            <div id="teacherSaved" class="notice hide"></div>
+        </div>
+
+        <!-- অ্যাডমিন প্যানেল -->
+        <div id="adminPanel" class="card hide">
+            <div class="card-title" style="justify-content:space-between">অ্যাডমিন কন্ট্রোল প্যানেল <button class="logout" onclick="logout()">লগআউট</button></div>
+            <div class="stats" id="adminStats"><div class="stat"><strong id="totalStudentsStat">০</strong><span>মোট নিবন্ধিত শিক্ষার্থী</span></div><div class="stat"><strong id="totalTeachersStat">০</strong><span>মোট শিক্ষক</span></div></div>
+            <div class="admin-section"><h3 style="color:var(--green);margin-bottom:8px">🔑 অ্যাডমিন পাসওয়ার্ড পরিবর্তন</h3><div class="field"><label>নতুন পাসওয়ার্ড</label><input id="adminNewPassword" type="password" class="input" placeholder="কমপক্ষে ৬ অক্ষর"></div><button class="btn btn-outline" onclick="changeAdminPassword()" style="width:100%;margin-bottom:10px">পাসওয়ার্ড পরিবর্তন করুন</button>
+            <div class="admin-section"><h3 style="color:var(--green);margin-bottom:8px">🗂️ ডেটা ব্যাকআপ ও পুনরুদ্ধার</h3><p class="small">এই ডিভাইসের সংরক্ষিত তথ্য JSON ফাইলে ডাউনলোড করুন। প্রয়োজনে সেই ফাইল দিয়ে পুনরুদ্ধার করা যাবে।</p><button class="btn btn-outline" onclick="exportBackup()" style="width:100%;margin:8px 0">ডেটা ব্যাকআপ ডাউনলোড</button><label class="photo-upload">ব্যাকআপ ফাইল থেকে ডেটা ফিরিয়ে আনুন<input type="file" accept="application/json,.json" onchange="importBackup(this)"></label></div>
+            <h3 style="margin:16px 0 8px;color:var(--green)">নতুন শিক্ষক / স্টাফ যুক্ত করুন</h3><div class="field"><label>শিক্ষকের নাম</label><input id="addTeacherName" class="input" placeholder="পূর্ণ নাম"></div><div class="field"><label>পদবি</label><input id="addTeacherTitle" class="input" placeholder="যেমন: হেফজ শিক্ষক"></div><div class="field"><label>মোবাইল নম্বর</label><input id="addTeacherMobile" class="input" inputmode="tel" placeholder="মোবাইল নম্বর"></div><div class="field"><label>বিভাগ</label><input id="addTeacherDept" class="input" placeholder="যে বিভাগে দায়িত্ব"></div><div class="field"><label>লগইন পাসওয়ার্ড</label><input id="addTeacherPassword" class="input" type="password" placeholder="কমপক্ষে ৪ অক্ষর"></div><div class="field"><label>শিক্ষকের ছবি</label><input id="addTeacherPhoto" class="input" type="file" accept="image/*" onchange="previewImage(this,'addTeacherPreview')"><img id="addTeacherPreview" class="profile-photo hide" alt="ছবির পূর্বরূপ" style="margin-top:8px"></div><button class="btn btn-green" style="width:100%" onclick="addTeacher()">শিক্ষক যুক্ত করুন</button><div id="adminTeacherList" class="teacher-list"></div>
+            <div class="field" style="margin-top:14px"><label>হোম পেজের জরুরি নোটিশ পরিবর্তন করুন</label><textarea id="newNotice" class="input" rows="3" placeholder="নতুন নোটিশ লিখুন"></textarea></div><button class="btn btn-green" style="width:100%" onclick="publishNotice()">নোটিশ প্রকাশ করুন</button>
+            <h3 style="margin:18px 0 8px;color:var(--green)">নতুন নিবন্ধিত শিক্ষার্থী তালিকা</h3><div class="table-wrap"><table><thead><tr><th>আইডি</th><th>নাম</th><th>বিভাগ</th></tr></thead><tbody id="admissionRows"></tbody></table></div>
+            <div class="admin-section" id="resultPublishAdmin"><h3 style="color:var(--green);margin-bottom:8px">📊 ফলাফল প্রকাশ ও নম্বর এন্ট্রি</h3><div class="grid"><div class="field"><label>বিভাগ</label><select id="pubDept" class="input"><option>নার্সারি</option><option>১ম শ্রেণি</option><option>২য় শ্রেণি</option><option>৩য় শ্রেণি</option><option>৪র্থ শ্রেণি</option><option>হেফজখানা</option><option>নাজেরা বিভাগ</option></select></div><div class="field"><label>পরীক্ষার নাম</label><input id="pubExam" class="input" placeholder="অর্ধবার্ষিক / বার্ষিক"></div><div class="field"><label>বছর</label><input id="pubYear" class="input" value="2026"></div><div class="field"><label>শিক্ষার্থীর নাম</label><input id="pubName" class="input" placeholder="নাম"></div><div class="field"><label>রোল / আইডি</label><input id="pubRoll" class="input" placeholder="রোল / আইডি"></div><div class="field"><label>বিষয়</label><input id="pubSubject" class="input" placeholder="বিষয়"></div><div class="field"><label>প্রাপ্ত নম্বর</label><input id="pubMarks" class="input" type="number" min="0" placeholder="প্রাপ্ত নম্বর"></div><div class="field"><label>পূর্ণ নম্বর</label><input id="pubFull" class="input" type="number" min="1" value="100"></div><div class="field"><label>পাস নম্বর</label><input id="pubPass" class="input" type="number" min="0" value="33"></div></div><button class="btn btn-green" style="width:100%" onclick="publishResult()">ফলাফল সংরক্ষণ ও প্রকাশ</button><div id="adminResultList" style="margin-top:10px"></div></div>
+            <div class="admin-section"><h3 style="color:var(--green);margin-bottom:8px">🧑‍🎓 শিক্ষার্থী প্রোফাইল ও ছবি</h3><p class="small">নিবন্ধিত শিক্ষার্থীদের ছবি, আইডি ও বিভাগ এখানে একসাথে দেখা যাবে।</p><input class="input searchbox" id="studentSearch" placeholder="নাম, আইডি বা বিভাগ দিয়ে খুঁজুন" oninput="renderStudentCards()"><div id="studentCards" class="student-list"></div></div>
+            </div>
+        </div>
     </section>
 
-    <section class="section">
-      <div class="section-head"><div class="section-icon">☑️</div><div><h2>ঘোষণা ও সম্মতি</h2><p>আবেদন জমা দেওয়ার আগে নিশ্চিত করুন</p></div></div>
-      <label class="checkline"><input type="checkbox" id="consent" required><span>আমি নিশ্চিত করছি যে উপরে দেওয়া তথ্য সঠিক। ভর্তি কর্তৃপক্ষ প্রয়োজনে তথ্য ও কাগজপত্র যাচাই করতে পারবেন। <span class="req">*</span></span></label>
-      <div class="submit-row">
-        <button type="submit" class="submit">আবেদন যাচাই ও জমা দিন</button>
-        <button type="reset" class="reset">ফর্ম মুছুন</button>
-      </div>
-      <div class="status" id="submissionStatus" aria-live="polite">
-        <h3>ফর্মের তথ্য যাচাই সম্পন্ন হয়েছে</h3>
-        <p id="statusMessage"></p>
-        <p><strong>নোট:</strong> এই নমুনা ফর্মে তথ্য আপনার ডিভাইসের বাইরে পাঠানো হচ্ছে না। অনলাইন জমার ব্যবস্থা চালু করতে সার্ভার সংযুক্ত করতে হবে।</p>
-        <button type="button" class="copy-btn" style="margin-top:10px" onclick="downloadSummary()">আবেদনের সারাংশ ডাউনলোড</button>
-      </div>
-    </section>
-  </form>
+    <div class="footer">ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা, হেফজখানা ও এতিমখানা<br>স্থাপিত: ২০০০ ইং | বাটনাতলী, মানিকছড়ি, খাগড়াছড়ি </div>
+</main>
 
-  <footer class="footer">ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা, হেফজখানা ও এতিমখানা<br>বাটনাতলী, মানিকছড়ি, খাগড়াছড়ি পার্বত্য জেলা</footer>
-</div>
-<div class="toast" id="toast">কপি হয়েছে</div>
+<nav class="bottom">
+    <button class="nav active" id="nav-home" onclick="goPage('home')"><span>⌂</span>হোম</button>
+    <button class="nav" id="nav-departments" onclick="goPage('departments')"><span>📖</span>বিভাগ</button>
+    <button class="nav" id="nav-routine" onclick="goPage('routine')"><span>📅</span>রুটিন</button>
+    <button class="nav" id="nav-donation" onclick="goPage('donation')"><span>🤲</span>অনুদান</button>
+    <button class="nav" id="nav-portal" onclick="goPage('portal')"><span>👤</span>পোর্টাল</button>
+</nav>
 
+<!-- মূল লজিক স্ক্রিপ্ট -->
 <script>
-const fileInputs = [
-  ['studentPhoto','studentPhotoPreview'],
-  ['birthCert','birthCertPreview'],
-  ['parentNid','parentNidPreview'],
-  ['nidBack','nidBackPreview'],
-  ['paymentProof','paymentProofPreview']
-];
-fileInputs.forEach(([inputId,previewId])=>{
-  const input=document.getElementById(inputId), preview=document.getElementById(previewId);
-  input.addEventListener('change',()=>{
-    preview.innerHTML='';
-    const file=input.files[0];
-    if(!file)return;
-    if(file.size>5*1024*1024){alert('ফাইল ৫ MB-এর বেশি। ছোট ফাইল নির্বাচন করুন।');input.value='';return;}
-    if(!file.type.startsWith('image/')){alert('ছবি ফাইল নির্বাচন করুন।');input.value='';return;}
-    if(file.type.startsWith('image/')){
-      const img=document.createElement('img');img.alt='আপলোড করা ছবির প্রিভিউ';
-      img.src=URL.createObjectURL(file);preview.appendChild(img);
+let selectedRole='শিক্ষার্থী';
+let studentCount=1;
+
+// ফায়ারবেজ থেকে লোড হওয়া ডেটা জমা রাখার ভেরিয়েবল
+let fbTeachers = {};
+let fbStudents = {};
+let fbDeptStudents = {};
+let fbResults = {};
+let fbAttendance = {};
+
+window.addEventListener('DOMContentLoaded',()=>{
+    // পেজ লোড হওয়ার পর ফায়ারবেজ থেকে ডেটা নিয়ে আসা হবে
+    // (এই ফাংশনগুলো শেষের module স্ক্রিপ্টে কল করা হবে)
+});
+
+function goPage(name){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    const p=document.getElementById('page-'+name);
+    if(p)p.classList.add('active');
+    document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+    const nav=document.getElementById('nav-'+name);
+    if(nav)nav.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+function openAdmission(){goPage('portal');switchAuth('register')}
+function switchAuth(mode){document.getElementById('loginForm').classList.toggle('hide',mode!=='login');document.getElementById('registerForm').classList.toggle('hide',mode!=='register');document.getElementById('loginTab').classList.toggle('active',mode==='login');document.getElementById('registerTab').classList.toggle('active',mode==='register');}
+function pickRole(el,role,sample){document.querySelectorAll('.role').forEach(x=>x.classList.remove('active'));el.classList.add('active');selectedRole=role;document.getElementById('loginIdLabel').textContent=role+' নম্বর (যেমন: '+sample+')';document.getElementById('loginId').placeholder='যেমন: '+sample;}
+
+// ================= লগইন ও অথেনটিকেশন =================
+async function login(){
+    let id=document.getElementById('loginId').value.trim();
+    let pass=document.getElementById('loginPass').value;
+    if(!id||!pass){alert('আইডি ও পাসওয়ার্ড লিখুন।');return}
+    
+    let email = id;
+    if(id.toUpperCase() === 'ADMIN') {
+        email = 'shahporanmc111@gmail.com'; // আপনার অ্যাডমিন ইমেইল
     }
-    const label=document.createElement('span');label.className='filename';label.textContent=file.name;preview.appendChild(label);
-  });
-});
-const form=document.getElementById('admissionForm');
-function updateProgress(){
-  const required=[...form.querySelectorAll('[required]')];
-  let filled=0;
-  required.forEach(el=>{
-    if(el.type==='checkbox'||el.type==='radio'){
-      if(el.type==='checkbox'){if(el.checked)filled++;}
-      else if(form.querySelector('input[name="'+el.name+'"]:checked'))filled++;
-    } else if(el.type==='file'){if(el.files.length)filled++;}
-    else if(el.value.trim())filled++;
-  });
-  const percent=Math.round(filled/required.length*100);
-  document.getElementById('progressText').textContent=percent+'%';
-  document.getElementById('progressBar').style.width=percent+'%';
+
+    try {
+        const userCredential = await window.signInWithEmailAndPassword(window.firebaseAuth, email, pass);
+        const user = userCredential.user;
+
+        const dbRef = window.firebaseRef(window.firebaseDb, 'users/' + user.uid);
+        const snapshot = await window.firebaseGet(dbRef);
+        
+        if (snapshot.exists()) {
+            let role = snapshot.val().role;
+            
+            document.getElementById('authCard').classList.add('hide');
+            ['studentPanel','teacherPanel','adminPanel'].forEach(x=>document.getElementById(x).classList.add('hide'));
+
+            if (role === 'admin' || selectedRole === 'অ্যাডমিন') {
+                document.getElementById('adminPanel').classList.remove('hide');
+                loadAllAdminData(); // অ্যাডমিন ডেটা লোড
+            } else if (role === 'teacher') {
+                document.getElementById('teacherPanel').classList.remove('hide');
+                loadTeacherData(user.uid);
+            } else {
+                document.getElementById('studentPanel').classList.remove('hide');
+                loadStudentData(user.uid);
+            }
+            alert("লগইন সফল হয়েছে!");
+        } else {
+            alert("আপনার রোল ডেটাবেসে সেট করা নেই!");
+        }
+    } catch (error) {
+        alert("লগইন ব্যর্থ!\n" + error.message);
+    }
 }
-form.addEventListener('input',updateProgress);
-form.addEventListener('change',updateProgress);
-form.addEventListener('reset',()=>setTimeout(()=>{fileInputs.forEach(([i,p])=>document.getElementById(p).innerHTML='');document.getElementById('submissionStatus').classList.remove('show');updateProgress();},0));
-function showToast(msg){
- const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);
+
+function logout(){
+    window.firebaseSignOut(window.firebaseAuth);
+    document.getElementById('authCard').classList.remove('hide');
+    ['studentPanel','teacherPanel','adminPanel'].forEach(x=>document.getElementById(x).classList.add('hide'));
+    document.getElementById('loginPass').value='';
 }
-function copyPaymentNumber(){
- const num='01629430718';
- if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(num).then(()=>showToast('পেমেন্ট নম্বর কপি হয়েছে')).catch(()=>fallbackCopy(num));
- else fallbackCopy(num);
+
+// ================= শিক্ষার্থী নিবন্ধন =================
+async function registerStudent(){
+    let name=document.getElementById('regName').value.trim();
+    let father=document.getElementById('regFather').value.trim();
+    let dept=document.getElementById('regDept').value;
+    let mob=document.getElementById('regMobile').value.trim();
+    let pass=document.getElementById('regPass').value;
+    
+    if(!name||!mob||!pass){alert('নাম, মোবাইল ও পাসওয়ার্ড দিন।');return}
+    if(pass.length<6){alert('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।');return}
+
+    try {
+        // ফেক ইমেইল তৈরি (মোবাইল নম্বর দিয়ে)
+        let email = mob + '@student.dkm.com'; 
+        
+        // ১. Auth অ্যাকাউন্ট তৈরি
+        const userCredential = await window.createUserWithEmailAndPassword(window.firebaseAuth, email, pass);
+        const user = userCredential.user;
+
+        // ২. ডেটাবেসে রোল সেট
+        await window.firebaseSet(window.firebaseRef(window.firebaseDb, 'users/' + user.uid), {
+            role: 'student',
+            name: name,
+            mobile: mob
+        });
+
+        // ৩. ডেটাবেসে বিস্তারিত তথ্য সেভ
+        let newStudentRef = window.firebasePush(window.firebaseRef(window.firebaseDb, 'students/'));
+        await window.firebaseSet(newStudentRef, {
+            name: name,
+            father: father,
+            dept: dept,
+            mobile: mob,
+            uid: user.uid,
+            createdAt: new Date().toISOString()
+        });
+
+        alert('নিবন্ধন সফল হয়েছে! আপনি এখন লগইন করতে পারেন।');
+        ['regName','regFather','regMobile','regPass'].forEach(x=>document.getElementById(x).value='');
+        switchAuth('login');
+    } catch (error) {
+        alert("নিবন্ধন ব্যর্থ! সমস্যা: " + error.message);
+    }
 }
-function fallbackCopy(num){
- const t=document.createElement('textarea');t.value=num;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();
- try{document.execCommand('copy');showToast('পেমেন্ট নম্বর কপি হয়েছে')}catch(e){alert('পেমেন্ট নম্বর: '+num)}
- t.remove();
+
+// ================= অ্যাডমিন ডেটা লোড =================
+async function loadAllAdminData(){
+    // শিক্ষার্থী লোড
+    const studSnap = await window.firebaseGet(window.firebaseRef(window.firebaseDb, 'students/'));
+    fbStudents = studSnap.val() || {};
+    renderStudentCards();
+
+    // শিক্ষক লোড
+    const teachSnap = await window.firebaseGet(window.firebaseRef(window.firebaseDb, 'teachers/'));
+    fbTeachers = teachSnap.val() || {};
+    renderTeachers();
+
+    // ফলাফল লোড
+    const resSnap = await window.firebaseGet(window.firebaseRef(window.firebaseDb, 'results/'));
+    fbResults = resSnap.val() || {};
+    renderAdminResults();
+    
+    renderAdminStats();
+    renderAdmissionRows();
 }
-let lastSummary='';
-form.addEventListener('submit',function(e){
- e.preventDefault();
- if(!form.reportValidity())return;
- const fd=new FormData(form);
- const data={};
- for(const [k,v] of fd.entries()){
-   if(v instanceof File){data[k]=v.name||'(ফাইল নির্বাচন করা হয়নি)';}
-   else data[k]=v;
- }
- data['আবেদন ফি']='১০০ টাকা';
- data['পেমেন্ট নম্বর']='01629430718';
- const names={
- studentName:'শিক্ষার্থীর নাম',birthDate:'জন্ম তারিখ',gender:'লিঙ্গ',department:'বিভাগ/শ্রেণি',previousSchool:'পূর্ববর্তী প্রতিষ্ঠান',residence:'আবাসিক ব্যবস্থা',
- fatherName:'পিতার নাম',motherName:'মাতার নাম',guardianName:'অভিভাবকের নাম',guardianRelation:'সম্পর্ক',fatherPhone:'পিতার ফোন',motherPhone:'মাতার ফোন',guardianPhone:'অভিভাবকের ফোন',occupation:'পেশা',address:'বর্তমান ঠিকানা',permanentAddress:'স্থায়ী ঠিকানা',
- studentPhoto:'শিক্ষার্থীর ছবি',birthCert:'জন্মনিবন্ধন',parentNid:'অভিভাবকের NID',nidBack:'NID পেছনের অংশ',paymentMethod:'পেমেন্ট মাধ্যম',payerPhone:'পেমেন্টকারী নম্বর',transactionId:'TrxID',paymentProof:'পেমেন্ট স্ক্রিনশট'
- };
- let lines=['ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা — ভর্তি আবেদন সারাংশ',''];
- Object.entries(names).forEach(([key,label])=>{if(data[key])lines.push(label+': '+data[key]);});
- lines.push('আবেদন ফি: ১০০ টাকা','পেমেন্ট নম্বর: 01629430718');
- lastSummary=lines.join('\n');
- document.getElementById('statusMessage').textContent='আবেদনকারীর তথ্য ও প্রয়োজনীয় ফাইল নির্বাচন করা হয়েছে। সারাংশ ডাউনলোড করে অফিসে জমা/দেখাতে পারেন।';
- document.getElementById('submissionStatus').classList.add('show');
- document.getElementById('submissionStatus').scrollIntoView({behavior:'smooth',block:'center'});
-});
-function downloadSummary(){
- if(!lastSummary){return}
- const blob=new Blob([lastSummary],{type:'text/plain;charset=utf-8'});
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ভর্তি-আবেদন-সারাংশ.txt';a.click();URL.revokeObjectURL(a.href);
+
+// ================= শিক্ষার্থী কার্ড রেন্ডার =================
+function renderStudentCards(){
+    let host=document.getElementById('studentCards');
+    if(!host)return;
+    
+    let q=(document.getElementById('studentSearch')?.value||'').trim().toLowerCase();
+    let filtered = Object.values(fbStudents).filter(s => 
+        (s.name||'').toLowerCase().includes(q) || 
+        (s.dept||'').toLowerCase().includes(q)
+    );
+
+    if(!filtered.length){
+        host.innerHTML='<div class="empty-state" style="grid-column:1/-1">কোনো শিক্ষার্থী পাওয়া যায়নি।</div>';
+        return;
+    }
+    
+    host.innerHTML=filtered.map(s=>`
+        <article class="student-card">
+            <div class="profile-photo photo-placeholder" style="margin:0 auto 7px">🎓</div>
+            <b>${escapeHTML(s.name||'নাম নেই')}</b>
+            <small>${escapeHTML(s.dept||'')}</small>
+            <small>${escapeHTML(s.mobile||'')}</small>
+        </article>
+    `).join('');
 }
-updateProgress();
+
+// ================= শিক্ষক রেন্ডার =================
+function renderTeachers(){
+    let list = Object.values(fbTeachers);
+    let pub=document.getElementById('publicTeacherList');
+    let admin=document.getElementById('adminTeacherList');
+    
+    if(pub) pub.innerHTML=list.length?list.map(t=>`
+        <div class="teacher-card">
+            <div class="profile-photo photo-placeholder" style="margin:0 auto 6px">👨‍🏫</div>
+            <b>${escapeHTML(t.name)}</b>
+            <small>${escapeHTML(t.title||'শিক্ষক')}<br>${escapeHTML(t.dept||'')}<br>${escapeHTML(t.mobile||'')}</small>
+        </div>`).join(''):'<div class="empty-state">শিক্ষক পরিচিতি নেই।</div>';
+    
+    if(admin) admin.innerHTML=list.length?list.map(t=>`
+        <div class="teacher-card">
+            <div class="profile-photo photo-placeholder" style="margin:0 auto 6px">👨‍🏫</div>
+            <b>${escapeHTML(t.name)}</b>
+            <small>${escapeHTML(t.title||'শিক্ষক')}<br>${escapeHTML(t.mobile||'')}</small>
+        </div>`).join(''):'<div class="empty-state">কোনো শিক্ষক নেই।</div>';
+}
+
+// ================= শিক্ষক যোগ করা =================
+async function addTeacher(){
+    let name=document.getElementById('addTeacherName').value.trim();
+    let title=document.getElementById('addTeacherTitle').value.trim();
+    let mobile=document.getElementById('addTeacherMobile').value.trim();
+    let dept=document.getElementById('addTeacherDept').value.trim();
+    
+    if(!name||!mobile){alert('নাম ও মোবাইল দিন।');return}
+    
+    try {
+        let newRef = window.firebasePush(window.firebaseRef(window.firebaseDb, 'teachers/'));
+        await window.firebaseSet(newRef, {
+            name: name,
+            title: title,
+            mobile: mobile,
+            dept: dept,
+            role: 'teacher',
+            createdAt: new Date().toISOString()
+        });
+        alert('শিক্ষক ডেটাবেসে যুক্ত হয়েছে!');
+        ['addTeacherName','addTeacherTitle','addTeacherMobile','addTeacherDept'].forEach(id=>document.getElementById(id).value='');
+        loadAllAdminData();
+    } catch (error) {
+        alert("শিক্ষক যোগ ব্যর্থ: " + error.message);
+    }
+}
+
+// ================= স্ট্যাটস ও অন্যান্য =================
+function renderAdminStats(){
+    let s = Object.keys(fbStudents).length;
+    let t = Object.keys(fbTeachers).length;
+    let a=document.getElementById('totalStudentsStat');
+    let b=document.getElementById('totalTeachersStat');
+    if(a)a.textContent=s; if(b)b.textContent=t;
+}
+
+function renderAdmissionRows(){
+    let host=document.getElementById('admissionRows');
+    if(!host)return;
+    let students = Object.values(fbStudents);
+    host.innerHTML=students.length?students.map(s=>`<tr><td>${escapeHTML(s.uid||'')}</td><td>${escapeHTML(s.name||'')}</td><td>${escapeHTML(s.dept||'')}</td></tr>`).join(''):'<tr><td colspan="3">কোনো শিক্ষার্থী নেই</td></tr>';
+}
+
+function escapeHTML(s){s=String(s??'');return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function copyNum(id){let val=document.getElementById(id).textContent; if(navigator.clipboard){navigator.clipboard.writeText(val).then(()=>alert('কপি হয়েছে: '+val)).catch(()=>alert('নম্বর: '+val))}else alert('নম্বর: '+val)}
+
+function previewImage(input,imgId){let f=input.files&&input.files[0];if(!f)return;let img=document.getElementById(imgId);img.src=URL.createObjectURL(f);img.classList.remove('hide')}
+
+function saveTeacherEntry(){alert('এই ফিচারটি আপাতত ডেমো মোডে আছে।');}
+
+// এই ফাংশনগুলো আপাতত খালি রাখা হলো, যাতে এরর না আসে
+function renderDeptStudents(){}
+function loadAttendanceList(){}
+function saveAttendance(){}
+function markAllPresent(){}
+function cancelDeptEdit(){}
+function saveDeptStudent(){}
+function publishNotice(){}
+function loadNotice(){}
+function findResult(){}
+function renderPublishedResults(){}
+function renderAdminResults(){}
+function renderHifzRecords(){}
+function saveHifzRecord(){}
+function saveTeacherProfile(){}
+function updateProfilePhoto(){}
+function exportBackup(){}
+function importBackup(){}
+function changeAdminPassword(){}
+
 </script>
+
+<!-- Firebase Config এবং Module Script -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+  import { getDatabase, ref, get, set, push } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBzXra5L39ZAd1cFS6BEfPr3Mq1oHCrv6k",
+    authDomain: "management-dkm-app.firebaseapp.com",
+    databaseURL: "https://management-dkm-app-default-rtdb.firebaseio.com",
+    projectId: "management-dkm-app",
+    storageBucket: "management-dkm-app.firebasestorage.app",
+    messagingSenderId: "330717789567",
+    appId: "1:330717789567:web:8e72e95dc9d3a9cf2fee4a"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getDatabase(app);
+
+  // গ্লোবালি এক্সেস করার জন্য window-এ সেভ করা হচ্ছে
+  window.firebaseAuth = auth;
+  window.firebaseDb = db;
+  window.firebaseRef = ref;
+  window.firebaseGet = get;
+  window.firebaseSet = set;
+  window.firebasePush = push;
+  window.signInWithEmailAndPassword = signInWithEmailAndPassword;
+  window.createUserWithEmailAndPassword = createUserWithEmailAndPassword;
+  window.firebaseSignOut = signOut;
+
+  console.log("Firebase initialized and ready!");
+</script>
+
+<script src="//cdn.jsdelivr.net/npm/eruda"></script>
+<script>eruda.init();</script>
 </body>
 </html>

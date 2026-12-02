@@ -173,4 +173,25 @@ function exportBackup(){let keys=['dskm_students','dskm_teachers','dskm_departme
 function importBackup(input){let file=input.files?.[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{try{let obj=JSON.parse(reader.result);if(!obj.data||!confirm('ব্যাকআপের তথ্য বর্তমান ডেটার সাথে প্রতিস্থাপন/পুনরুদ্ধার করবেন?'))return;Object.entries(obj.data).forEach(([k,v])=>localStorage.setItem(k,v));alert('ব্যাকআপ পুনরুদ্ধার হয়েছে। পৃষ্ঠা রিফ্রেশ করা হচ্ছে।');location.reload()}catch(e){alert('ফাইলটি সঠিক ব্যাকআপ JSON নয়।')}};reader.readAsText(file);input.value=''}
 function installPrompt(){alert('ব্রাউজারের ⋮ মেনু খুলে “হোম স্ক্রিনে যোগ করুন” অথবা “অ্যাপ ইনস্টল করুন” নির্বাচন করুন।')}
 </script>
-</body></html>
+</body><script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getDatabase } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBzXra5L39ZAd1cFS6BEfPr3Mq1oHCrv6k",
+  authDomain: "management-dkm-app.firebaseapp.com",
+  databaseURL: "https://management-dkm-app-default-rtdb.firebaseio.com",
+  projectId: "management-dkm-app",
+  storageBucket: "management-dkm-app.firebasestorage.app",
+  messagingSenderId: "330717789567",
+  appId: "1:330717789567:web:8e72e95dc9d3a9cf2fee4a"
+};
+
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db   = getDatabase(app);
+
+// টেস্ট: কনসোলে দেখাবে Firebase ঠিকমতো লোড হয়েছে কি না
+console.log("Firebase initialized:", app.name);
+</script></html>

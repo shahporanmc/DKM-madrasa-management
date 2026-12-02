@@ -3,71 +3,119 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#164b37">
+<meta name="theme-color" content="#104b38">
 <title>ভর্তি আবেদন | ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--green:#164b37;--green2:#226447;--gold:#c6a45c;--ink:#24382d;--muted:#66766b;--line:#e2e9e3;--soft:#f5f8f5;--red:#b74436}
+:root{
+  --green:#104b38;
+  --green2:#17664b;
+  --gold:#c7a45b;
+  --mint:#eaf4ef;
+  --bg:#f4f7f5;
+  --white:#fff;
+  --ink:#18332a;
+  --muted:#687b73;
+  --line:#d7e5dd;
+  --red:#c83e43;
+  --shadow:0 8px 24px rgba(16,75,56,.08);
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f3f6f3;color:var(--ink);font-family:"Noto Sans Bengali",sans-serif;line-height:1.75}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri',sans-serif;line-height:1.75;-webkit-tap-highlight-color:transparent}
 .wrap{width:min(880px,calc(100% - 24px));margin:22px auto 40px}
-.hero{background:linear-gradient(135deg,#103c2c,#1d6043);color:#fff;border-radius:20px;padding:30px 22px;text-align:center;position:relative;overflow:hidden;box-shadow:0 12px 28px rgba(22,75,55,.12)}
-.hero:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;border:1px solid rgba(226,202,145,.18);right:-90px;top:-95px;box-shadow:0 0 0 25px rgba(226,202,145,.035),0 0 0 55px rgba(226,202,145,.025}
-.seal{width:56px;height:56px;margin:0 auto 10px;border:1px solid rgba(218,194,127,.65);border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.09);font-size:27px}
-.hero .small{margin:0;color:#dfd0a2;font-size:13px}
-.hero h1{font-size:clamp(22px,4vw,30px);line-height:1.6;margin:5px 0;font-weight:700}
-.hero .desc{margin:4px auto 0;max-width:620px;color:#e8f0eb;font-size:13px}
-.fee-pill{display:inline-flex;margin-top:16px;background:#d8bd78;color:#163e2e;border-radius:30px;padding:7px 16px;font-weight:700;font-size:14px}
-.progress{margin:18px 0 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
-.progress-row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:#53665a}
-.progressbar{height:6px;border-radius:9px;background:#e8eee9;margin-top:9px;overflow:hidden}
-.progressbar span{display:block;width:0;height:100%;background:var(--green2);transition:width .2s}
-.section{background:#fff;border:1px solid var(--line);border-radius:17px;margin-top:15px;padding:20px;box-shadow:0 3px 13px rgba(20,50,32,.025)}
-.section-head{display:flex;align-items:center;gap:11px;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid #edf1ed}
-.section-icon{width:40px;height:40px;border-radius:12px;background:#eaf2ec;display:grid;place-items:center;font-size:20px}
-.section-head h2{margin:0;font-size:17px;color:var(--green);font-weight:700}
-.section-head p{margin:1px 0 0;color:var(--muted);font-size:11px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+
+/* হিরো সেকশন */
+.hero{background:linear-gradient(135deg, #104b38, #1c7052);color:#fff;border-radius:20px;padding:30px 22px;text-align:center;position:relative;overflow:hidden;box-shadow:0 12px 28px rgba(16,75,56,.15)}
+.hero:after{content:'۞';position:absolute;right:-20px;bottom:-40px;font-size:150px;color:rgba(255,255,255,.05)}
+.seal{width:60px;height:60px;margin:0 auto 12px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);font-size:28px}
+.hero .small{margin:0;color:#e4f2e9;font-size:14px;font-weight:500}
+.hero h1{font-size:clamp(22px,4vw,28px);line-height:1.5;margin:6px 0;font-weight:700}
+.hero .desc{margin:4px auto 0;max-width:620px;color:#c9dfd4;font-size:14px}
+.fee-pill{display:inline-flex;margin-top:16px;background:var(--gold);color:#20392e;border-radius:30px;padding:8px 20px;font-weight:700;font-size:14px;box-shadow:0 4px 10px rgba(0,0,0,.1)}
+
+/* প্রোগ্রেস বার */
+.progress{margin:18px 0 0;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 20px;box-shadow:var(--shadow)}
+.progress-row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--green);font-weight:600}
+.progressbar{height:8px;border-radius:9px;background:var(--mint);margin-top:10px;overflow:hidden}
+.progressbar span{display:block;width:0;height:100%;background:linear-gradient(90deg, var(--green), var(--green2));transition:width .3s ease}
+
+/* সেকশন কার্ড */
+.section{background:var(--white);border:1px solid var(--line);border-radius:16px;margin-top:16px;padding:22px;box-shadow:0 4px 15px rgba(16,75,56,.04);transition:transform .2s}
+.section:hover{transform:translateY(-2px)}
+.section-head{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:18px;border-bottom:1px dashed var(--line)}
+.section-icon{width:44px;height:44px;border-radius:12px;background:var(--mint);color:var(--green);display:grid;place-items:center;font-size:22px}
+.section-head h2{margin:0;font-size:18px;color:var(--green);font-weight:700}
+.section-head p{margin:2px 0 0;color:var(--muted);font-size:12px}
+
+/* ফর্ম গ্রিড */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .field{min-width:0}
 .field.full{grid-column:1/-1}
-label{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:#344d3d}
+label{display:block;font-size:14px;font-weight:600;margin:0 0 8px;color:var(--ink)}
 .req{color:var(--red)}
-input,select,textarea{font-family:inherit;font-size:14px;width:100%;border:1px solid #dce5de;border-radius:10px;background:#fff;padding:11px 12px;color:#263a30;outline:none;transition:border .15s,box-shadow .15s}
-input:focus,select:focus,textarea:focus{border-color:#5b9875;box-shadow:0 0 0 3px rgba(37,105,70,.09)}
-textarea{min-height:92px;resize:vertical}
-.hint{font-size:11px;color:#718075;margin:5px 0 0}
-.upload{border:1px dashed #c9d8cd;background:#f8fbf8;border-radius:12px;padding:13px}
-.upload input{padding:8px;border:0;background:transparent}
-.preview{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}
-.preview img{width:72px;height:72px;object-fit:cover;border:1px solid #dce6df;border-radius:9px;background:#fff}
-.preview .filename{font-size:12px;align-self:center;color:#4d6254;overflow-wrap:anywhere}
-.payment-box{border:1px solid #e4ebdf;border-radius:13px;background:#f8faf7;padding:15px}
-.payment-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.amount{font-size:24px;font-weight:700;color:var(--green)}
-.pay-number{font-size:18px;font-weight:700;letter-spacing:.4px}
-.copy-btn{border:1px solid #cbd9ce;border-radius:8px;padding:8px 11px;background:#fff;color:var(--green);font-family:inherit;font-weight:600;cursor:pointer}
-.payment-note{font-size:12px;color:#5e7163;margin:10px 0 0}
-.methods{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-.method{display:flex;gap:7px;align-items:center;border:1px solid #dce5de;border-radius:9px;padding:9px 12px;font-size:13px;background:#fff}
+input,select,textarea{font-family:inherit;font-size:14px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--white);padding:12px 14px;color:var(--ink);outline:none;transition:all .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(16,75,56,.1)}
+textarea{min-height:90px;resize:vertical}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+
+/* ফাইল আপলোড */
+.upload{border:2px dashed var(--line);background:#fafcfb;border-radius:12px;padding:16px;transition:border-color .2s}
+.upload:hover{border-color:var(--green)}
+.upload input{padding:8px;border:0;background:transparent;cursor:pointer}
+.preview{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.preview img{width:80px;height:80px;object-fit:cover;border:2px solid var(--mint);border-radius:10px;background:var(--white);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.preview .filename{font-size:13px;align-self:center;color:var(--muted);overflow-wrap:anywhere}
+
+/* পেমেন্ট সেকশন */
+.payment-box{border:1px solid #e4ebdf;border-radius:14px;background:linear-gradient(to right bottom, #f8faf7, #fff);padding:18px;box-shadow:inset 0 2px 10px rgba(0,0,0,.01)}
+.payment-top{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+.amount{font-size:26px;font-weight:800;color:var(--green)}
+.pay-number{font-size:20px;font-weight:700;letter-spacing:.5px;color:var(--green2)}
+.copy-btn{border:1px solid var(--line);border-radius:8px;padding:9px 14px;background:var(--white);color:var(--green);font-family:inherit;font-weight:600;cursor:pointer;transition:all .2s}
+.copy-btn:hover{background:var(--mint);border-color:var(--green)}
+.payment-note{font-size:13px;color:var(--muted);margin:14px 0 0;line-height:1.6}
+.methods{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.method{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:14px;background:var(--white);cursor:pointer;transition:all .2s}
+.method:hover{border-color:var(--green);background:var(--mint)}
 .method input{width:auto;margin:0;accent-color:var(--green)}
-.notice{background:#fff8e8;border:1px solid #f0dfb8;color:#6c5728;border-radius:11px;padding:12px;font-size:12px;line-height:1.75;margin-top:12px}
-.checkline{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#526458}
-.checkline input{width:auto;margin-top:5px;accent-color:var(--green)}
-.submit-row{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
-.submit{flex:1;min-width:190px;border:0;border-radius:11px;background:var(--green);color:#fff;padding:13px 16px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
-.submit:hover{background:#103d2d}
-.reset{border:1px solid #dce5de;background:#fff;color:#4b6152;border-radius:11px;padding:12px 16px;font-family:inherit;font-weight:600;cursor:pointer}
-.status{display:none;margin-top:16px;padding:15px;border-radius:12px;border:1px solid #d4e4d7;background:#edf6ef;color:#24563a}
-.status.show{display:block}
-.status h3{margin:0 0 7px;font-size:16px}
-.status p{font-size:13px;margin:4px 0}
-.footer{text-align:center;color:#6c7b70;font-size:12px;padding:20px 10px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#173f2e;color:#fff;border-radius:10px;padding:10px 16px;font-size:13px;transition:.2s;z-index:20}
+
+/* নোটিশ ও চেকলিস্ট */
+.notice{background:#fff8e7;border:1px solid #ecd69a;color:#76541b;border-radius:12px;padding:14px;font-size:13px;line-height:1.7;margin-top:16px}
+.notice strong{color:#6a4910}
+.checkline{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink);cursor:pointer}
+.checkline input{width:auto;margin-top:6px;accent-color:var(--green);transform:scale(1.2)}
+
+/* সাবমিট বাটন */
+.submit-row{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+.submit{flex:1;min-width:200px;border:0;border-radius:12px;background:linear-gradient(135deg, var(--green), var(--green2));color:#fff;padding:15px 20px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 6px 15px rgba(16,75,56,.2);transition:all .2s}
+.submit:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,75,56,.3)}
+.reset{border:1px solid var(--line);background:var(--white);color:var(--muted);border-radius:12px;padding:14px 20px;font-family:inherit;font-weight:600;cursor:pointer;transition:all .2s}
+.reset:hover{background:#f0f0f0;color:var(--ink)}
+
+/* সাকসেস স্টেটাস */
+.status{display:none;margin-top:20px;padding:20px;border-radius:14px;border:1px solid #b7dfc4;background:#edf7f0;color:#1e4d30;box-shadow:0 4px 15px rgba(30,77,48,.05)}
+.status.show{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.status h3{margin:0 0 8px;font-size:18px;color:var(--green)}
+.status p{font-size:14px;margin:6px 0}
+
+.footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 10px}
+
+/* টোস্ট মেসেজ */
+.toast{position:fixed;bottom:30px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--green);color:#fff;border-radius:30px;padding:12px 24px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.2);transition:.3s;z-index:50}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:620px){.wrap{width:calc(100% - 18px);margin:10px auto 26px}.hero{padding:25px 15px;border-radius:16px}.section{padding:16px;border-radius:14px}.grid{grid-template-columns:1fr;gap:12px}.field.full{grid-column:auto}.section-head h2{font-size:16px}.submit-row{flex-direction:column}.reset{width:100%}}
-@media print{body{background:#fff}.wrap{width:100%;margin:0}.hero,.section{box-shadow:none;break-inside:avoid}}
+
+@media(max-width:620px){
+  .wrap{width:calc(100% - 20px);margin:10px auto 30px}
+  .hero{padding:24px 16px;border-radius:16px}
+  .section{padding:18px;border-radius:14px}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .field.full{grid-column:auto}
+  .submit-row{flex-direction:column}
+  .reset{width:100%}
+}
 </style>
 </head>
 <body>
@@ -152,12 +200,12 @@ textarea{min-height:92px;resize:vertical}
           <label class="method"><input type="radio" name="paymentMethod" value="অন্যান্য"> অন্যান্য</label>
         </div>
       </div>
-      <div class="grid" style="margin-top:14px">
+      <div class="grid" style="margin-top:16px">
         <div class="field"><label for="payerPhone">যে নম্বর থেকে টাকা পাঠানো হয়েছে <span class="req">*</span></label><input id="payerPhone" name="payerPhone" type="tel" inputmode="tel" required placeholder="01XXXXXXXXX"></div>
         <div class="field"><label for="transactionId">ট্রানজেকশন আইডি (TrxID) <span class="req">*</span></label><input id="transactionId" name="transactionId" required placeholder="পেমেন্টের TrxID লিখুন"></div>
         <div class="field full"><label>পেমেন্টের স্ক্রিনশট (ঐচ্ছিক)</label><div class="upload"><input type="file" id="paymentProof" name="paymentProof" accept="image/*"><div class="preview" id="paymentProofPreview"></div><p class="hint">পেমেন্ট নিশ্চিত করার সহায়ক প্রমাণ · সর্বোচ্চ ৫ MB</p></div></div>
       </div>
-      <div class="notice"><strong>গুরুত্বপূর্ণ:</strong> এই HTML ফর্মে পেমেন্ট তথ্য নেওয়া হচ্ছে, কিন্তু এটি স্বয়ংক্রিয়ভাবে টাকা গ্রহণ বা TrxID যাচাই করে না। কর্তৃপক্ষ পেমেন্ট যাচাই করে আবেদন নিশ্চিত করবেন। অনলাইনে সত্যিকারের জমা ও ফাইল গ্রহণ চালু করতে নিরাপদ সার্ভার/Firebase সংযোগ প্রয়োজন।</div>
+      <div class="notice"><strong>গুরুত্বপূর্ণ:</strong> এই HTML ফর্মে পেমেন্ট তথ্য নেওয়া হচ্ছে, কিন্তু এটি স্বয়ংক্রিয়ভাবে টাকা গ্রহণ বা TrxID যাচাই করে না। কর্তৃপক্ষ পেমেন্ট যাচাই করে আবেদন নিশ্চিত করবেন।</div>
     </section>
 
     <section class="section">
@@ -171,7 +219,7 @@ textarea{min-height:92px;resize:vertical}
         <h3>ফর্মের তথ্য যাচাই সম্পন্ন হয়েছে</h3>
         <p id="statusMessage"></p>
         <p><strong>নোট:</strong> এই নমুনা ফর্মে তথ্য আপনার ডিভাইসের বাইরে পাঠানো হচ্ছে না। অনলাইন জমার ব্যবস্থা চালু করতে সার্ভার সংযুক্ত করতে হবে।</p>
-        <button type="button" class="copy-btn" onclick="downloadSummary()">আবেদনের সারাংশ ডাউনলোড</button>
+        <button type="button" class="copy-btn" style="margin-top:10px" onclick="downloadSummary()">আবেদনের সারাংশ ডাউনলোড</button>
       </div>
     </section>
   </form>
@@ -179,6 +227,7 @@ textarea{min-height:92px;resize:vertical}
   <footer class="footer">ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা, হেফজখানা ও এতিমখানা<br>বাটনাতলী, মানিকছড়ি, খাগড়াছড়ি পার্বত্য জেলা</footer>
 </div>
 <div class="toast" id="toast">কপি হয়েছে</div>
+
 <script>
 const fileInputs = [
   ['studentPhoto','studentPhotoPreview'],

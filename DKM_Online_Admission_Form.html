@@ -34,7 +34,6 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .hero .logo{margin:0 auto 12px;background:#ffffff16;color:white;border-color:var(--gold);width:58px;height:58px;font-size:27px}
 .hero h1{font-size:22px;line-height:1.45;margin-bottom:7px}
 .hero p{font-size:13px;color:#e4f2e9}
-.hero .est{color:#f0d79b;margin-top:8px;font-size:12px}
 .notice{margin:13px 0;background:#fff8e7;border:1px solid #ecd69a;border-radius:12px;padding:12px;color:#76541b;font-size:13px}
 .notice strong{color:#6a4910}
 .card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;margin:13px 0;box-shadow:0 6px 22px rgba(16,75,56,.045)}
@@ -123,15 +122,11 @@ th{background:var(--green);color:#fff}
     <section id="page-home" class="page active">
         <div class="hero">
             <div class="logo"><img src="logo.png" alt="Logo"></div>
-            <h1>ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা</h1>
-            <p>হেফজখানা ও এতিমখানা</p>
-            <div class="est">স্থাপিত: ২০০০ ইং</div>
+            <h1>ঢাকাইয়া শিবির মাদ্রাসা আপস এ আপনাকে স্বাগতম</h1>
         </div>
         <div id="homeNotice" class="notice"><strong>জরুরি নোটিশ:</strong> আগামী ১০ই ডিসেম্বর ২০২৬, বৃহস্পতিবার ৮ম বার্ষিক ওয়াজ মাহফিল ও হাফেজদের দস্তরবন্দি অনুষ্ঠিত হবে।</div>
         <div class="grid">
             <button class="quick" onclick="goPage('departments')"><span class="ico">📖</span>বিভাগসমূহ</button>
-            <button class="quick" onclick="goPage('routine')"><span class="ico">📅</span>ক্লাস রুটিন</button>
-            <button class="quick" onclick="goPage('results')"><span class="ico">📊</span>পরীক্ষার ফলাফল</button>
             <button class="quick" onclick="openAdmission()"><span class="ico">📝</span>অনলাইন ভর্তি</button>
             <button class="quick" onclick="goPage('teachers')"><span class="ico">👨‍🏫</span>শিক্ষকবৃন্দ</button>
             <button class="quick" onclick="goPage('donation')"><span class="ico">🤝</span>সদকা ও অনুদান</button>
@@ -141,7 +136,6 @@ th{background:var(--green);color:#fff}
             <div class="grid">
                 <a class="quick" href="madrasa_porichiti.html" target="_blank" rel="noopener" style="text-decoration:none"><span class="ico">🕌</span>মাদ্রাসার বিস্তারিত পরিচিতি</a>
                 <a class="quick" href="vorti_যোগাযোগ.html" target="_blank" rel="noopener" style="text-decoration:none"><span class="ico">☎️</span>ভর্তি ও যোগাযোগ</a>
-                <a class="quick" href="DKM_Online_Admission_Form.html" target="_blank" rel="noopener" style="text-decoration:none"><span class="ico">📝</span>অনলাইন ভর্তি আবেদন</a>
             </div>
         </div>
         <div class="card"><h2 class="card-title">মাদ্রাসার পরিচিতি</h2><p style="font-size:14px;line-height:1.8">দ্বীনি শিক্ষা, সহীহ কুরআন তিলাওয়াত, হিফজুল কুরআন এবং সাধারণ শিক্ষার সমন্বয়ে শিক্ষার্থীদের আদর্শ মানুষ হিসেবে গড়ে তোলাই আমাদের লক্ষ্য।</p></div>
@@ -151,36 +145,6 @@ th{background:var(--green);color:#fff}
     <!-- বিভাগ পেজ -->
     <section id="page-departments" class="page">
         <div class="card"><h2 class="card-title">📖 মাদ্রাসার বিভাগসমূহ</h2><div class="dept"><b>১. নূরানী ও মক্তব বিভাগ</b><p>শিশুদের সহীহ তাজবিদসহ কুরআন ও প্রাথমিক বাংলা, ইংরেজি এবং গণিত শিক্ষা।</p></div><div class="dept"><b>২. নাজেরা বিভাগ</b><p>পূর্ণ ৩০ পারা কুরআন শরীফ দেখে বিশুদ্ধভাবে তিলাওয়াত শিক্ষা।</p></div><div class="dept"><b>৩. হেফজুল কুরআন বিভাগ</b><p>অভিজ্ঞ হাফেজ ও ক্বারী সাহেবদের তত্ত্বাবধানে সম্পূর্ণ কুরআন মুখস্থকরণ।</p></div><div class="dept"><b>৪. এতিমখানা বিভাগ</b><p>অসহায় ও এতিম শিক্ষার্থীদের বিনামূল্যে থাকা, খাওয়া ও লেখাপড়ার ব্যবস্থা।</p></div></div>
-        <div class="card" id="deptManagerCard">
-            <h2 class="card-title">🧑‍🎓 সকল বিভাগ ও শিক্ষার্থী ব্যবস্থাপনা</h2>
-            <p class="small">নার্সারি, ১ম–৪র্থ শ্রেণি ও হেফজখানার শিক্ষার্থী যোগ, খোঁজা, সম্পাদনা ও মুছে ফেলার ব্যবস্থা।</p>
-            <div class="field"><label>বিভাগ নির্বাচন</label><select id="deptManageSelect" class="input" onchange="renderDeptStudents()"><option>নার্সারি</option><option>১ম শ্রেণি</option><option>২য় শ্রেণি</option><option>৩য় শ্রেণি</option><option>৪র্থ শ্রেণি</option><option>হেফজখানা</option><option>নাজেরা বিভাগ</option></select></div>
-            <div class="field"><label>নাম / রোল / অভিভাবক / মোবাইল খুঁজুন</label><input id="deptSearch" class="input" oninput="renderDeptStudents()" placeholder="অনুসন্ধান করুন"></div>
-            <div class="field"><label>শিক্ষার্থীর নাম *</label><input id="deptStudentName" class="input" placeholder="নাম"></div>
-            <div class="grid"><div class="field"><label>রোল / আইডি</label><input id="deptStudentRoll" class="input" placeholder="রোল"></div><div class="field"><label>অভিভাবকের নাম</label><input id="deptStudentGuardian" class="input" placeholder="অভিভাবক"></div><div class="field"><label>মোবাইল নম্বর</label><input id="deptStudentPhone" class="input" inputmode="tel" placeholder="মোবাইল"></div><div class="field"><label>ঠিকানা</label><input id="deptStudentAddress" class="input" placeholder="ঠিকানা"></div></div>
-            <button class="btn btn-green" style="width:100%" onclick="saveDeptStudent()">শিক্ষার্থী যোগ / আপডেট</button>
-            <button class="btn btn-outline" style="width:100%;margin-top:8px" onclick="cancelDeptEdit()">ফর্ম পরিষ্কার</button>
-            <div id="deptStudentsList" class="table-wrap" style="margin-top:12px"></div>
-        </div>
-        <div class="card" id="attendanceModule">
-            <h2 class="card-title">📅 দৈনিক হাজিরা ব্যবস্থাপনা</h2>
-            <div class="grid"><div class="field"><label>বিভাগ</label><select id="attDept" class="input"><option>নার্সারি</option><option>১ম শ্রেণি</option><option>২য় শ্রেণি</option><option>৩য় শ্রেণি</option><option>৪র্থ শ্রেণি</option><option>হেফজখানা</option><option>নাজেরা বিভাগ</option></select></div><div class="field"><label>তারিখ</label><input type="date" id="attDate" class="input"></div></div>
-            <button class="btn btn-outline" onclick="loadAttendanceList()">শিক্ষার্থী তালিকা দেখুন</button>
-            <button class="btn btn-green" onclick="markAllPresent()">সবাই উপস্থিত</button>
-            <div id="attendanceList" style="margin-top:12px"></div>
-            <button class="btn btn-green" style="width:100%;margin-top:10px" onclick="saveAttendance()">হাজিরা সংরক্ষণ</button>
-            <div class="field" style="margin-top:14px"><label>মাসিক রিপোর্ট</label><div class="grid"><input type="month" id="attMonth" class="input"><button class="btn btn-outline" onclick="attendanceReport()">রিপোর্ট দেখুন</button></div></div>
-            <div id="attendanceReportBox" class="notice hide"></div>
-        </div>
-    </section>
-
-    <!-- রুটিন পেজ -->
-    <section id="page-routine" class="page"><div class="card"><h2 class="card-title">📅 দৈনিক ক্লাস ও আমলের সময়সূচি</h2><div class="table-wrap"><table><thead><tr><th>সময়</th><th>কার্যক্রম</th></tr></thead><tbody><tr><td>ফজরের আগে ও পরে</td><td>সবক ও কুরআন তিলাওয়াত</td></tr><tr><td>সকাল ৮:০০ – ১:০০</td><td>নূরানী ও সাধারণ ক্লাস</td></tr><tr><td>যোহরের পর</td><td>সবকের পারা</td></tr><tr><td>মাগরিবের পর</td><td>আমুখতা ও মাসআলা শিক্ষা</td></tr></tbody></table></div><p class="small" style="margin-top:10px">বিশেষ প্রয়োজনে সময়সূচি পরিবর্তিত হতে পারে।</p></div></section>
-
-    <!-- রেজাল্ট পেজ -->
-    <section id="page-results" class="page">
-        <div class="card"><h2 class="card-title">📊 পরীক্ষার ফলাফল অনুসন্ধান</h2><div class="field"><label>বিভাগ নির্বাচন করুন</label><select class="input" id="resDept"><option>নার্সারি</option><option>১ম শ্রেণি</option><option>২য় শ্রেণি</option><option>৩য় শ্রেণি</option><option>৪র্থ শ্রেণি</option><option>হেফজখানা</option><option>নাজেরা বিভাগ</option></select></div><div class="field"><label>শিক্ষার্থী নম্বর / রোল</label><input class="input" id="resRoll" placeholder="আইডি বা রোল লিখুন"></div><button class="btn btn-green" style="width:100%" onclick="findResult()">ফলাফল দেখুন</button><div id="resOutput" class="notice hide" style="margin-top:14px"></div>
-        <div class="card" style="margin-top:12px"><h3 style="color:var(--green);margin-bottom:8px">প্রকাশিত ফলাফল</h3><div class="field"><label>পরীক্ষা / বছর / শিক্ষার্থী</label><input id="resExamFilter" class="input" placeholder="খুঁজুন" oninput="renderPublishedResults()"></div><div id="publishedResults"></div></div></div>
     </section>
 
     <!-- শিক্ষক পেজ -->
@@ -189,66 +153,82 @@ th{background:var(--green);color:#fff}
     <!-- অনুদান পেজ -->
     <section id="page-donation" class="page"><div class="card"><h2 class="card-title">🤝 সদকা, যাকাত ও অনুদান</h2><p style="line-height:1.7">এতিমখানা ও মাদ্রাসার উন্নয়নে আপনার অনুদান সহযোগিতা কাম্য।</p><div class="dept"><b>বিকাশ</b><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><strong id="bkash">01854990042</strong><button class="btn btn-outline" onclick="copyNum('bkash')">কপি</button></div></div><div class="dept"><b>নগদ</b><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><strong id="nagad">01629430718</strong><button class="btn btn-outline" onclick="copyNum('nagad')">কপি</button></div></div><p class="small">অনুদান পাঠানোর আগে মাদ্রাসা কর্তৃপক্ষের সঙ্গে নম্বরটি নিশ্চিত করুন।</p></div></section>
 
+    <!-- অনলাইন ভর্তি পেজ -->
+    <section id="page-admission" class="page">
+        <div class="card">
+            <h2 class="card-title">📝 অনলাইন ভর্তি ফর্ম</h2>
+            <div class="field"><label>শিক্ষার্থীর পূর্ণ নাম *</label><input id="admName" class="input" placeholder="বাংলায় পূর্ণ নাম"></div>
+            <div class="field"><label>জন্ম তারিখ *</label><input id="admDob" type="date" class="input"></div>
+            <div class="field"><label>ভর্তির শ্রেণী *</label>
+                <select id="admClass" class="input">
+                    <option value="">নির্বাচন করুন</option>
+                    <option>শিশু শ্রেণি / নার্সারি</option>
+                    <option>১ম শ্রেণি</option>
+                    <option>২য় শ্রেণী</option>
+                    <option>৩য় শ্রেণী</option>
+                    <option>৪র্থ শ্রেণী</option>
+                    <option>হেফজখানা</option>
+                </select>
+            </div>
+            <div class="field"><label>পিতার নাম *</label><input id="admFather" class="input" placeholder="পিতার নাম"></div>
+            <div class="field"><label>মাতার নাম *</label><input id="admMother" class="input" placeholder="মাতার নাম"></div>
+            <div class="field"><label>মোবাইল নম্বর *</label><input id="admMobile" type="tel" class="input" placeholder="01XXXXXXXXX"></div>
+            <div class="field"><label>বর্তমান ঠিকানা *</label><textarea id="admAddress" class="input" rows="2" placeholder="গ্রাম, ডাকঘর, উপজেলা, জেলা"></textarea></div>
+        </div>
+        
+        <div class="card" style="border: 2px solid var(--gold);">
+            <h2 class="card-title" style="color:var(--gold);">💳 ভর্তি ফি পরিশোধ (১০০ টাকা)</h2>
+            <p style="font-size:13px;margin-bottom:10px;">ভর্তি আবেদন নিশ্চিত করতে নিচের নম্বরে <b>১০০ টাকা</b> বিকাশ বা নগদ করুন।</p>
+            <div class="dept" style="text-align:center; background:var(--mint);">
+                <b style="font-size:16px;">বিকাশ / নগদ (পার্সোনাল)</b>
+                <div style="font-size:24px; font-weight:bold; color:var(--green); margin:10px 0;">০১৬১১২২০৭৬৬</div>
+                <button class="btn btn-green" onclick="navigator.clipboard.writeText('01611220766'); alert('নম্বর কপি হয়েছে!');">নম্বর কপি করুন</button>
+            </div>
+            <div class="field" style="margin-top:15px;"><label>যে নম্বর থেকে টাকা পাঠিয়েছেন *</label><input id="admSender" type="tel" class="input" placeholder="01XXXXXXXXX"></div>
+            <div class="field"><label>ট্রানজেকশন আইডি (TrxID) *</label><input id="admTrx" class="input" placeholder="যেমন: 9A8B7C6D"></div>
+        </div>
+
+        <button class="btn btn-green" style="width:100%; padding:14px; font-size:16px; margin-bottom:20px;" onclick="submitAdmission()">আবেদন জমা দিন</button>
+    </section>
+
     <!-- পোর্টাল পেজ -->
     <section id="page-portal" class="page">
         <div class="card" id="authCard">
             <h2 class="card-title">🔐 শিক্ষার্থী ও কর্মী পোর্টাল</h2>
-            <div class="seg"><button id="loginTab" class="active" onclick="switchAuth('login')">পোর্টাল লগইন</button><button id="registerTab" onclick="switchAuth('register')">নতুন নিবন্ধন</button></div>
             <div id="loginForm">
-                <label class="field-label">ভূমিকা নির্বাচন করুন</label>
-                <div class="roles"><button class="role active" onclick="pickRole(this,'শিক্ষার্থী','DSKM001')">🎓 শিক্ষার্থী</button><button class="role" onclick="pickRole(this,'শিক্ষক / স্টাফ','TCH001')">👨‍🏫 শিক্ষক / স্টাফ</button><button class="role" onclick="pickRole(this,'অ্যাডমিন','ADMIN')">⚙️ অ্যাডমিন</button></div>
-                <div class="field"><label id="loginIdLabel">শিক্ষার্থী নম্বর</label><input id="loginId" class="input" placeholder="যেমন: DSKM001"></div>
+                <div class="field"><label id="loginIdLabel">অ্যাডমিন আইডি</label><input id="loginId" class="input" placeholder="যেমন: ADMIN"></div>
                 <div class="field"><label>পাসওয়ার্ড</label><input id="loginPass" class="input" type="password" placeholder="পাসওয়ার্ড লিখুন"></div>
                 <button class="btn btn-green" style="width:100%" onclick="login()">লগইন করুন</button>
-                <p class="hint">প্রথমবার অ্যাডমিন লগইন: আইডি ADMIN, পাসওয়ার্ড DKM2000। লগইনের পর পাসওয়ার্ড পরিবর্তন করুন।<br>নতুন শিক্ষার্থী? <a onclick="switchAuth('register')">এখনই নিবন্ধন করুন</a></p>
             </div>
-            <div id="registerForm" class="hide">
-                <div class="field"><label>শিক্ষার্থীর পূর্ণ নাম</label><input id="regName" class="input" placeholder="পূর্ণ নাম"></div>
-                <div class="field"><label>পিতার নাম</label><input id="regFather" class="input" placeholder="পিতার নাম"></div>
-                <div class="field"><label>ভর্তিচ্ছু বিভাগ</label><select id="regDept" class="input"><option>নূরানী বিভাগ</option><option>নাজেরা বিভাগ</option><option>হেফজ বিভাগ</option><option>এতিমখানা বিভাগ (ফ্রি আবাসিক)</option></select></div>
-                <div class="field"><label>অভিভাবকের মোবাইল নম্বর</label><input id="regMobile" class="input" inputmode="tel" placeholder="মোবাইল নম্বর"></div>
-                <div class="field"><label>পাসওয়ার্ড সেট করুন</label><input id="regPass" class="input" type="password" placeholder="কমপক্ষে ৪ অক্ষর"></div>
-                <div class="field"><label>শিক্ষার্থীর ছবি (ঐচ্ছিক)</label><input id="regPhoto" class="input" type="file" accept="image/*" onchange="previewImage(this,'regPhotoPreview')"><img id="regPhotoPreview" class="profile-photo hide" alt="শিক্ষার্থীর ছবির পূর্বরূপ" style="margin-top:8px"></div>
-                <button class="btn btn-green" style="width:100%" onclick="registerStudent()">নিবন্ধন সম্পন্ন করুন</button>
-                <p class="hint">পূর্বে নিবন্ধন করা আছে? <a onclick="switchAuth('login')">পোর্টাল লগইন করুন</a></p>
-            </div>
-        </div>
-
-        <!-- স্টুডেন্ট প্যানেল -->
-        <div id="studentPanel" class="card hide">
-            <div class="card-title" style="justify-content:space-between">শিক্ষার্থী ড্যাশবোর্ড <button class="logout" onclick="logout()">লগআউট</button></div>
-            <div class="dash-hero"><h3>আসসালামু আলাইকুম, <span id="stuName">শিক্ষার্থী</span></h3><p>শিক্ষার্থী নম্বর: <span id="stuId"></span></p></div>
-            <div class="profile-head"><img id="stuPhoto" class="profile-photo photo-placeholder" src="" alt="শিক্ষার্থীর ছবি"><div><b id="stuProfileName">শিক্ষার্থীর নাম</b><div class="small" id="stuProfileDept">বিভাগ</div><label class="photo-upload">ছবি পরিবর্তন করুন<input type="file" accept="image/*" onchange="updateProfilePhoto(this,'student')"></label></div></div>
-            <div class="profile-details"><div class="profile-detail"><small>শিক্ষার্থী আইডি</small><b id="profileStuId">—</b></div><div class="profile-detail"><small>বিভাগ</small><b id="profileStuDept">—</b></div></div>
-            <div class="stats"><div class="stat"><strong id="stuAttendanceStat">—</strong><span>এই মাসে উপস্থিতি</span></div><div class="stat"><strong id="stuHifzStat">—</strong><span>সর্বশেষ হিফজ অগ্রগতি</span></div><div class="stat"><strong id="stuFeeStat">তথ্য নেই</strong><span>মাসিক বেতন</span></div><div class="stat"><strong id="stuResultStat">—</strong><span>সর্বশেষ ফলাফল</span></div></div>
-        </div>
-
-        <!-- টিচার প্যানেল -->
-        <div id="teacherPanel" class="card hide">
-            <div class="card-title" style="justify-content:space-between">শিক্ষক / স্টাফ প্যানেল <button class="logout" onclick="logout()">লগআউট</button></div>
-            <div class="profile-head"><img id="teacherPhoto" class="profile-photo photo-placeholder" src="" alt="শিক্ষকের ছবি"><div><b id="teacherProfileName">শিক্ষক / স্টাফ</b><div class="small">নিজের প্রোফাইল ছবি যোগ করুন</div><label class="photo-upload">ছবি আপলোড<input type="file" accept="image/*" onchange="updateProfilePhoto(this,'teacher')"></label></div></div>
-            <div class="profile-details"><div class="profile-detail"><small>নাম</small><b><input id="teacherName" class="input" placeholder="শিক্ষকের নাম"></b></div><div class="profile-detail"><small>পদবি</small><b><input id="teacherDesignation" class="input" placeholder="পদবি"></b></div><div class="profile-detail"><small>মোবাইল</small><b><input id="teacherPhone" class="input" inputmode="tel" placeholder="মোবাইল নম্বর"></b></div><div class="profile-detail"><small>বিভাগ</small><b><input id="teacherDept" class="input" placeholder="বিভাগ"></b></div></div>
-            <button class="btn btn-outline" style="width:100%;margin:10px 0" onclick="saveTeacherProfile()">শিক্ষক প্রোফাইল সংরক্ষণ</button>
-            <div class="field"><label>শিক্ষার্থী আইডি</label><input class="input" id="teachStudentId" placeholder="DSKM001"></div>
-            <div class="field"><label>আজকের সবক ও মন্তব্য</label><textarea class="input" id="teachNote" rows="3" placeholder="সবক, সবকি, আমুখতা ও মন্তব্য লিখুন"></textarea></div>
-            <div class="field"><label>হাজিরা অবস্থা</label><select class="input" id="teachAttendance"><option>উপস্থিত</option><option>অনুপস্থিত</option><option>ছুটি</option></select></div>
-            <button class="btn btn-green" style="width:100%" onclick="saveTeacherEntry()">তথ্য সংরক্ষণ করুন</button>
-            <div class="admin-section" style="margin-top:14px"><h3 style="color:var(--green);margin-bottom:8px">📖 দৈনিক হিফজ / সবক রিপোর্ট</h3><div class="grid"><div class="field"><label>তারিখ</label><input id="hifzDate" type="date" class="input"></div><div class="field"><label>শিক্ষার্থী আইডি / রোল</label><input id="hifzStudent" class="input" placeholder="আইডি বা রোল"></div><div class="field"><label>সাবক</label><input id="hifzSabak" class="input" placeholder="আজকের নতুন সবক"></div><div class="field"><label>সাবকি</label><input id="hifzSabqi" class="input" placeholder="পূর্বের পড়া"></div><div class="field"><label>আমুখতা / দৌর</label><input id="hifzDaur" class="input" placeholder="পুনরাবৃত্তি"></div><div class="field"><label>মান / মূল্যায়ন</label><select id="hifzGrade" class="input"><option>মুমতাজ</option><option>জায়্যিদ জিদ্দান</option><option>জায়্যিদ</option><option>মাকবুল</option><option>দুর্বল</option></select></div></div><div class="field"><label>শিক্ষকের মন্তব্য</label><textarea id="hifzNote" class="input" rows="2" placeholder="মন্তব্য"></textarea></div><button class="btn btn-green" style="width:100%" onclick="saveHifzRecord()">হিফজ রিপোর্ট সংরক্ষণ</button><div id="hifzRecords" style="margin-top:10px"></div></div>
-            <div id="teacherSaved" class="notice hide"></div>
         </div>
 
         <!-- অ্যাডমিন প্যানেল -->
         <div id="adminPanel" class="card hide">
             <div class="card-title" style="justify-content:space-between">অ্যাডমিন কন্ট্রোল প্যানেল <button class="logout" onclick="logout()">লগআউট</button></div>
-            <div class="stats" id="adminStats"><div class="stat"><strong id="totalStudentsStat">০</strong><span>মোট নিবন্ধিত শিক্ষার্থী</span></div><div class="stat"><strong id="totalTeachersStat">০</strong><span>মোট শিক্ষক</span></div></div>
-            <div class="admin-section"><h3 style="color:var(--green);margin-bottom:8px">🔑 অ্যাডমিন পাসওয়ার্ড পরিবর্তন</h3><div class="field"><label>নতুন পাসওয়ার্ড</label><input id="adminNewPassword" type="password" class="input" placeholder="কমপক্ষে ৬ অক্ষর"></div><button class="btn btn-outline" onclick="changeAdminPassword()" style="width:100%;margin-bottom:10px">পাসওয়ার্ড পরিবর্তন করুন</button>
-            <div class="admin-section"><h3 style="color:var(--green);margin-bottom:8px">🗂️ ডেটা ব্যাকআপ ও পুনরুদ্ধার</h3><p class="small">এই ডিভাইসের সংরক্ষিত তথ্য JSON ফাইলে ডাউনলোড করুন। প্রয়োজনে সেই ফাইল দিয়ে পুনরুদ্ধার করা যাবে।</p><button class="btn btn-outline" onclick="exportBackup()" style="width:100%;margin:8px 0">ডেটা ব্যাকআপ ডাউনলোড</button><label class="photo-upload">ব্যাকআপ ফাইল থেকে ডেটা ফিরিয়ে আনুন<input type="file" accept="application/json,.json" onchange="importBackup(this)"></label></div>
-            <h3 style="margin:16px 0 8px;color:var(--green)">নতুন শিক্ষক / স্টাফ যুক্ত করুন</h3><div class="field"><label>শিক্ষকের নাম</label><input id="addTeacherName" class="input" placeholder="পূর্ণ নাম"></div><div class="field"><label>পদবি</label><input id="addTeacherTitle" class="input" placeholder="যেমন: হেফজ শিক্ষক"></div><div class="field"><label>মোবাইল নম্বর</label><input id="addTeacherMobile" class="input" inputmode="tel" placeholder="মোবাইল নম্বর"></div><div class="field"><label>বিভাগ</label><input id="addTeacherDept" class="input" placeholder="যে বিভাগে দায়িত্ব"></div><div class="field"><label>লগইন পাসওয়ার্ড</label><input id="addTeacherPassword" class="input" type="password" placeholder="কমপক্ষে ৪ অক্ষর"></div><div class="field"><label>শিক্ষকের ছবি</label><input id="addTeacherPhoto" class="input" type="file" accept="image/*" onchange="previewImage(this,'addTeacherPreview')"><img id="addTeacherPreview" class="profile-photo hide" alt="ছবির পূর্বরূপ" style="margin-top:8px"></div><button class="btn btn-green" style="width:100%" onclick="addTeacher()">শিক্ষক যুক্ত করুন</button><div id="adminTeacherList" class="teacher-list"></div>
-            <div class="field" style="margin-top:14px"><label>হোম পেজের জরুরি নোটিশ পরিবর্তন করুন</label><textarea id="newNotice" class="input" rows="3" placeholder="নতুন নোটিশ লিখুন"></textarea></div><button class="btn btn-green" style="width:100%" onclick="publishNotice()">নোটিশ প্রকাশ করুন</button>
-            <h3 style="margin:18px 0 8px;color:var(--green)">নতুন নিবন্ধিত শিক্ষার্থী তালিকা</h3><div class="table-wrap"><table><thead><tr><th>আইডি</th><th>নাম</th><th>বিভাগ</th></tr></thead><tbody id="admissionRows"></tbody></table></div>
-            <div class="admin-section" id="resultPublishAdmin"><h3 style="color:var(--green);margin-bottom:8px">📊 ফলাফল প্রকাশ ও নম্বর এন্ট্রি</h3><div class="grid"><div class="field"><label>বিভাগ</label><select id="pubDept" class="input"><option>নার্সারি</option><option>১ম শ্রেণি</option><option>২য় শ্রেণি</option><option>৩য় শ্রেণি</option><option>৪র্থ শ্রেণি</option><option>হেফজখানা</option><option>নাজেরা বিভাগ</option></select></div><div class="field"><label>পরীক্ষার নাম</label><input id="pubExam" class="input" placeholder="অর্ধবার্ষিক / বার্ষিক"></div><div class="field"><label>বছর</label><input id="pubYear" class="input" value="2026"></div><div class="field"><label>শিক্ষার্থীর নাম</label><input id="pubName" class="input" placeholder="নাম"></div><div class="field"><label>রোল / আইডি</label><input id="pubRoll" class="input" placeholder="রোল / আইডি"></div><div class="field"><label>বিষয়</label><input id="pubSubject" class="input" placeholder="বিষয়"></div><div class="field"><label>প্রাপ্ত নম্বর</label><input id="pubMarks" class="input" type="number" min="0" placeholder="প্রাপ্ত নম্বর"></div><div class="field"><label>পূর্ণ নম্বর</label><input id="pubFull" class="input" type="number" min="1" value="100"></div><div class="field"><label>পাস নম্বর</label><input id="pubPass" class="input" type="number" min="0" value="33"></div></div><button class="btn btn-green" style="width:100%" onclick="publishResult()">ফলাফল সংরক্ষণ ও প্রকাশ</button><div id="adminResultList" style="margin-top:10px"></div></div>
-            <div class="admin-section"><h3 style="color:var(--green);margin-bottom:8px">🧑‍🎓 শিক্ষার্থী প্রোফাইল ও ছবি</h3><p class="small">নিবন্ধিত শিক্ষার্থীদের ছবি, আইডি ও বিভাগ এখানে একসাথে দেখা যাবে।</p><input class="input searchbox" id="studentSearch" placeholder="নাম, আইডি বা বিভাগ দিয়ে খুঁজুন" oninput="renderStudentCards()"><div id="studentCards" class="student-list"></div></div>
+            <div class="stats" id="adminStats">
+                <div class="stat"><strong id="totalStudentsStat">০</strong><span>মোট ভর্তি আবেদন</span></div>
+                <div class="stat"><strong id="totalTeachersStat">০</strong><span>মোট শিক্ষক</span></div>
             </div>
+            
+            <div class="admin-section" style="margin-top:15px;">
+                <h3 style="color:var(--green);margin-bottom:8px">🗂️ ডেটা ব্যাকআপ ও পুনরুদ্ধার</h3>
+                <button class="btn btn-outline" onclick="exportBackup()" style="width:100%;margin:8px 0">ডেটা ব্যাকআপ ডাউনলোড</button>
+                <label class="photo-upload">ব্যাকআপ ফাইল থেকে ডেটা ফিরিয়ে আনুন<input type="file" accept="application/json,.json" onchange="importBackup(this)"></label>
+            </div>
+            
+            <h3 style="margin:16px 0 8px;color:var(--green)">নতুন শিক্ষক যুক্ত করুন</h3>
+            <div class="field"><label>শিক্ষকের নাম</label><input id="addTeacherName" class="input" placeholder="পূর্ণ নাম"></div>
+            <div class="field"><label>পদবি</label><input id="addTeacherTitle" class="input" placeholder="যেমন: হেফজ শিক্ষক"></div>
+            <div class="field"><label>মোবাইল নম্বর</label><input id="addTeacherMobile" class="input" inputmode="tel" placeholder="মোবাইল নম্বর"></div>
+            <div class="field"><label>বিভাগ</label><input id="addTeacherDept" class="input" placeholder="যে বিভাগে দায়িত্ব"></div>
+            <button class="btn btn-green" style="width:100%" onclick="addTeacher()">শিক্ষক যুক্ত করুন</button>
+            <div id="adminTeacherList" class="teacher-list"></div>
+
+            <div class="field" style="margin-top:14px"><label>হোম পেজের জরুরি নোটিশ পরিবর্তন করুন</label><textarea id="newNotice" class="input" rows="3" placeholder="নতুন নোটিশ লিখুন"></textarea></div>
+            <button class="btn btn-green" style="width:100%" onclick="publishNotice()">নোটিশ প্রকাশ করুন</button>
+
+            <h3 style="margin:18px 0 8px;color:var(--green)">নতুন ভর্তি আবেদন তালিকা</h3>
+            <div class="table-wrap"><table><thead><tr><th>নাম</th><th>শ্রেণী</th><th>TrxID</th></tr></thead><tbody id="admissionRows"></tbody></table></div>
         </div>
     </section>
 
@@ -258,27 +238,15 @@ th{background:var(--green);color:#fff}
 <nav class="bottom">
     <button class="nav active" id="nav-home" onclick="goPage('home')"><span>⌂</span>হোম</button>
     <button class="nav" id="nav-departments" onclick="goPage('departments')"><span>📖</span>বিভাগ</button>
-    <button class="nav" id="nav-routine" onclick="goPage('routine')"><span>📅</span>রুটিন</button>
+    <button class="nav" id="nav-admission" onclick="openAdmission()"><span>📝</span>ভর্তি</button>
     <button class="nav" id="nav-donation" onclick="goPage('donation')"><span>🤲</span>অনুদান</button>
     <button class="nav" id="nav-portal" onclick="goPage('portal')"><span>👤</span>পোর্টাল</button>
 </nav>
 
 <!-- মূল লজিক স্ক্রিপ্ট -->
 <script>
-let selectedRole='শিক্ষার্থী';
-let studentCount=1;
-
-// ফায়ারবেজ থেকে লোড হওয়া ডেটা জমা রাখার ভেরিয়েবল
 let fbTeachers = {};
-let fbStudents = {};
-let fbDeptStudents = {};
-let fbResults = {};
-let fbAttendance = {};
-
-window.addEventListener('DOMContentLoaded',()=>{
-    // পেজ লোড হওয়ার পর ফায়ারবেজ থেকে ডেটা নিয়ে আসা হবে
-    // (এই ফাংশনগুলো শেষের module স্ক্রিপ্টে কল করা হবে)
-});
+let fbAdmissions = {};
 
 function goPage(name){
     document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -289,11 +257,9 @@ function goPage(name){
     if(nav)nav.classList.add('active');
     window.scrollTo({top:0,behavior:'smooth'});
 }
-function openAdmission(){goPage('portal');switchAuth('register')}
-function switchAuth(mode){document.getElementById('loginForm').classList.toggle('hide',mode!=='login');document.getElementById('registerForm').classList.toggle('hide',mode!=='register');document.getElementById('loginTab').classList.toggle('active',mode==='login');document.getElementById('registerTab').classList.toggle('active',mode==='register');}
-function pickRole(el,role,sample){document.querySelectorAll('.role').forEach(x=>x.classList.remove('active'));el.classList.add('active');selectedRole=role;document.getElementById('loginIdLabel').textContent=role+' নম্বর (যেমন: '+sample+')';document.getElementById('loginId').placeholder='যেমন: '+sample;}
+function openAdmission(){goPage('admission')}
 
-// ================= লগইন ও অথেনটিকেশন =================
+// ================= লগইন =================
 async function login(){
     let id=document.getElementById('loginId').value.trim();
     let pass=document.getElementById('loginPass').value;
@@ -313,23 +279,12 @@ async function login(){
         
         if (snapshot.exists()) {
             let role = snapshot.val().role;
-            
             document.getElementById('authCard').classList.add('hide');
-            ['studentPanel','teacherPanel','adminPanel'].forEach(x=>document.getElementById(x).classList.add('hide'));
-
-            if (role === 'admin' || selectedRole === 'অ্যাডমিন') {
-                document.getElementById('adminPanel').classList.remove('hide');
-                loadAllAdminData(); // অ্যাডমিন ডেটা লোড
-            } else if (role === 'teacher') {
-                document.getElementById('teacherPanel').classList.remove('hide');
-                loadTeacherData(user.uid);
-            } else {
-                document.getElementById('studentPanel').classList.remove('hide');
-                loadStudentData(user.uid);
-            }
+            document.getElementById('adminPanel').classList.remove('hide');
+            loadAllAdminData();
             alert("লগইন সফল হয়েছে!");
         } else {
-            alert("আপনার রোল ডেটাবেসে সেট করা নেই!");
+            alert("ডেটাবেসে আপনার রোল (admin) সেট করা নেই!");
         }
     } catch (error) {
         alert("লগইন ব্যর্থ!\n" + error.message);
@@ -339,124 +294,84 @@ async function login(){
 function logout(){
     window.firebaseSignOut(window.firebaseAuth);
     document.getElementById('authCard').classList.remove('hide');
-    ['studentPanel','teacherPanel','adminPanel'].forEach(x=>document.getElementById(x).classList.add('hide'));
+    document.getElementById('adminPanel').classList.add('hide');
     document.getElementById('loginPass').value='';
 }
 
-// ================= শিক্ষার্থী নিবন্ধন =================
-async function registerStudent(){
-    let name=document.getElementById('regName').value.trim();
-    let father=document.getElementById('regFather').value.trim();
-    let dept=document.getElementById('regDept').value;
-    let mob=document.getElementById('regMobile').value.trim();
-    let pass=document.getElementById('regPass').value;
-    
-    if(!name||!mob||!pass){alert('নাম, মোবাইল ও পাসওয়ার্ড দিন।');return}
-    if(pass.length<6){alert('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।');return}
+// ================= অনলাইন ভর্তি ফর্ম =================
+async function submitAdmission(){
+    let name = document.getElementById('admName').value.trim();
+    let dob = document.getElementById('admDob').value;
+    let cls = document.getElementById('admClass').value;
+    let father = document.getElementById('admFather').value.trim();
+    let mother = document.getElementById('admMother').value.trim();
+    let mobile = document.getElementById('admMobile').value.trim();
+    let address = document.getElementById('admAddress').value.trim();
+    let sender = document.getElementById('admSender').value.trim();
+    let trx = document.getElementById('admTrx').value.trim();
+
+    if(!name || !dob || !cls || !father || !mobile || !sender || !trx){
+        alert('তারকা চিহ্নিত (*) সব ঘর পূরণ করুন।'); return;
+    }
 
     try {
-        // ফেক ইমেইল তৈরি (মোবাইল নম্বর দিয়ে)
-        let email = mob + '@student.dkm.com'; 
-        
-        // ১. Auth অ্যাকাউন্ট তৈরি
-        const userCredential = await window.createUserWithEmailAndPassword(window.firebaseAuth, email, pass);
-        const user = userCredential.user;
-
-        // ২. ডেটাবেসে রোল সেট
-        await window.firebaseSet(window.firebaseRef(window.firebaseDb, 'users/' + user.uid), {
-            role: 'student',
-            name: name,
-            mobile: mob
+        let newRef = window.firebasePush(window.firebaseRef(window.firebaseDb, 'admissions/'));
+        await window.firebaseSet(newRef, {
+            name, dob, class: cls, father, mother, mobile, address, sender, trx,
+            status: 'pending',
+            date: new Date().toISOString()
         });
-
-        // ৩. ডেটাবেসে বিস্তারিত তথ্য সেভ
-        let newStudentRef = window.firebasePush(window.firebaseRef(window.firebaseDb, 'students/'));
-        await window.firebaseSet(newStudentRef, {
-            name: name,
-            father: father,
-            dept: dept,
-            mobile: mob,
-            uid: user.uid,
-            createdAt: new Date().toISOString()
-        });
-
-        alert('নিবন্ধন সফল হয়েছে! আপনি এখন লগইন করতে পারেন।');
-        ['regName','regFather','regMobile','regPass'].forEach(x=>document.getElementById(x).value='');
-        switchAuth('login');
-    } catch (error) {
-        alert("নিবন্ধন ব্যর্থ! সমস্যা: " + error.message);
+        alert('আপনার ভর্তি আবেদন সফলভাবে জমা হয়েছে! আমরা পেমেন্ট যাচাই করে যোগাযোগ করব।');
+        goPage('home');
+        // ফর্ম খালি করা
+        ['admName','admDob','admClass','admFather','admMother','admMobile','admAddress','admSender','admTrx'].forEach(id=>document.getElementById(id).value='');
+    } catch (e) {
+        alert('আবেদন জমা দিতে সমস্যা হয়েছে: ' + e.message);
     }
 }
 
 // ================= অ্যাডমিন ডেটা লোড =================
 async function loadAllAdminData(){
-    // শিক্ষার্থী লোড
-    const studSnap = await window.firebaseGet(window.firebaseRef(window.firebaseDb, 'students/'));
-    fbStudents = studSnap.val() || {};
-    renderStudentCards();
-
     // শিক্ষক লোড
     const teachSnap = await window.firebaseGet(window.firebaseRef(window.firebaseDb, 'teachers/'));
     fbTeachers = teachSnap.val() || {};
     renderTeachers();
 
-    // ফলাফল লোড
-    const resSnap = await window.firebaseGet(window.firebaseRef(window.firebaseDb, 'results/'));
-    fbResults = resSnap.val() || {};
-    renderAdminResults();
+    // ভর্তি আবেদন লোড
+    const admSnap = await window.firebaseGet(window.firebaseRef(window.firebaseDb, 'admissions/'));
+    fbAdmissions = admSnap.val() || {};
+    renderAdmissions();
     
-    renderAdminStats();
-    renderAdmissionRows();
+    document.getElementById('totalStudentsStat').textContent = Object.keys(fbAdmissions).length;
+    document.getElementById('totalTeachersStat').textContent = Object.keys(fbTeachers).length;
 }
 
-// ================= শিক্ষার্থী কার্ড রেন্ডার =================
-function renderStudentCards(){
-    let host=document.getElementById('studentCards');
-    if(!host)return;
-    
-    let q=(document.getElementById('studentSearch')?.value||'').trim().toLowerCase();
-    let filtered = Object.values(fbStudents).filter(s => 
-        (s.name||'').toLowerCase().includes(q) || 
-        (s.dept||'').toLowerCase().includes(q)
-    );
-
-    if(!filtered.length){
-        host.innerHTML='<div class="empty-state" style="grid-column:1/-1">কোনো শিক্ষার্থী পাওয়া যায়নি।</div>';
-        return;
-    }
-    
-    host.innerHTML=filtered.map(s=>`
-        <article class="student-card">
-            <div class="profile-photo photo-placeholder" style="margin:0 auto 7px">🎓</div>
-            <b>${escapeHTML(s.name||'নাম নেই')}</b>
-            <small>${escapeHTML(s.dept||'')}</small>
-            <small>${escapeHTML(s.mobile||'')}</small>
-        </article>
-    `).join('');
-}
-
-// ================= শিক্ষক রেন্ডার =================
+// ================= রেন্ডার ফাংশন =================
 function renderTeachers(){
     let list = Object.values(fbTeachers);
-    let pub=document.getElementById('publicTeacherList');
     let admin=document.getElementById('adminTeacherList');
-    
-    if(pub) pub.innerHTML=list.length?list.map(t=>`
-        <div class="teacher-card">
-            <div class="profile-photo photo-placeholder" style="margin:0 auto 6px">👨‍🏫</div>
-            <b>${escapeHTML(t.name)}</b>
-            <small>${escapeHTML(t.title||'শিক্ষক')}<br>${escapeHTML(t.dept||'')}<br>${escapeHTML(t.mobile||'')}</small>
-        </div>`).join(''):'<div class="empty-state">শিক্ষক পরিচিতি নেই।</div>';
     
     if(admin) admin.innerHTML=list.length?list.map(t=>`
         <div class="teacher-card">
             <div class="profile-photo photo-placeholder" style="margin:0 auto 6px">👨‍🏫</div>
-            <b>${escapeHTML(t.name)}</b>
-            <small>${escapeHTML(t.title||'শিক্ষক')}<br>${escapeHTML(t.mobile||'')}</small>
+            <b>${t.name}</b>
+            <small>${t.title||'শিক্ষক'}<br>${t.mobile||''}</small>
         </div>`).join(''):'<div class="empty-state">কোনো শিক্ষক নেই।</div>';
 }
 
-// ================= শিক্ষক যোগ করা =================
+function renderAdmissions(){
+    let host=document.getElementById('admissionRows');
+    if(!host)return;
+    let list = Object.values(fbAdmissions).reverse();
+    host.innerHTML=list.length?list.map(a=>`
+        <tr>
+            <td>${a.name}</td>
+            <td>${a.class}</td>
+            <td>${a.trx}</td>
+        </tr>`).join(''):'<tr><td colspan="3">কোনো আবেদন নেই</td></tr>';
+}
+
+// ================= শিক্ষক যোগ =================
 async function addTeacher(){
     let name=document.getElementById('addTeacherName').value.trim();
     let title=document.getElementById('addTeacherTitle').value.trim();
@@ -468,14 +383,9 @@ async function addTeacher(){
     try {
         let newRef = window.firebasePush(window.firebaseRef(window.firebaseDb, 'teachers/'));
         await window.firebaseSet(newRef, {
-            name: name,
-            title: title,
-            mobile: mobile,
-            dept: dept,
-            role: 'teacher',
-            createdAt: new Date().toISOString()
+            name, title, mobile, dept, role: 'teacher', createdAt: new Date().toISOString()
         });
-        alert('শিক্ষক ডেটাবেসে যুক্ত হয়েছে!');
+        alert('শিক্ষক যুক্ত হয়েছে!');
         ['addTeacherName','addTeacherTitle','addTeacherMobile','addTeacherDept'].forEach(id=>document.getElementById(id).value='');
         loadAllAdminData();
     } catch (error) {
@@ -483,56 +393,19 @@ async function addTeacher(){
     }
 }
 
-// ================= স্ট্যাটস ও অন্যান্য =================
-function renderAdminStats(){
-    let s = Object.keys(fbStudents).length;
-    let t = Object.keys(fbTeachers).length;
-    let a=document.getElementById('totalStudentsStat');
-    let b=document.getElementById('totalTeachersStat');
-    if(a)a.textContent=s; if(b)b.textContent=t;
+// ================= অন্যান্য =================
+function publishNotice(){
+    let txt = document.getElementById('newNotice').value;
+    if(txt){ document.getElementById('homeNotice').innerHTML = '<strong>জরুরি নোটিশ:</strong> ' + txt; alert('নোটিশ আপডেট হয়েছে।'); }
 }
-
-function renderAdmissionRows(){
-    let host=document.getElementById('admissionRows');
-    if(!host)return;
-    let students = Object.values(fbStudents);
-    host.innerHTML=students.length?students.map(s=>`<tr><td>${escapeHTML(s.uid||'')}</td><td>${escapeHTML(s.name||'')}</td><td>${escapeHTML(s.dept||'')}</td></tr>`).join(''):'<tr><td colspan="3">কোনো শিক্ষার্থী নেই</td></tr>';
-}
-
-function escapeHTML(s){s=String(s??'');return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-
-function copyNum(id){let val=document.getElementById(id).textContent; if(navigator.clipboard){navigator.clipboard.writeText(val).then(()=>alert('কপি হয়েছে: '+val)).catch(()=>alert('নম্বর: '+val))}else alert('নম্বর: '+val)}
-
-function previewImage(input,imgId){let f=input.files&&input.files[0];if(!f)return;let img=document.getElementById(imgId);img.src=URL.createObjectURL(f);img.classList.remove('hide')}
-
-function saveTeacherEntry(){alert('এই ফিচারটি আপাতত ডেমো মোডে আছে।');}
-
-// এই ফাংশনগুলো আপাতত খালি রাখা হলো, যাতে এরর না আসে
-function renderDeptStudents(){}
-function loadAttendanceList(){}
-function saveAttendance(){}
-function markAllPresent(){}
-function cancelDeptEdit(){}
-function saveDeptStudent(){}
-function publishNotice(){}
-function loadNotice(){}
-function findResult(){}
-function renderPublishedResults(){}
-function renderAdminResults(){}
-function renderHifzRecords(){}
-function saveHifzRecord(){}
-function saveTeacherProfile(){}
-function updateProfilePhoto(){}
-function exportBackup(){}
-function importBackup(){}
-function changeAdminPassword(){}
+function copyNum(id){let val=document.getElementById(id).textContent; if(navigator.clipboard){navigator.clipboard.writeText(val); alert('কপি হয়েছে');}}
 
 </script>
 
-<!-- Firebase Config এবং Module Script -->
+<!-- Firebase Config -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+  import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
   import { getDatabase, ref, get, set, push } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
   const firebaseConfig = {
@@ -549,7 +422,6 @@ function changeAdminPassword(){}
   const auth = getAuth(app);
   const db = getDatabase(app);
 
-  // গ্লোবালি এক্সেস করার জন্য window-এ সেভ করা হচ্ছে
   window.firebaseAuth = auth;
   window.firebaseDb = db;
   window.firebaseRef = ref;
@@ -557,13 +429,10 @@ function changeAdminPassword(){}
   window.firebaseSet = set;
   window.firebasePush = push;
   window.signInWithEmailAndPassword = signInWithEmailAndPassword;
-  window.createUserWithEmailAndPassword = createUserWithEmailAndPassword;
   window.firebaseSignOut = signOut;
 
-  console.log("Firebase initialized and ready!");
+  console.log("Firebase initialized!");
 </script>
 
-<script src="//cdn.jsdelivr.net/npm/eruda"></script>
-<script>eruda.init();</script>
 </body>
 </html>

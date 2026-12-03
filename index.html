@@ -118,7 +118,6 @@ th{background:var(--green);color:#fff}
 </header>
 
 <main class="main">
-    <!-- হোম পেজ -->
     <section id="page-home" class="page active">
         <div class="hero">
             <div class="logo"><img src="logo.png" alt="Logo"></div>
@@ -134,17 +133,8 @@ th{background:var(--green);color:#fff}
             <button class="quick" onclick="goPage('routine-view')"><span class="ico">📅</span>ক্লাস রুটিন</button>
             <button class="quick" onclick="goPage('result-view')"><span class="ico">📊</span>পরীক্ষার ফলাফল</button>
         </div>
-        <div class="card" id="institutionOptions">
-            <h2 class="card-title">🏛️ প্রতিষ্ঠান ও ভর্তি তথ্য</h2>
-            <div class="grid">
-                <a class="quick" href="madrasa_porichiti.html" target="_blank" rel="noopener" style="text-decoration:none"><span class="ico">🕌</span>মাদ্রাসার বিস্তারিত পরিচিতি</a>
-                <a class="quick" href="vorti_যোগাযোগ.html" target="_blank" rel="noopener" style="text-decoration:none"><span class="ico">☎️</span>ভর্তি ও যোগাযোগ</a>
-            </div>
-        </div>
-        <div class="card"><h2 class="card-title">মাদ্রাসার পরিচিতি</h2><p style="font-size:14px;line-height:1.8">দ্বীনি শিক্ষা, সহীহ কুরআন তিলাওয়াত, হিফজুল কুরআন এবং সাধারণ শিক্ষার সমন্বয়ে শিক্ষার্থীদের আদর্শ মানুষ হিসেবে গড়ে তোলাই আমাদের লক্ষ্য।</p></div>
     </section>
 
-    <!-- বিভাগ পেজ -->
     <section id="page-departments" class="page">
         <div class="card"><h2 class="card-title">📖 মাদ্রাসার বিভাগসমূহ</h2>
         <div class="dept"><b>১. নূরানী ও মক্তব বিভাগ</b><p>শিশুদের সহীহ তাজবিদসহ কুরআন ও প্রাথমিক শিক্ষা।</p></div>
@@ -154,25 +144,20 @@ th{background:var(--green);color:#fff}
         </div>
     </section>
 
-    <!-- রুটিন ভিউ পেজ -->
     <section id="page-routine-view" class="page">
         <div class="card"><h2 class="card-title">📅 ক্লাস রুটিন</h2><div id="routineViewList"></div></div>
     </section>
 
-    <!-- রেজাল্ট ভিউ পেজ -->
     <section id="page-result-view" class="page">
         <div class="card"><h2 class="card-title">📊 পরীক্ষার ফলাফল</h2><div id="resultViewList"></div></div>
     </section>
 
-    <!-- শিক্ষক পেজ -->
     <section id="page-teachers" class="page">
-        <div class="card"><h2 class="card-title">👨‍🏫 সম্মানিত শিক্ষকবৃন্দ</h2><div id="publicTeacherList" class="teacher-list"></div><p class="small">অ্যাডমিন প্যানেল থেকে শিক্ষক যোগ করা হলে এখানে ছবি ও পরিচিতিসহ দেখানো হবে।</p></div>
+        <div class="card"><h2 class="card-title">👨‍🏫 সম্মানিত শিক্ষকবৃন্দ</h2><div id="publicTeacherList" class="teacher-list"></div></div>
     </section>
 
-    <!-- অনুদান পেজ -->
-    <section id="page-donation" class="page"><div class="card"><h2 class="card-title">🤝 সদকা, যাকাত ও অনুদান</h2><p style="line-height:1.7">এতিমখানা ও মাদ্রাসার উন্নয়নে আপনার অনুদান সহযোগিতা কাম্য।</p><div class="dept"><b>বিকাশ</b><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><strong id="bkash">01854990042</strong><button class="btn btn-outline" onclick="copyNum('bkash')">কপি</button></div></div><div class="dept"><b>নগদ</b><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><strong id="nagad">01629430718</strong><button class="btn btn-outline" onclick="copyNum('nagad')">কপি</button></div></div><p class="small">অনুদান পাঠানোর আগে মাদ্রাসা কর্তৃপক্ষের সঙ্গে নম্বরটি নিশ্চিত করুন।</p></div></section>
+    <section id="page-donation" class="page"><div class="card"><h2 class="card-title">🤝 সদকা, যাকাত ও অনুদান</h2><p style="line-height:1.7">এতিমখানা ও মাদ্রাসার উন্নয়নে আপনার অনুদান সহযোগিতা কাম্য।</p><div class="dept"><b>বিকাশ</b><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><strong id="bkash">01854990042</strong><button class="btn btn-outline" onclick="copyNum('bkash')">কপি</button></div></div><div class="dept"><b>নগদ</b><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><strong id="nagad">01629430718</strong><button class="btn btn-outline" onclick="copyNum('nagad')">কপি</button></div></div></div></section>
 
-    <!-- অনলাইন ভর্তি পেজ -->
     <section id="page-admission" class="page">
         <div class="card">
             <h2 class="card-title">📝 অনলাইন ভর্তি ফর্ম</h2>
@@ -210,7 +195,6 @@ th{background:var(--green);color:#fff}
         <button class="btn btn-green" style="width:100%; padding:14px; font-size:16px; margin-bottom:20px;" onclick="submitAdmission()">আবেদন জমা দিন</button>
     </section>
 
-    <!-- পোর্টাল পেজ -->
     <section id="page-portal" class="page">
         <div class="card" id="authCard">
             <h2 class="card-title">🔐 পোর্টাল লগইন</h2>
@@ -234,10 +218,10 @@ th{background:var(--green);color:#fff}
                 <div class="stat"><strong id="totalStudentsStat">০</strong><span>মোট ভর্তি আবেদন</span></div>
                 <div class="stat"><strong id="totalTeachersStat">০</strong><span>মোট শিক্ষক</span></div>
             </div>
-
+            
             <div class="admin-section" style="margin-top:15px;">
-                <h3 style="color:var(--green);margin-bottom:8px">📝 ভর্তি আবেদন ব্যবস্থাপনা</h3>
-                <div class="table-wrap"><table><thead><tr><th>নাম</th><th>শ্রেণী</th><th>TrxID</th><th>অ্যাকশন</th></tr></thead><tbody id="admissionRows"></tbody></table></div>
+                <h3 style="color:var(--green);margin-bottom:8px">📝 ভর্তি আবেদন ব্যবস্থাপনা (শিক্ষকরাও দেখতে পারবেন)</h3>
+                <div class="table-wrap"><table><thead><tr><th>নাম</th><th>শ্রেণী</th><th>TrxID</th><th>অ্যাকশন</th></tr></thead><tbody id="admissionRowsAdmin"></tbody></table></div>
             </div>
 
             <div class="admin-section" style="background:#f4f7f5; border-color:var(--green);">
@@ -252,27 +236,68 @@ th{background:var(--green);color:#fff}
             </div>
 
             <div class="admin-section" style="background:#fff8e7; border-color:var(--gold);">
-                <h3 style="color:var(--gold);margin-bottom:8px">📊 ফলাফল প্রকাশ</h3>
-                <div class="field"><label>শিক্ষার্থীর নাম / রোল</label><input id="resStudent" class="input" placeholder="নাম বা রোল"></div>
+                <h3 style="color:var(--gold);margin-bottom:8px">📊 ফলাফল প্রকাশ ও নম্বর এন্ট্রি</h3>
+                <div class="field"><label>শিক্ষার্থীর নাম</label><input id="resStudent" class="input" placeholder="শিক্ষার্থীর নাম"></div>
+                <div class="field"><label>রোল / আইডি</label><input id="resRoll" class="input" placeholder="রোল বা আইডি"></div>
                 <div class="field"><label>পরীক্ষার নাম</label><input id="resExam" class="input" placeholder="যেমন: বার্ষিক পরীক্ষা ২০২৬"></div>
-                <div class="field"><label>ফলাফল (গ্রেড বা নম্বর)</label><input id="resGrade" class="input" placeholder="যেমন: A+ / ৯৫%"></div>
+                <div class="field"><label>বিষয়</label><input id="resSubject" class="input" placeholder="যেমন: কুরআন, হাদিস, গণিত"></div>
+                
+                <div class="grid" style="margin-bottom:13px;">
+                    <div class="field" style="margin-bottom:0;"><label>প্রাপ্ত নম্বর</label><input id="resMarks" type="number" class="input" placeholder="যেমন: 85"></div>
+                    <div class="field" style="margin-bottom:0;"><label>পূর্ণ নম্বর</label><input id="resFullMarks" type="number" class="input" value="100"></div>
+                </div>
                 <button class="btn btn-gold" onclick="publishResult()" style="width:100%">ফলাফল প্রকাশ করুন</button>
             </div>
 
-            <div class="admin-section">
-                <h3 style="color:var(--green);margin-bottom:8px">🗂️ ডেটা ব্যাকআপ</h3>
-                <button class="btn btn-outline" onclick="alert('ব্যাকআপ ফিচার শীঘ্রই আসছে')" style="width:100%;margin:8px 0">ডেটা ব্যাকআপ ডাউনলোড</button>
-            </div>
-            
             <h3 style="margin:16px 0 8px;color:var(--green)">নতুন শিক্ষক যুক্ত করুন</h3>
             <div class="field"><label>শিক্ষকের নাম</label><input id="addTeacherName" class="input" placeholder="পূর্ণ নাম"></div>
-            <div class="field"><label>মোবাইল নম্বর</label><input id="addTeacherMobile" class="input" inputmode="tel" placeholder="মোবাইল নম্বর"></div>
+            <div class="field"><label>মোবাইল নম্বর (লগইন আইডি)</label><input id="addTeacherMobile" class="input" inputmode="tel" placeholder="মোবাইল নম্বর"></div>
             <div class="field"><label>পাসওয়ার্ড</label><input id="addTeacherPass" class="input" type="password" placeholder="কমপক্ষে ৬ অক্ষর"></div>
             <button class="btn btn-green" style="width:100%" onclick="addTeacher()">শিক্ষক যুক্ত করুন</button>
             <div id="adminTeacherList" class="teacher-list"></div>
 
             <div class="field" style="margin-top:14px"><label>হোম পেজের জরুরি নোটিশ পরিবর্তন করুন</label><textarea id="newNotice" class="input" rows="3" placeholder="নতুন নোটিশ লিখুন"></textarea></div>
             <button class="btn btn-green" style="width:100%" onclick="publishNotice()">নোটিশ প্রকাশ করুন</button>
+        </div>
+
+        <!-- শিক্ষক প্যানেল -->
+        <div id="teacherPanel" class="card hide">
+            <div class="card-title" style="justify-content:space-between">শিক্ষক প্যানেল <button class="logout" onclick="logout()">লগআউট</button></div>
+            
+            <div class="admin-section" style="margin-top:15px;">
+                <h3 style="color:var(--green);margin-bottom:8px">📝 ভর্তি আবেদন যাচাই</h3>
+                <div class="table-wrap"><table><thead><tr><th>নাম</th><th>শ্রেণী</th><th>TrxID</th><th>অ্যাকশন</th></tr></thead><tbody id="admissionRowsTeacher"></tbody></table></div>
+            </div>
+
+            <div class="admin-section" style="background:#fff8e7; border-color:var(--gold);">
+                <h3 style="color:var(--gold);margin-bottom:8px">📊 ফলাফল প্রকাশ (শিক্ষক)</h3>
+                <div class="field"><label>শিক্ষার্থীর নাম</label><input id="resStudentT" class="input" placeholder="শিক্ষার্থীর নাম"></div>
+                <div class="field"><label>রোল / আইডি</label><input id="resRollT" class="input" placeholder="রোল বা আইডি"></div>
+                <div class="field"><label>পরীক্ষার নাম</label><input id="resExamT" class="input" placeholder="যেমন: বার্ষিক পরীক্ষা ২০২৬"></div>
+                <div class="field"><label>বিষয়</label><input id="resSubjectT" class="input" placeholder="যেমন: কুরআন"></div>
+                
+                <div class="grid" style="margin-bottom:13px;">
+                    <div class="field" style="margin-bottom:0;"><label>প্রাপ্ত নম্বর</label><input id="resMarksT" type="number" class="input" placeholder="যেমন: 85"></div>
+                    <div class="field" style="margin-bottom:0;"><label>পূর্ণ নম্বর</label><input id="resFullMarksT" type="number" class="input" value="100"></div>
+                </div>
+                <button class="btn btn-gold" onclick="publishResultTeacher()" style="width:100%">ফলাফল প্রকাশ করুন</button>
+            </div>
+            
+            <div class="admin-section" style="background:#f4f7f5; border-color:var(--green);">
+                <h3 style="color:var(--green);margin-bottom:8px">📅 রুটিন দেখুন</h3>
+                <button class="btn btn-outline" onclick="goPage('routine-view')" style="width:100%">ক্লাস রুটিন দেখতে যান</button>
+            </div>
+        </div>
+
+        <!-- শিক্ষার্থী প্যানেল -->
+        <div id="studentPanel" class="card hide">
+            <div class="card-title" style="justify-content:space-between">শিক্ষার্থী ড্যাশবোর্ড <button class="logout" onclick="logout()">লগআউট</button></div>
+            <div class="dash-hero"><h3>আসসালামু আলাইকুম, <span id="stuName">শিক্ষার্থী</span></h3><p>শিক্ষার্থী নম্বর: <span id="stuId"></span></p></div>
+            <div class="profile-head"><img id="stuPhoto" class="profile-photo photo-placeholder" src="" alt="ছবি"><div><b id="stuProfileName">শিক্ষার্থীর নাম</b><div class="small" id="stuProfileDept">বিভাগ</div></div></div>
+            
+            <h3 style="margin-top:15px; color:var(--green);">📊 আমার ফলাফল</h3>
+            <div id="studentResultList" style="margin-top:10px;"></div>
+            <button class="btn btn-outline" onclick="goPage('result-view')" style="width:100%; margin-top:15px;">সব ফলাফল দেখুন</button>
         </div>
     </section>
 
@@ -287,11 +312,11 @@ th{background:var(--green);color:#fff}
     <button class="nav" id="nav-portal" onclick="goPage('portal')"><span>👤</span>পোর্টাল</button>
 </nav>
 
-<!-- মূল লজিক স্ক্রিপ্ট -->
 <script>
 let currentRole = 'admin';
 let fbAdmissions = {};
 let fbTeachers = {};
+let currentUserUid = null;
 
 function goPage(name){
     document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -313,12 +338,12 @@ function pickRole(role) {
     
     if(role === 'admin') {
         document.getElementById('loginId').placeholder = "ADMIN";
-        document.getElementById('loginHint').innerHTML = "প্রথমবার অ্যাডমিন লগইন: আইডি ADMIN, পাসওয়ার্ড আপনার সেট করা।";
+        document.getElementById('loginHint').innerHTML = "প্রথমবার অ্যাডমিন লগইন: আইডি ADMIN।";
     } else if(role === 'teacher') {
         document.getElementById('loginId').placeholder = "মোবাইল নম্বর";
-        document.getElementById('loginHint').innerHTML = "";
+        document.getElementById('loginHint').innerHTML = "শিক্ষকের মোবাইল নম্বর ও পাসওয়ার্ড দিন।";
     } else {
-        document.getElementById('loginId').placeholder = "শিক্ষার্থী আইডি / মোবাইল";
+        document.getElementById('loginId').placeholder = "শিক্ষার্থী আইডি";
         document.getElementById('loginHint').innerHTML = "";
     }
 }
@@ -342,6 +367,7 @@ async function login(){
     try {
         const userCredential = await window.signInWithEmailAndPassword(window.firebaseAuth, email, pass);
         const user = userCredential.user;
+        currentUserUid = user.uid;
 
         const dbRef = window.firebaseRef(window.firebaseDb, 'users/' + user.uid);
         const snapshot = await window.firebaseGet(dbRef);
@@ -352,9 +378,13 @@ async function login(){
             
             if (role === 'admin') {
                 document.getElementById('adminPanel').classList.remove('hide');
-                loadAllAdminData();
+                loadAllData('admin');
+            } else if (role === 'teacher') {
+                document.getElementById('teacherPanel').classList.remove('hide');
+                loadAllData('teacher');
             } else {
-                alert("লগইন সফল, তবে এই প্যানেলটি ডেমো মোডে আছে।");
+                document.getElementById('studentPanel').classList.remove('hide');
+                loadStudentData(snapshot.val());
             }
         } else {
             alert("ডেটাবেসে আপনার রোল সেট করা নেই!");
@@ -366,144 +396,56 @@ async function login(){
 
 function logout(){
     window.firebaseSignOut(window.firebaseAuth);
+    currentUserUid = null;
     document.getElementById('authCard').classList.remove('hide');
-    document.getElementById('adminPanel').classList.add('hide');
+    ['adminPanel','teacherPanel','studentPanel'].forEach(x=>document.getElementById(x).classList.add('hide'));
     document.getElementById('loginPass').value='';
 }
 
-// ================= অনলাইন ভর্তি =================
-async function submitAdmission(){
-    let name = document.getElementById('admName').value.trim();
-    let dob = document.getElementById('admDob').value;
-    let cls = document.getElementById('admClass').value;
-    let father = document.getElementById('admFather').value.trim();
-    let mother = document.getElementById('admMother').value.trim();
-    let mobile = document.getElementById('admMobile').value.trim();
-    let address = document.getElementById('admAddress').value.trim();
-    let sender = document.getElementById('admSender').value.trim();
-    let trx = document.getElementById('admTrx').value.trim();
-
-    if(!name || !dob || !cls || !father || !mobile || !sender || !trx){
-        alert('তারকা চিহ্নিত (*) সব ঘর পূরণ করুন।'); return;
-    }
-
-    try {
-        let newRef = window.firebasePush(window.firebaseRef(window.firebaseDb, 'admissions/'));
-        await window.firebaseSet(newRef, {
-            name, dob, class: cls, father, mother, mobile, address, sender, trx,
-            status: 'pending',
-            date: new Date().toISOString()
-        });
-        alert('আপনার ভর্তি আবেদন সফলভাবে জমা হয়েছে!');
-        goPage('home');
-        ['admName','admDob','admClass','admFather','admMother','admMobile','admAddress','admSender','admTrx'].forEach(id=>document.getElementById(id).value='');
-    } catch (e) {
-        alert('আবেদন জমা দিতে সমস্যা হয়েছে: ' + e.message);
-    }
-}
-
-// ================= রুটিন ও ফলাফল =================
-async function publishRoutine(){
-    let cls = document.getElementById('routineClass').value;
-    let text = document.getElementById('routineText').value.trim();
-    if(!text){ alert('রুটিনের বিবরণ লিখুন।'); return; }
-
-    try {
-        let newRef = window.firebasePush(window.firebaseRef(window.firebaseDb, 'routines/'));
-        await window.firebaseSet(newRef, {
-            class: cls, routine: text, date: new Date().toISOString()
-        });
-        alert('রুটিন সফলভাবে প্রকাশ করা হয়েছে!');
-        document.getElementById('routineText').value = '';
-    } catch (e) {
-        alert('সমস্যা হয়েছে: ' + e.message);
-    }
-}
-
-async function publishResult(){
-    let student = document.getElementById('resStudent').value.trim();
-    let exam = document.getElementById('resExam').value.trim();
-    let grade = document.getElementById('resGrade').value.trim();
-    
-    if(!student || !exam || !grade){ alert('সব তথ্য দিন।'); return; }
-
-    try {
-        let newRef = window.firebasePush(window.firebaseRef(window.firebaseDb, 'results/'));
-        await window.firebaseSet(newRef, {
-            student: student, exam: exam, grade: grade, date: new Date().toISOString()
-        });
-        alert('ফলাফল সফলভাবে প্রকাশ করা হয়েছে!');
-        ['resStudent','resExam','resGrade'].forEach(id=>document.getElementById(id).value='');
-    } catch (e) {
-        alert('সমস্যা হয়েছে: ' + e.message);
-    }
-}
-
-async function loadRoutines(){
-    let host = document.getElementById('routineViewList');
-    host.innerHTML = '<div class="empty-state">লোড হচ্ছে...</div>';
-    try {
-        const snap = await window.firebaseGet(window.firebaseRef(window.firebaseDb, 'routines/'));
-        let data = snap.val() || {};
-        let list = Object.values(data).reverse();
-        if(list.length) {
-            host.innerHTML = list.map(r => `<div class="dept"><b>${r.class}</b><p>${r.routine}</p><small class="small">${new Date(r.date).toLocaleDateString()}</small></div>`).join('');
-        } else {
-            host.innerHTML = '<div class="empty-state">কোনো রুটিন প্রকাশ করা হয়নি।</div>';
-        }
-    } catch (e) { host.innerHTML = '<div class="empty-state">লোড করতে সমস্যা হয়েছে।</div>'; }
-}
-
-async function loadResults(){
-    let host = document.getElementById('resultViewList');
-    host.innerHTML = '<div class="empty-state">লোড হচ্ছে...</div>';
-    try {
-        const snap = await window.firebaseGet(window.firebaseRef(window.firebaseDb, 'results/'));
-        let data = snap.val() || {};
-        let list = Object.values(data).reverse();
-        if(list.length) {
-            host.innerHTML = `<table><thead><tr><th>শিক্ষার্থী</th><th>পরীক্ষা</th><th>ফলাফল</th></tr></thead><tbody>${list.map(r => `<tr><td>${r.student}</td><td>${r.exam}</td><td><b>${r.grade}</b></td></tr>`).join('')}</tbody></table>`;
-        } else {
-            host.innerHTML = '<div class="empty-state">কোনো ফলাফল প্রকাশ করা হয়নি।</div>';
-        }
-    } catch (e) { host.innerHTML = '<div class="empty-state">লোড করতে সমস্যা হয়েছে।</div>'; }
-}
-
-// ================= অ্যাডমিন ডেটা লোড =================
-async function loadAllAdminData(){
+// ================= ডেটা লোড (অ্যাডমিন ও শিক্ষক) =================
+async function loadAllData(role){
     const admSnap = await window.firebaseGet(window.firebaseRef(window.firebaseDb, 'admissions/'));
     fbAdmissions = admSnap.val() || {};
-    renderAdmissions();
-    document.getElementById('totalStudentsStat').textContent = Object.keys(fbAdmissions).length;
-
-    const teachSnap = await window.firebaseGet(window.firebaseRef(window.firebaseDb, 'teachers/'));
-    fbTeachers = teachSnap.val() || {};
-    renderTeachers();
-    document.getElementById('totalTeachersStat').textContent = Object.keys(fbTeachers).length;
+    
+    if(role === 'admin') {
+        renderAdmissions('admissionRowsAdmin', true);
+        document.getElementById('totalStudentsStat').textContent = Object.keys(fbAdmissions).length;
+        const teachSnap = await window.firebaseGet(window.firebaseRef(window.firebaseDb, 'teachers/'));
+        fbTeachers = teachSnap.val() || {};
+        renderTeachers();
+        document.getElementById('totalTeachersStat').textContent = Object.keys(fbTeachers).length;
+    } else if (role === 'teacher') {
+        renderAdmissions('admissionRowsTeacher', false);
+    }
 }
 
-function renderAdmissions(){
-    let host=document.getElementById('admissionRows');
+function renderAdmissions(hostId, canApprove){
+    let host=document.getElementById(hostId);
     if(!host)return;
     let list = Object.entries(fbAdmissions).reverse();
-    host.innerHTML=list.length?list.map(([id, a])=>`<tr><td>${a.name}</td><td>${a.class}</td><td>${a.trx}</td><td><button class="btn btn-outline" style="padding:4px 8px;font-size:11px" onclick="approveAdmission('${id}', '${a.name}', '${a.mobile}')">অনুমোদন</button></td></tr>`).join(''):'<tr><td colspan="4">কোনো আবেদন নেই</td></tr>';
+    
+    let actionHeader = canApprove ? '<th>অ্যাকশন</th>' : '<th>অ্যাকশন</th>'; // Both can approve as per rules
+    
+    host.innerHTML=list.length?list.map(([id, a])=>{
+        let btn = `<button class="btn btn-outline" style="padding:4px 8px;font-size:11px" onclick="approveAdmission('${id}', '${a.name}', '${a.mobile}')">অনুমোদন</button>`;
+        return `<tr><td>${a.name}</td><td>${a.class}</td><td>${a.trx}</td><td>${btn}</td></tr>`;
+    }).join(''):`<tr><td colspan="4">কোনো আবেদন নেই</td></tr>`;
 }
 
 async function approveAdmission(id, name, mobile) {
     if(!confirm('এই শিক্ষার্থীকে অনুমোদন করতে চান?')) return;
     try {
-        // শিক্ষার্থীর ডেটা students ফোল্ডারে সেভ করা
         let stdRef = window.firebasePush(window.firebaseRef(window.firebaseDb, 'students/'));
         await window.firebaseSet(stdRef, {
             name: name, mobile: mobile, status: 'approved', date: new Date().toISOString()
         });
-        // ভর্তি আবেদন মুছে ফেলা বা আপডেট করা
         await window.firebaseSet(window.firebaseRef(window.firebaseDb, 'admissions/' + id), null);
         alert('অনুমোদন সফল হয়েছে!');
-        loadAllAdminData();
+        loadAllData(currentRole === 'admin' ? 'admin' : 'teacher');
     } catch (e) { alert('সমস্যা হয়েছে: ' + e.message); }
 }
 
+// ================= শিক্ষক ডেটা =================
 function renderTeachers(){
     let list = Object.values(fbTeachers);
     let admin=document.getElementById('adminTeacherList');
@@ -538,10 +480,132 @@ async function addTeacher(){
         
         alert('শিক্ষক সফলভাবে যুক্ত হয়েছে!');
         ['addTeacherName','addTeacherMobile','addTeacherPass'].forEach(id=>document.getElementById(id).value='');
-        loadAllAdminData();
+        loadAllData('admin');
     } catch (error) {
         alert("শিক্ষক যোগ ব্যর্থ: " + error.message);
     }
+}
+
+// ================= রুটিন ও ফলাফল =================
+async function publishRoutine(){
+    let cls = document.getElementById('routineClass').value;
+    let text = document.getElementById('routineText').value.trim();
+    if(!text){ alert('রুটিনের বিবরণ লিখুন।'); return; }
+    try {
+        let newRef = window.firebasePush(window.firebaseRef(window.firebaseDb, 'routines/'));
+        await window.firebaseSet(newRef, { class: cls, routine: text, date: new Date().toISOString() });
+        alert('রুটিন সফলভাবে প্রকাশ করা হয়েছে!');
+        document.getElementById('routineText').value = '';
+    } catch (e) { alert('সমস্যা হয়েছে: ' + e.message); }
+}
+
+function calculateGrade(marks, fullMarks) {
+    let percent = (marks / fullMarks) * 100;
+    if (percent >= 80) return { grade: 'A+', status: 'পাস' };
+    if (percent >= 70) return { grade: 'A', status: 'পাস' };
+    if (percent >= 60) return { grade: 'A-', status: 'পাস' };
+    if (percent >= 50) return { grade: 'B', status: 'পাস' };
+    if (percent >= 40) return { grade: 'C', status: 'পাস' };
+    if (percent >= 33) return { grade: 'D', status: 'পাস' };
+    return { grade: 'F', status: 'ফেল' };
+}
+
+async function publishResult(isTeacher = false){
+    let prefix = isTeacher ? 'T' : '';
+    let student = document.getElementById('resStudent'+prefix).value.trim();
+    let roll = document.getElementById('resRoll'+prefix).value.trim();
+    let exam = document.getElementById('resExam'+prefix).value.trim();
+    let subject = document.getElementById('resSubject'+prefix).value.trim();
+    let marks = Number(document.getElementById('resMarks'+prefix).value);
+    let fullMarks = Number(document.getElementById('resFullMarks'+prefix).value);
+    
+    if(!student || !roll || !exam || !subject || document.getElementById('resMarks'+prefix).value === ''){ 
+        alert('সব তথ্য দিন।'); return; 
+    }
+    
+    let result = calculateGrade(marks, fullMarks);
+
+    try {
+        let newRef = window.firebasePush(window.firebaseRef(window.firebaseDb, 'results/'));
+        await window.firebaseSet(newRef, {
+            student, roll, exam, subject, marks, fullMarks,
+            grade: result.grade, status: result.status,
+            date: new Date().toISOString()
+        });
+        alert(`ফলাফল প্রকাশিত হয়েছে! গ্রেড: ${result.grade} (${result.status})`);
+        ['resStudent','resRoll','resExam','resSubject','resMarks'].forEach(id=>document.getElementById(id+prefix).value='');
+    } catch (e) {
+        alert('সমস্যা হয়েছে: ' + e.message);
+    }
+}
+
+function publishResultTeacher() { publishResult(true); }
+
+// ================= ভিউ লোড (রুটিন ও ফলাফল) =================
+async function loadRoutines(){
+    let host = document.getElementById('routineViewList');
+    host.innerHTML = '<div class="empty-state">লোড হচ্ছে...</div>';
+    try {
+        const snap = await window.firebaseGet(window.firebaseRef(window.firebaseDb, 'routines/'));
+        let data = snap.val() || {};
+        let list = Object.values(data).reverse();
+        if(list.length) {
+            host.innerHTML = list.map(r => `<div class="dept"><b>${r.class}</b><p>${r.routine}</p><small class="small">${new Date(r.date).toLocaleDateString()}</small></div>`).join('');
+        } else {
+            host.innerHTML = '<div class="empty-state">কোনো রুটিন প্রকাশ করা হয়নি।</div>';
+        }
+    } catch (e) { host.innerHTML = '<div class="empty-state">লোড করতে সমস্যা হয়েছে।</div>'; }
+}
+
+async function loadResults(){
+    let host = document.getElementById('resultViewList');
+    host.innerHTML = '<div class="empty-state">লোড হচ্ছে...</div>';
+    try {
+        const snap = await window.firebaseGet(window.firebaseRef(window.firebaseDb, 'results/'));
+        let data = snap.val() || {};
+        let list = Object.values(data).reverse();
+        if(list.length) {
+            host.innerHTML = `
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>নাম</th>
+                            <th>রোল</th>
+                            <th>পরীক্ষা</th>
+                            <th>বিষয়</th>
+                            <th>নম্বর</th>
+                            <th>গ্রেড</th>
+                            <th>ফলাফল</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${list.map(r => `
+                        <tr>
+                            <td>${r.student}</td>
+                            <td>${r.roll || '—'}</td>
+                            <td>${r.exam}</td>
+                            <td>${r.subject || '—'}</td>
+                            <td>${r.marks || '—'}/${r.fullMarks || '—'}</td>
+                            <td><b>${r.grade}</b></td>
+                            <td>${r.status || '—'}</td>
+                        </tr>`).join('')}
+                    </tbody>
+                </table>
+            </div>`;
+        } else {
+            host.innerHTML = '<div class="empty-state">কোনো ফলাফল প্রকাশ করা হয়নি।</div>';
+        }
+    } catch (e) { host.innerHTML = '<div class="empty-state">লোড করতে সমস্যা হয়েছে।</div>'; }
+}
+
+async function loadStudentData(userData){
+    document.getElementById('stuName').textContent = userData.name || 'শিক্ষার্থী';
+    document.getElementById('stuId').textContent = userData.mobile || '—';
+    document.getElementById('stuProfileName').textContent = userData.name || 'নাম নেই';
+    
+    // নোট: আসল সিস্টেমে এখানে শিক্ষার্থীর নিজের ফলাফল লোড করা হবে
+    document.getElementById('studentResultList').innerHTML = '<div class="empty-state">শীঘ্রই আপনার ফলাফল এখানে দেখানো হবে।</div>';
 }
 
 function publishNotice(){
@@ -551,7 +615,6 @@ function publishNotice(){
 function copyNum(id){let val=document.getElementById(id).textContent; if(navigator.clipboard){navigator.clipboard.writeText(val); alert('কপি হয়েছে');}}
 </script>
 
-<!-- Firebase Config -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
   import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";

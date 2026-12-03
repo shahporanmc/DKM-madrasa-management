@@ -653,4 +653,125 @@ function copyNum(id){let val=document.getElementById(id).textContent; if(navigat
 </script>
 
 </body>
+<!-- DKM PREMIUM APP INSTALL -->
+<div class="dkm-app-install-area">
+    <button id="dkmInstallBtn" class="dkm-install-button"
+            type="button" hidden>
+        <span class="dkm-install-symbol">↓</span>
+        <span>
+            <strong>DKM Madrasa App</strong>
+            <small>ইনস্টল করুন • দ্রুত ব্যবহার করুন</small>
+        </span>
+    </button>
+</div>
+
+<style>
+.dkm-app-install-area {
+    display: flex;
+    justify-content: center;
+    padding: 14px;
+}
+
+.dkm-install-button {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    max-width: 340px;
+    padding: 14px 18px;
+    border: 1px solid #d6b86a;
+    border-radius: 16px;
+    background: linear-gradient(135deg,#073b2c,#126447);
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(7,59,44,.22);
+    transition: .25s ease;
+}
+
+.dkm-install-button:not([hidden]) {
+    display: flex;
+}
+
+.dkm-install-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(7,59,44,.3);
+}
+
+.dkm-install-button:active {
+    transform: scale(.98);
+}
+
+.dkm-install-symbol {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: rgba(255,255,255,.13);
+    color: #f3d58a;
+    font-size: 28px;
+}
+
+.dkm-install-button strong,
+.dkm-install-button small {
+    display: block;
+}
+
+.dkm-install-button strong {
+    font-size: 15px;
+}
+
+.dkm-install-button small {
+    margin-top: 4px;
+    color: #e4d9b8;
+    font-size: 11px;
+}
+</style>
+
+<script>
+(() => {
+    const installBtn = document.getElementById("dkmInstallBtn");
+    let installPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", event => {
+        event.preventDefault();
+        installPrompt = event;
+        installBtn.hidden = false;
+    });
+
+    installBtn.addEventListener("click", async () => {
+        if (!installPrompt) return;
+
+        installPrompt.prompt();
+
+        const result = await installPrompt.userChoice;
+
+        if (result.outcome === "accepted") {
+            installBtn.hidden = true;
+        }
+
+        installPrompt = null;
+    });
+
+    window.addEventListener("appinstalled", () => {
+        installBtn.hidden = true;
+        installPrompt = null;
+    });
+
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", async () => {
+            try {
+                await navigator.serviceWorker.register(
+                    "./service-worker.js"
+                );
+                console.log("DKM Madrasa App Ready");
+            } catch (error) {
+                console.error("DKM PWA Error:", error);
+            }
+        });
+    }
+})();
+</script>
+
 </html>

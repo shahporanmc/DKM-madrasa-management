@@ -1,166 +1,277 @@
+/* =====================================================
+   DKM MADRASA MANAGEMENT
+   PREMIUM PROGRESSIVE WEB APP SERVICE WORKER
+   Version: 2.0.0
+   Compatible with GitHub Pages
+===================================================== */
 
-/* ==========================================
-   DHAKAIYA SHIBIR MADRASA
-   PROFESSIONAL PWA SERVICE WORKER
-   Version: 1.0.0
-========================================== */
+"use strict";
 
-const CACHE_VERSION = "madrasa-pwa-v1.0.0";
+/* -------------------------------
+   1. APP CONFIGURATION
+-------------------------------- */
 
-const APP_SHELL_CACHE = `${CACHE_VERSION}-shell`;
-const ASSET_CACHE = `${CACHE_VERSION}-assets`;
-const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
+const CACHE_VERSION = "dkm-premium-v2.0.0";
 
-// Application root (GitHub Pages compatible)
+const CACHE_NAMES = {
+    shell: `${CACHE_VERSION}-shell`,
+    assets: `${CACHE_VERSION}-assets`
+};
+
 const BASE_URL = new URL("./", self.registration.scope);
 
-const APP_SHELL = [
-  BASE_URL.href,
-  new URL("index.html", BASE_URL).href,
-  new URL("offline.html", BASE_URL).href,
-  new URL("manifest.json", BASE_URL).href,
-  new URL("icons/icon-192.png", BASE_URL).href,
-  new URL("icons/icon-512.png", BASE_URL).href
+const APP_FILES = [
+    BASE_URL.href,
+    new URL("index.html", BASE_URL).href,
+    new URL("manifest.json", BASE_URL).href,
+    new URL("logo_192.png", BASE_URL).href,
+    new URL("logo_512.png", BASE_URL).href
 ];
 
-/* ==========================================
-   INSTALL EVENT
-========================================== */
+const OFFLINE_PAGE = new URL("offline.html", BASE_URL).href;
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    (async () => {
-      const cache = await caches.open(APP_SHELL_CACHE);
 
-      // Cache essential application files
-      await cache.addAll(APP_SHELL);
+/* -------------------------------
+   2. HELPER FUNCTIONS
+-------------------------------- */
 
-      // Activate the new worker promptly
-      await self.skipWaiting();
-    })()
-  );
+async function cacheSafe(cache, url) {
+    try {
+        const response = await fetch(url, {
+            cache: "reload"
+        });
+
+        if (response.ok && response.type === "basic") {
+            await cache.put(url, response);
+        }
+    } catch (error) {
+        console.warn("[DKM PWA] File not cached:", url);
+    }
+}
+
+function isSafeToCache(request, url) {
+    if (request.method !== "GET") return false;
+
+    if (url.origin !== self.location.origin) return false;
+
+    if (request.headers.has("authorization")) return false;
+
+    if (
+        url.pathname.includes("/api/") ||
+        url.pathname.includes("firebase") ||
+        url.pathname.includes("googleapis") ||
+        url.pathname.includes("identitytoolkit")
+    ) {
+        return false;
+    }
+
+    return true;
+}
+
+
+/* -------------------------------
+   3. INSTALL EVENT
+-------------------------------- */
+
+self.addEventListener("install", event => {
+    event.waitUntil(
+        (async () => {
+            const cache = await caches.open(CACHE_NAMES.shell);
+
+            // Cache available application files safely.
+            await Promise.all(
+                APP_FILES.map(url => cacheSafe(cache, url))
+            );
+
+            // Offline page is optional.
+            await cacheSafe(cache, OFFLINE_PAGE);
+
+            // Activate updated worker promptly.
+            await self.skipWaiting();
+
+            console.log("[DKM PWA] Premium installation ready.");
+        })()
+    );
 });
 
-/* ==========================================
-   ACTIVATE EVENT
-========================================== */
 
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    (async () => {
-      const cacheNames = await caches.keys();
+/* -------------------------------
+   4. ACTIVATE EVENT
+-------------------------------- */
 
-      // Remove outdated application caches
-      await Promise.all(
-        cacheNames
-          .filter((name) =>
-            name.startsWith("madrasa-pwa-") &&
-            ![
-              APP_SHELL_CACHE,
-              ASSET_CACHE,
-              RUNTIME_CACHE
-            ].includes(name)
-          )
-          .map((name) => caches.delete(name))
-      );
+self.addEventListener("activate", event => {
+    event.waitUntil(
+        (async () => {
+            const cacheNames = await caches.keys();
 
-      // Take control of open pages
-      await self.clients.claim();
-    })()
-  );
+            await Promise.all(
+                cacheNames
+                    .filter(name =>
+                        name.startsWith("dkm-premium-") &&
+                        !Object.values(CACHE_NAMES).includes(name)
+                    )
+                    .map(name => caches.delete(name))
+            );
+
+            await self.clients.claim();
+
+            console.log("[DKM PWA] Application activated.");
+        })()
+    );
 });
 
-/* ==========================================
-   FETCH EVENT
-========================================== */
 
-self.addEventListener("fetch", (event) => {
-  const request = event.request;
+/* -------------------------------
+   5. NAVIGATION STRATEGY
+   Network First + Offline Fallback
+-------------------------------- */
 
-  // Only handle GET requests
-  if (request.method !== "GET") return;
+self.addEventListener("fetch", event => {
+    const request = event.request;
 
-  const url = new URL(request.url);
+    if (!isSafeToCache(request, new URL(request.url))) {
+        return;
+    }
 
-  // Never cache cross-origin requests
-  // or external API/authentication traffic.
-  if (url.origin !== self.location.origin) return;
+    const url = new URL(request.url);
 
-  // Ignore browser extension and unsupported requests
-  if (!["http:", "https:"].includes(url.protocol)) return;
+    // HTML page navigation.
+    if (request.mode === "navigate") {
+        event.respondWith(
+            (async () => {
+                try {
+                    const response = await fetch(request);
 
-  // HTML navigation: Network first
-  if (request.mode === "navigate") {
-    event.respondWith(
-      (async () => {
-        try {
-          const response = await fetch(request);
+                    if (response.ok && response.type === "basic") {
+                        const cache = await caches.open(CACHE_NAMES.shell);
 
-          if (response.ok) {
-            const cache = await caches.open(APP_SHELL_CACHE);
-            await cache.put(request, response.clone());
-          }
+                        await cache.put(request, response.clone());
+                    }
 
-          return response;
-        } catch (error) {
-          const cached = await caches.match(request);
+                    return response;
 
-          if (cached) return cached;
+                } catch (error) {
+                    const cachedPage = await caches.match(request);
 
-          return (
-            await caches.match(
-              new URL("offline.html", BASE_URL).href
+                    if (cachedPage) return cachedPage;
+
+                    const homePage = await caches.match(
+                        new URL("index.html", BASE_URL).href
+                    );
+
+                    if (homePage) return homePage;
+
+                    const offlinePage = await caches.match(OFFLINE_PAGE);
+
+                    if (offlinePage) return offlinePage;
+
+                    return new Response(
+                        "DKM Madrasa is currently offline.",
+                        {
+                            status: 503,
+                            headers: {
+                                "Content-Type": "text/plain; charset=utf-8"
+                            }
+                        }
+                    );
+                }
+            })()
+        );
+
+        return;
+    }
+
+
+    /* -------------------------------
+       6. STATIC ASSET STRATEGY
+       Cache First + Network Update
+    -------------------------------- */
+
+    if (
+        ["style", "script", "image", "font"].includes(request.destination)
+    ) {
+        event.respondWith(
+            (async () => {
+                const cached = await caches.match(request);
+
+                if (cached) {
+                    // Refresh cache in the background.
+                    event.waitUntil(
+                        (async () => {
+                            try {
+                                const fresh = await fetch(request);
+
+                                if (fresh.ok && fresh.type === "basic") {
+                                    const cache = await caches.open(
+                                        CACHE_NAMES.assets
+                                    );
+
+                                    await cache.put(request, fresh);
+                                }
+                            } catch (error) {
+                                // Keep existing cached asset.
+                            }
+                        })()
+                    );
+
+                    return cached;
+                }
+
+                try {
+                    const response = await fetch(request);
+
+                    if (response.ok && response.type === "basic") {
+                        const cache = await caches.open(CACHE_NAMES.assets);
+
+                        await cache.put(request, response.clone());
+                    }
+
+                    return response;
+
+                } catch (error) {
+                    return new Response(
+                        "DKM resource unavailable offline.",
+                        {
+                            status: 503,
+                            headers: {
+                                "Content-Type": "text/plain; charset=utf-8"
+                            }
+                        }
+                    );
+                }
+            })()
+        );
+    }
+});
+
+
+/* -------------------------------
+   7. UPDATE MESSAGE HANDLER
+-------------------------------- */
+
+self.addEventListener("message", event => {
+    if (event.data?.type === "SKIP_WAITING") {
+        self.skipWaiting();
+    }
+
+    if (event.data?.type === "CLEAR_DKM_CACHE") {
+        event.waitUntil(
+            caches.keys().then(names =>
+                Promise.all(
+                    names
+                        .filter(name => name.startsWith("dkm-premium-"))
+                        .map(name => caches.delete(name))
+                )
             )
-          );
-        }
-      })()
-    );
-
-    return;
-  }
-
-  // Static assets: Cache first
-  if (
-    /\.(?:css|js|png|jpg|jpeg|webp|svg|ico|woff2?)$/i
-      .test(url.pathname)
-  ) {
-    event.respondWith(
-      (async () => {
-        const cached = await caches.match(request);
-
-        if (cached) return cached;
-
-        try {
-          const response = await fetch(request);
-
-          if (response.ok) {
-            const cache = await caches.open(ASSET_CACHE);
-            await cache.put(request, response.clone());
-          }
-
-          return response;
-        } catch (error) {
-          return new Response(
-            "Resource unavailable offline.",
-            {
-              status: 503,
-              headers: {
-                "Content-Type": "text/plain"
-              }
-            }
-          );
-        }
-      })()
-    );
-  }
+        );
+    }
 });
 
-/* ==========================================
-   MESSAGE EVENT
-========================================== */
 
-self.addEventListener("message", (event) => {
-  if (event.data?.type === "SKIP_WAITING") {
-    self.skipWaiting();
-  }
-});
+/* -------------------------------
+   8. SERVICE WORKER READY
+-------------------------------- */
+
+console.log(
+    "[DKM PWA] Premium Service Worker loaded successfully."
+);

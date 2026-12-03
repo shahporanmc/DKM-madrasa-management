@@ -254,6 +254,38 @@ th{background:var(--green);color:#fff}
                 <button class="btn btn-gold" onclick="publishResult()" style="width:100%">ফলাফল প্রকাশ করুন</button>
             </div>
 
+            <div class="admin-section" style="margin-top:16px;border-color:var(--gold);">
+                <h3 style="color:var(--green);margin-bottom:8px">🛡️ Sub Admin Management</h3>
+                <p class="small" style="margin-bottom:12px">শুধু প্রধান Admin Sub Admin তৈরি, অনুমতি পরিবর্তন ও অ্যাকাউন্ট স্থগিত করতে পারবেন।</p>
+                <div class="field"><label>Sub Admin-এর নাম</label><input id="subAdminName" class="input" placeholder="পূর্ণ নাম"></div>
+                <div class="field"><label>মোবাইল নম্বর (লগইন আইডি)</label><input id="subAdminMobile" class="input" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+                <div class="field"><label>ইমেইল</label><input id="subAdminEmail" class="input" type="email" placeholder="name@example.com"></div>
+                <div class="field"><label>প্রাথমিক পাসওয়ার্ড</label><input id="subAdminPass" class="input" type="password" minlength="6" placeholder="কমপক্ষে ৬ অক্ষর"></div>
+                <div class="field">
+                    <label>অনুমতির ধরন</label>
+                    <div class="roles" style="grid-template-columns:repeat(2,1fr)">
+                        <button type="button" class="role active" id="subPermLimited" onclick="setSubPermissionMode('limited')">নির্বাচিত মডিউল</button>
+                        <button type="button" class="role" id="subPermFull" onclick="setSubPermissionMode('full')">সব মডিউল</button>
+                    </div>
+                </div>
+                <div id="subModuleOptions" class="grid" style="gap:8px;margin-bottom:14px">
+                    <label><input type="checkbox" value="admissions"> ভর্তি আবেদন</label>
+                    <label><input type="checkbox" value="students"> শিক্ষার্থী</label>
+                    <label><input type="checkbox" value="teachers"> শিক্ষক</label>
+                    <label><input type="checkbox" value="departments"> বিভাগ</label>
+                    <label><input type="checkbox" value="classes"> শ্রেণি</label>
+                    <label><input type="checkbox" value="attendance"> হাজিরা</label>
+                    <label><input type="checkbox" value="results"> ফলাফল</label>
+                    <label><input type="checkbox" value="donations"> অনুদান</label>
+                    <label><input type="checkbox" value="routines"> রুটিন</label>
+                    <label><input type="checkbox" value="notices"> নোটিশ</label>
+                    <label><input type="checkbox" value="reports"> রিপোর্ট</label>
+                    <label><input type="checkbox" value="settings"> অ্যাপ সেটিংস</label>
+                </div>
+                <button class="btn btn-green" style="width:100%" onclick="createSubAdmin()">Sub Admin তৈরি করুন</button>
+                <div id="subAdminList" style="margin-top:14px"></div>
+            </div>
+
             <h3 style="margin:16px 0 8px;color:var(--green)">নতুন শিক্ষক যুক্ত করুন</h3>
             <div class="field"><label>শিক্ষকের নাম</label><input id="addTeacherName" class="input" placeholder="পূর্ণ নাম"></div>
             <div class="field"><label>মোবাইল নম্বর (লগইন আইডি)</label><input id="addTeacherMobile" class="input" inputmode="tel" placeholder="মোবাইল নম্বর"></div>
@@ -263,6 +295,14 @@ th{background:var(--green);color:#fff}
 
             <div class="field" style="margin-top:14px"><label>হোম পেজের জরুরি নোটিশ পরিবর্তন করুন</label><textarea id="newNotice" class="input" rows="3" placeholder="নতুন নোটিশ লিখুন"></textarea></div>
             <button class="btn btn-green" style="width:100%" onclick="publishNotice()">নোটিশ প্রকাশ করুন</button>
+        </div>
+
+        <!-- Sub Admin Panel -->
+        <div id="subAdminPanel" class="card hide">
+            <div class="card-title" style="justify-content:space-between">Sub Admin Control Panel <button class="logout" onclick="logout()">লগআউট</button></div>
+            <div class="dash-hero"><h3>স্বাগতম, <span id="subAdminDisplayName">Sub Admin</span></h3><p>আপনার জন্য অনুমোদিত মডিউলগুলো নিচে দেখানো হয়েছে।</p></div>
+            <div id="subAdminAccessList" class="grid"></div>
+            <p class="hint">আপনার অনুমোদিত দায়িত্বের বাইরে কোনো তথ্য বা সেটিংস পরিবর্তন করা যাবে না।</p>
         </div>
 
         <!-- শিক্ষক প্যানেল -->
@@ -322,6 +362,9 @@ let currentRole = 'admin';
 let fbAdmissions = {};
 let fbTeachers = {};
 let currentUserUid = null;
+const DKM_SUPER_ADMIN_UID = 'NSUbu29mgbgVpdhO0nK9OH3CJ2p2';
+let subPermissionMode = 'limited';
+const DKM_MODULE_LABELS = {admissions:'ভর্তি আবেদন',students:'শিক্ষার্থী',teachers:'শিক্ষক',departments:'বিভাগ',classes:'শ্রেণি',attendance:'হাজিরা',results:'ফলাফল',donations:'অনুদান',routines:'রুটিন',notices:'নোটিশ',reports:'রিপোর্ট',settings:'অ্যাপ সেটিংস'};
 
 function goPage(name){
     document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -355,56 +398,127 @@ function pickRole(role) {
 
 // ================= লগইন =================
 async function login(){
-    let id=document.getElementById('loginId').value.trim();
-    let pass=document.getElementById('loginPass').value;
-    if(!id||!pass){alert('আইডি ও পাসওয়ার্ড লিখুন।');return}
-    
-    let email = id;
-    
-    if(currentRole === 'admin') {
-        if(id.toUpperCase() === 'ADMIN') email = 'shahporanmc111@gmail.com'; 
-    } else if(currentRole === 'teacher') {
-        email = id + '@teacher.dkm.com'; 
-    } else if(currentRole === 'student') {
-        email = id + '@student.dkm.com'; 
-    }
-
-    try {
-        const userCredential = await window.signInWithEmailAndPassword(window.firebaseAuth, email, pass);
-        const user = userCredential.user;
-        currentUserUid = user.uid;
-
-        const dbRef = window.firebaseRef(window.firebaseDb, 'users/' + user.uid);
-        const snapshot = await window.firebaseGet(dbRef);
-        
-        if (snapshot.exists()) {
-            let role = snapshot.val().role;
-            document.getElementById('authCard').classList.add('hide');
-            
-            if (role === 'admin') {
-                document.getElementById('adminPanel').classList.remove('hide');
-                loadAllData('admin');
-            } else if (role === 'teacher') {
-                document.getElementById('teacherPanel').classList.remove('hide');
-                loadAllData('teacher');
-            } else {
-                document.getElementById('studentPanel').classList.remove('hide');
-                loadStudentData(snapshot.val());
-            }
-        } else {
-            alert("ডেটাবেসে আপনার রোল সেট করা নেই!");
+    const id=document.getElementById('loginId').value.trim();
+    const pass=document.getElementById('loginPass').value;
+    if(!id||!pass){alert('আইডি ও পাসওয়ার্ড লিখুন।');return;}
+    if(!window.firebaseAuth){alert('Firebase প্রস্তুত হয়নি। পেজ রিফ্রেশ করে আবার চেষ্টা করুন।');return;}
+    let email=id;
+    if(currentRole==='admin' && id.toUpperCase()==='ADMIN') email='shahporanmc111@gmail.com';
+    else if(currentRole==='teacher' && !id.includes('@')) email=id+'@teacher.dkm.com';
+    else if(currentRole==='student' && !id.includes('@')) email=id+'@student.dkm.com';
+    try{
+        const credential=await window.signInWithEmailAndPassword(window.firebaseAuth,email,pass);
+        const user=credential.user;
+        currentUserUid=user.uid;
+        const snap=await window.firebaseGet(window.firebaseRef(window.firebaseDb,'users/'+user.uid));
+        if(!snap.exists()) throw new Error('এই অ্যাকাউন্টের জন্য users ডেটা পাওয়া যায়নি। Admin-এর সঙ্গে যোগাযোগ করুন।');
+        const profile=snap.val()||{};
+        if(profile.status==='suspended' || profile.status==='disabled') throw new Error('আপনার অ্যাকাউন্ট স্থগিত।');
+        if(user.uid!==DKM_SUPER_ADMIN_UID && !['subadmin','teacher','student','guardian'].includes(profile.role)) throw new Error('অ্যাকাউন্টের ভূমিকা সঠিক নয়।');
+        document.getElementById('authCard').classList.add('hide');
+        ['adminPanel','subAdminPanel','teacherPanel','studentPanel'].forEach(x=>document.getElementById(x).classList.add('hide'));
+        if(user.uid===DKM_SUPER_ADMIN_UID || profile.role==='admin'){
+            if(user.uid!==DKM_SUPER_ADMIN_UID) throw new Error('এই অ্যাকাউন্টে Super Admin অনুমতি নেই।');
+            document.getElementById('adminPanel').classList.remove('hide');
+            await loadAllData('admin');
+            await loadSubAdmins();
+        }else if(profile.role==='subadmin'){
+            await openSubAdminPanel(profile);
+        }else if(profile.role==='teacher'){
+            document.getElementById('teacherPanel').classList.remove('hide');
+            await loadAllData('teacher');
+        }else if(profile.role==='student'){
+            document.getElementById('studentPanel').classList.remove('hide');
+            await loadStudentData(profile);
+        }else{
+            throw new Error('এই পোর্টাল ভূমিকার জন্য এখনো ড্যাশবোর্ড চালু করা হয়নি।');
         }
-    } catch (error) {
-        alert("লগইন ব্যর্থ! আইডি বা পাসওয়ার্ড ভুল।\n" + error.message);
+    }catch(error){
+        await window.firebaseSignOut(window.firebaseAuth).catch(()=>{});
+        currentUserUid=null;
+        document.getElementById('authCard').classList.remove('hide');
+        alert('লগইন করা যায়নি: '+(error.message||'তথ্য যাচাই করুন।'));
     }
 }
-
-function logout(){
-    window.firebaseSignOut(window.firebaseAuth);
-    currentUserUid = null;
+async function logout(){
+    try{if(window.firebaseAuth) await window.firebaseSignOut(window.firebaseAuth);}catch(e){console.error(e);}
+    currentUserUid=null;
     document.getElementById('authCard').classList.remove('hide');
-    ['adminPanel','teacherPanel','studentPanel'].forEach(x=>document.getElementById(x).classList.add('hide'));
+    ['adminPanel','subAdminPanel','teacherPanel','studentPanel'].forEach(x=>document.getElementById(x).classList.add('hide'));
     document.getElementById('loginPass').value='';
+    goPage('portal');
+}
+
+// ================= Sub Admin Management =================
+function setSubPermissionMode(mode){
+    subPermissionMode = mode;
+    document.getElementById('subPermLimited').classList.toggle('active', mode === 'limited');
+    document.getElementById('subPermFull').classList.toggle('active', mode === 'full');
+    document.getElementById('subModuleOptions').classList.toggle('hide', mode === 'full');
+}
+
+function selectedSubModules(){
+    return [...document.querySelectorAll('#subModuleOptions input[type="checkbox"]:checked')].map(x=>x.value);
+}
+
+async function createSubAdmin(){
+    if(!window.firebaseAuth?.currentUser || window.firebaseAuth.currentUser.uid !== DKM_SUPER_ADMIN_UID){
+        alert('শুধু প্রধান Admin Sub Admin তৈরি করতে পারবেন।'); return;
+    }
+    const name=document.getElementById('subAdminName').value.trim();
+    const mobile=document.getElementById('subAdminMobile').value.trim();
+    const email=document.getElementById('subAdminEmail').value.trim().toLowerCase();
+    const password=document.getElementById('subAdminPass').value;
+    const modules=selectedSubModules();
+    if(!name || !mobile || !email || password.length < 6){alert('নাম, মোবাইল, সঠিক ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।');return;}
+    if(subPermissionMode === 'limited' && modules.length === 0){alert('কমপক্ষে একটি মডিউল নির্বাচন করুন।');return;}
+    try{
+        if(typeof window.dkmCreateAuthUser !== 'function') throw new Error('নিরাপদ Auth account creator প্রস্তুত হয়নি। পেজ রিফ্রেশ করে আবার চেষ্টা করুন।');
+        const credential=await window.dkmCreateAuthUser(email,password);
+        const uid=credential.uid;
+        const permissions={fullAccess:subPermissionMode==='full',modules:subPermissionMode==='full'?Object.keys(DKM_MODULE_LABELS).reduce((o,k)=>(o[k]=true,o),{}):modules.reduce((o,k)=>(o[k]=true,o),{}),updatedAt:new Date().toISOString(),updatedBy:DKM_SUPER_ADMIN_UID};
+        await window.firebaseSet(window.firebaseRef(window.firebaseDb,'users/'+uid),{role:'subadmin',name,mobile,email,status:'active',createdAt:new Date().toISOString()});
+        await window.firebaseSet(window.firebaseRef(window.firebaseDb,'admin_permissions/'+uid),permissions);
+        await window.firebaseSet(window.firebaseRef(window.firebaseDb,'sub_admins/'+uid),{uid,name,mobile,email,status:'active',createdAt:new Date().toISOString()});
+        alert('Sub Admin অ্যাকাউন্ট তৈরি হয়েছে।');
+        ['subAdminName','subAdminMobile','subAdminEmail','subAdminPass'].forEach(id=>document.getElementById(id).value='');
+        document.querySelectorAll('#subModuleOptions input').forEach(x=>x.checked=false);
+        await loadSubAdmins();
+    }catch(error){alert('Sub Admin তৈরি করা যায়নি: '+(error.message||error));}
+}
+
+async function loadSubAdmins(){
+    const host=document.getElementById('subAdminList'); if(!host)return;
+    host.innerHTML='<div class="empty-state">Sub Admin তালিকা লোড হচ্ছে...</div>';
+    try{
+        const snap=await window.firebaseGet(window.firebaseRef(window.firebaseDb,'sub_admins'));
+        const list=Object.entries(snap.val()||{});
+        host.innerHTML=list.length?list.map(([uid,item])=>`<div class="dept"><b>${escapeHTML(item.name||'নাম নেই')}</b><p>${escapeHTML(item.mobile||'')} • ${escapeHTML(item.email||'')}</p><small class="badge">${item.status==='active'?'সক্রিয়':'স্থগিত'}</small><button class="btn btn-outline" style="margin-top:8px" onclick="toggleSubAdminStatus('${uid}','${item.status==='active'?'suspended':'active'}')">${item.status==='active'?'অ্যাকাউন্ট স্থগিত':'আবার চালু করুন'}</button></div>`).join(''):'<div class="empty-state">এখনো কোনো Sub Admin তৈরি হয়নি।</div>';
+    }catch(e){host.innerHTML='<div class="empty-state">তালিকা পড়া যায়নি। Database Rules যাচাই করুন।</div>';}
+}
+
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+async function toggleSubAdminStatus(uid,status){
+    if(window.firebaseAuth?.currentUser?.uid!==DKM_SUPER_ADMIN_UID){alert('শুধু প্রধান Admin এই কাজ করতে পারবেন।');return;}
+    if(!confirm(status==='suspended'?'এই Sub Admin অ্যাকাউন্ট স্থগিত করবেন?':'এই Sub Admin অ্যাকাউন্ট আবার চালু করবেন?'))return;
+    try{
+        await window.firebaseSet(window.firebaseRef(window.firebaseDb,'sub_admins/'+uid+'/status'),status);
+        await window.firebaseSet(window.firebaseRef(window.firebaseDb,'users/'+uid+'/status'),status);
+        await loadSubAdmins();
+    }catch(e){alert('অ্যাকাউন্টের অবস্থা পরিবর্তন হয়নি: '+e.message);}
+}
+
+async function openSubAdminPanel(profile){
+    if(profile.status==='suspended'){await window.firebaseSignOut(window.firebaseAuth);alert('আপনার অ্যাকাউন্ট স্থগিত করা হয়েছে।');return;}
+    const permissionSnap=await window.firebaseGet(window.firebaseRef(window.firebaseDb,'admin_permissions/'+currentUserUid));
+    const permission=permissionSnap.val();
+    if(!permission || profile.status!=='active'){alert('আপনার জন্য কোনো অনুমতি নির্ধারিত নেই।');await window.firebaseSignOut(window.firebaseAuth);return;}
+    document.getElementById('authCard').classList.add('hide');
+    document.getElementById('subAdminPanel').classList.remove('hide');
+    document.getElementById('subAdminDisplayName').textContent=profile.name||'Sub Admin';
+    const allowed=permission.fullAccess?Object.keys(DKM_MODULE_LABELS):Object.keys(permission.modules||{}).filter(k=>permission.modules[k]===true);
+    document.getElementById('subAdminAccessList').innerHTML=allowed.length?allowed.map(key=>`<div class="quick"><span class="ico">${({admissions:'📝',students:'🎓',teachers:'👨‍🏫',departments:'📚',classes:'🏫',attendance:'📅',results:'📊',donations:'🤝',routines:'🗓️',notices:'📢',reports:'📈',settings:'⚙️'})[key]||'🔐'}</span>${DKM_MODULE_LABELS[key]||key}<small class="small">অনুমোদিত</small></div>`).join(''):'<div class="empty-state">কোনো মডিউলের অনুমতি দেওয়া হয়নি।</div>';
 }
 
 // ================= ডেটা লোড (অ্যাডমিন ও শিক্ষক) =================
@@ -425,31 +539,26 @@ async function loadAllData(role){
 }
 
 function renderAdmissions(hostId, canApprove){
-    let host=document.getElementById(hostId);
-    if(!host)return;
-    let list = Object.entries(fbAdmissions).reverse();
-    
-    let actionHeader = canApprove ? '<th>অ্যাকশন</th>' : '<th>অ্যাকশন</th>'; // Both can approve as per rules
-    
-    host.innerHTML=list.length?list.map(([id, a])=>{
-        let btn = `<button class="btn btn-outline" style="padding:4px 8px;font-size:11px" onclick="approveAdmission('${id}', '${a.name}', '${a.mobile}')">অনুমোদন</button>`;
-        return `<tr><td>${a.name}</td><td>${a.class}</td><td>${a.trx}</td><td>${btn}</td></tr>`;
-    }).join(''):`<tr><td colspan="4">কোনো আবেদন নেই</td></tr>`;
+    const host=document.getElementById(hostId); if(!host)return;
+    const list=Object.entries(fbAdmissions||{}).reverse();
+    host.innerHTML=list.length?list.map(([id,a])=>{
+        const action=canApprove?`<button class="btn btn-outline" style="padding:4px 8px;font-size:11px" onclick="approveAdmission('${id}')">অনুমোদন</button>`:'<span class="small">শুধু দেখা</span>';
+        return `<tr><td>${escapeHTML(a.name)}</td><td>${escapeHTML(a.class)}</td><td>${escapeHTML(a.trx)}</td><td>${action}</td></tr>`;
+    }).join(''):'<tr><td colspan="4">কোনো আবেদন নেই</td></tr>';
 }
 
-async function approveAdmission(id, name, mobile) {
-    if(!confirm('এই শিক্ষার্থীকে অনুমোদন করতে চান?')) return;
-    try {
-        let stdRef = window.firebasePush(window.firebaseRef(window.firebaseDb, 'students/'));
-        await window.firebaseSet(stdRef, {
-            name: name, mobile: mobile, status: 'approved', date: new Date().toISOString()
-        });
-        await window.firebaseSet(window.firebaseRef(window.firebaseDb, 'admissions/' + id), null);
-        alert('অনুমোদন সফল হয়েছে!');
-        loadAllData(currentRole === 'admin' ? 'admin' : 'teacher');
-    } catch (e) { alert('সমস্যা হয়েছে: ' + e.message); }
+async function approveAdmission(id){
+    if(window.firebaseAuth?.currentUser?.uid!==DKM_SUPER_ADMIN_UID){alert('ভর্তি অনুমোদন শুধু প্রধান Admin করতে পারবেন।');return;}
+    const application=fbAdmissions[id]; if(!application)return;
+    if(!confirm('এই শিক্ষার্থীর আবেদন অনুমোদন করবেন?'))return;
+    try{
+        const studentRef=window.firebasePush(window.firebaseRef(window.firebaseDb,'students/'));
+        await window.firebaseSet(studentRef,{name:application.name,mobile:application.mobile,class:application.class,dob:application.dob||'',father:application.father||'',mother:application.mother||'',address:application.address||'',status:'approved',admissionId:id,createdAt:new Date().toISOString()});
+        await window.firebaseSet(window.firebaseRef(window.firebaseDb,'admissions/'+id+'/status'),'approved');
+        alert('আবেদন অনুমোদিত হয়েছে।');
+        await loadAllData('admin');
+    }catch(e){alert('অনুমোদন করা যায়নি: '+e.message);}
 }
-
 // ================= শিক্ষক ডেটা =================
 function renderTeachers(){
     let list = Object.values(fbTeachers);
@@ -463,34 +572,24 @@ function renderTeachers(){
 }
 
 async function addTeacher(){
-    let name=document.getElementById('addTeacherName').value.trim();
-    let mobile=document.getElementById('addTeacherMobile').value.trim();
-    let pass=document.getElementById('addTeacherPass').value;
-    
-    if(!name||!mobile||!pass){alert('নাম, মোবাইল ও পাসওয়ার্ড দিন।');return}
-    
-    try {
-        let email = mobile + '@teacher.dkm.com';
-        const userCredential = await window.createUserWithEmailAndPassword(window.firebaseAuth, email, pass);
-        const user = userCredential.user;
-
-        await window.firebaseSet(window.firebaseRef(window.firebaseDb, 'users/' + user.uid), {
-            role: 'teacher', name: name, mobile: mobile
-        });
-
-        let newTeacherRef = window.firebasePush(window.firebaseRef(window.firebaseDb, 'teachers/'));
-        await window.firebaseSet(newTeacherRef, {
-            name, mobile, uid: user.uid, createdAt: new Date().toISOString()
-        });
-        
-        alert('শিক্ষক সফলভাবে যুক্ত হয়েছে!');
+    if(window.firebaseAuth?.currentUser?.uid!==DKM_SUPER_ADMIN_UID){alert('শুধু প্রধান Admin শিক্ষক অ্যাকাউন্ট তৈরি করতে পারবেন।');return;}
+    const name=document.getElementById('addTeacherName').value.trim();
+    const mobile=document.getElementById('addTeacherMobile').value.trim();
+    const pass=document.getElementById('addTeacherPass').value;
+    if(!name||!/^01[0-9]{9}$/.test(mobile)||pass.length<6){alert('নাম, সঠিক ১১ সংখ্যার মোবাইল এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।');return;}
+    try{
+        if(typeof window.dkmCreateAuthUser!=='function') throw new Error('Auth account creator প্রস্তুত হয়নি।');
+        const email=mobile+'@teacher.dkm.com';
+        const created=await window.dkmCreateAuthUser(email,pass);
+        await window.firebaseSet(window.firebaseRef(window.firebaseDb,'users/'+created.uid),{role:'teacher',name,mobile,email,status:'active',createdAt:new Date().toISOString()});
+        const teacherRef=window.firebasePush(window.firebaseRef(window.firebaseDb,'teachers/'));
+        await window.firebaseSet(teacherRef,{name,mobile,uid:created.uid,email,status:'active',createdAt:new Date().toISOString()});
+        await window.firebaseSet(window.firebaseRef(window.firebaseDb,'teacher_permissions/'+created.uid),{modules:{admissions:true,results:true,attendance:true},updatedAt:new Date().toISOString(),updatedBy:DKM_SUPER_ADMIN_UID});
+        alert('শিক্ষক অ্যাকাউন্ট তৈরি হয়েছে। লগইন আইডি: '+mobile);
         ['addTeacherName','addTeacherMobile','addTeacherPass'].forEach(id=>document.getElementById(id).value='');
-        loadAllData('admin');
-    } catch (error) {
-        alert("শিক্ষক যোগ ব্যর্থ: " + error.message);
-    }
+        await loadAllData('admin');
+    }catch(error){alert('শিক্ষক যোগ করা যায়নি: '+(error.message||error));}
 }
-
 // ================= রুটিন ও ফলাফল =================
 async function publishRoutine(){
     let cls = document.getElementById('routineClass').value;
@@ -516,34 +615,21 @@ function calculateGrade(marks, fullMarks) {
 }
 
 async function publishResult(isTeacher = false){
-    let prefix = isTeacher ? 'T' : '';
-    let student = document.getElementById('resStudent'+prefix).value.trim();
-    let roll = document.getElementById('resRoll'+prefix).value.trim();
-    let exam = document.getElementById('resExam'+prefix).value.trim();
-    let subject = document.getElementById('resSubject'+prefix).value.trim();
-    let marks = Number(document.getElementById('resMarks'+prefix).value);
-    let fullMarks = Number(document.getElementById('resFullMarks'+prefix).value);
-    
-    if(!student || !roll || !exam || !subject || document.getElementById('resMarks'+prefix).value === ''){ 
-        alert('সব তথ্য দিন।'); return; 
-    }
-    
-    let result = calculateGrade(marks, fullMarks);
-
-    try {
-        let newRef = window.firebasePush(window.firebaseRef(window.firebaseDb, 'results/'));
-        await window.firebaseSet(newRef, {
-            student, roll, exam, subject, marks, fullMarks,
-            grade: result.grade, status: result.status,
-            date: new Date().toISOString()
-        });
-        alert(`ফলাফল প্রকাশিত হয়েছে! গ্রেড: ${result.grade} (${result.status})`);
-        ['resStudent','resRoll','resExam','resSubject','resMarks'].forEach(id=>document.getElementById(id+prefix).value='');
-    } catch (e) {
-        alert('সমস্যা হয়েছে: ' + e.message);
-    }
+    const prefix=isTeacher?'T':'';
+    const get=id=>document.getElementById(id+prefix);
+    const student=get('resStudent').value.trim(), roll=get('resRoll').value.trim(), exam=get('resExam').value.trim(), subject=get('resSubject').value.trim();
+    const marks=Number(get('resMarks').value), fullMarks=Number(get('resFullMarks').value);
+    if(!student||!roll||!exam||!subject||get('resMarks').value===''||!Number.isFinite(marks)||!Number.isFinite(fullMarks)||fullMarks<=0||marks<0||marks>fullMarks){alert('সব তথ্য দিন এবং নম্বর পূর্ণ নম্বরের মধ্যে রাখুন।');return;}
+    const grade=calculateGrade(marks,fullMarks);
+    const result={student,roll,exam,subject,marks,fullMarks,grade:grade.grade,status:grade.status,date:new Date().toISOString(),published:true};
+    try{
+        const privateRef=window.firebasePush(window.firebaseRef(window.firebaseDb,'results/'));
+        await window.firebaseSet(privateRef,result);
+        await window.firebaseSet(window.firebaseRef(window.firebaseDb,'public_results/'+privateRef.key),result);
+        alert(`ফলাফল প্রকাশিত হয়েছে! গ্রেড: ${grade.grade} (${grade.status})`);
+        ['resStudent','resRoll','resExam','resSubject','resMarks'].forEach(id=>get(id).value='');
+    }catch(e){alert('ফলাফল প্রকাশ করা যায়নি: '+e.message);}
 }
-
 function publishResultTeacher() { publishResult(true); }
 
 // ================= ভিউ লোড (রুটিন ও ফলাফল) =================
@@ -566,7 +652,7 @@ async function loadResults(){
     let host = document.getElementById('resultViewList');
     host.innerHTML = '<div class="empty-state">লোড হচ্ছে...</div>';
     try {
-        const snap = await window.firebaseGet(window.firebaseRef(window.firebaseDb, 'results/'));
+        const snap = await window.firebaseGet(window.firebaseRef(window.firebaseDb, 'public_results/'));
         let data = snap.val() || {};
         let list = Object.values(data).reverse();
         if(list.length) {
@@ -587,13 +673,13 @@ async function loadResults(){
                     <tbody>
                         ${list.map(r => `
                         <tr>
-                            <td>${r.student}</td>
-                            <td>${r.roll || '—'}</td>
-                            <td>${r.exam}</td>
-                            <td>${r.subject || '—'}</td>
+                            <td>${escapeHTML(r.student)}</td>
+                            <td>${escapeHTML(r.roll || '—')}</td>
+                            <td>${escapeHTML(r.exam)}</td>
+                            <td>${escapeHTML(r.subject || '—')}</td>
                             <td>${r.marks || '—'}/${r.fullMarks || '—'}</td>
-                            <td><b>${r.grade}</b></td>
-                            <td>${r.status || '—'}</td>
+                            <td><b>${escapeHTML(r.grade)}</b></td>
+                            <td>${escapeHTML(r.status || '—')}</td>
                         </tr>`).join('')}
                     </tbody>
                 </table>
@@ -613,10 +699,34 @@ async function loadStudentData(userData){
     document.getElementById('studentResultList').innerHTML = '<div class="empty-state">শীঘ্রই আপনার ফলাফল এখানে দেখানো হবে।</div>';
 }
 
-function publishNotice(){
-    let txt = document.getElementById('newNotice').value;
-    if(txt){ document.getElementById('homeNotice').innerHTML = '<strong>জরুরি নোটিশ:</strong> ' + txt; alert('নোটিশ আপডেট হয়েছে।'); }
+async function submitAdmission(){
+    const ids=['admName','admDob','admClass','admFather','admMother','admMobile','admAddress','admSender','admTrx'];
+    const values=Object.fromEntries(ids.map(id=>[id,document.getElementById(id)?.value.trim()||'']));
+    if(ids.some(id=>!values[id])){alert('সব ঘর পূরণ করুন।');return;}
+    if(!/^01[0-9]{9}$/.test(values.admMobile)||!/^01[0-9]{9}$/.test(values.admSender)){alert('সঠিক ১১ সংখ্যার মোবাইল নম্বর লিখুন।');return;}
+    const data={name:values.admName,dob:values.admDob,class:values.admClass,father:values.admFather,mother:values.admMother,mobile:values.admMobile,address:values.admAddress,sender:values.admSender,trx:values.admTrx,status:'pending',createdAt:new Date().toISOString()};
+    try{
+        const ref=window.firebasePush(window.firebaseRef(window.firebaseDb,'admissions/'));
+        await window.firebaseSet(ref,data);
+        alert('আপনার ভর্তি আবেদন জমা হয়েছে। যাচাই শেষে মাদ্রাসা থেকে যোগাযোগ করা হবে।');
+        ids.forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+        goPage('home');
+    }catch(e){alert('আবেদন জমা হয়নি: '+e.message+'। Firebase Rules পরীক্ষা করুন।');}
 }
+
+async function publishNotice(){
+    if(window.firebaseAuth?.currentUser?.uid!==DKM_SUPER_ADMIN_UID){alert('শুধু প্রধান Admin নোটিশ প্রকাশ করতে পারবেন।');return;}
+    const txt=document.getElementById('newNotice').value.trim();
+    if(!txt){alert('নোটিশ লিখুন।');return;}
+    try{
+        const noticeRef=window.firebasePush(window.firebaseRef(window.firebaseDb,'notices/'));
+        await window.firebaseSet(noticeRef,{text:txt,createdAt:new Date().toISOString(),createdBy:DKM_SUPER_ADMIN_UID,status:'published'});
+        document.getElementById('homeNotice').textContent='জরুরি নোটিশ: '+txt;
+        document.getElementById('newNotice').value='';
+        alert('নোটিশ Firebase-এ সংরক্ষণ ও প্রকাশ হয়েছে।');
+    }catch(e){alert('নোটিশ প্রকাশ হয়নি: '+e.message);}
+}
+
 function copyNum(id){let val=document.getElementById(id).textContent; if(navigator.clipboard){navigator.clipboard.writeText(val); alert('কপি হয়েছে');}}
 </script>
 
@@ -637,6 +747,15 @@ function copyNum(id){let val=document.getElementById(id).textContent; if(navigat
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
+  // A separate Auth instance creates staff accounts without signing out the current Super Admin.
+  const provisioningApp = initializeApp(firebaseConfig, "DKMAccountProvisioning");
+  const provisioningAuth = getAuth(provisioningApp);
+  window.dkmCreateAuthUser = async (email, password) => {
+    const result = await createUserWithEmailAndPassword(provisioningAuth, email, password);
+    const created = { uid: result.user.uid, email: result.user.email };
+    await signOut(provisioningAuth);
+    return created;
+  };
   const db = getDatabase(app);
 
   window.firebaseAuth = auth;

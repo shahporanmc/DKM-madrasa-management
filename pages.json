@@ -1,0 +1,10 @@
+{
+  "pages": [
+    {
+      "id": "extra-info",
+      "title": "অতিরিক্ত তথ্য",
+      "icon": "📄",
+      "file": "pages/extra-info.html"
+    }
+  ]
+}

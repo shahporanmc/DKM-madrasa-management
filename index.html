@@ -475,18 +475,255 @@ th{background:var(--green);color:#fff}
             <div id="mMonthlyAttendance" class="table-wrap" style="margin-top:12px"></div>
           </div>
 
-          <div id="mgmt-results" class="mgmt-panel">
-            <h4 class="card-title">📊 ফলাফল তৈরি, সম্পাদনা ও প্রকাশ</h4>
-            <div class="grid">
-              <div class="field"><label>শিক্ষার্থী</label><select id="mResultStudent" class="input"><option value="">শিক্ষার্থী নির্বাচন</option></select></div>
-              <div class="field"><label>পরীক্ষার নাম</label><input id="mResultExam" class="input" placeholder="বার্ষিক পরীক্ষা ২০২৬"></div>
-              <div class="field"><label>বিষয়</label><input id="mResultSubject" class="input" placeholder="কুরআন / বাংলা"></div>
-              <div class="field"><label>প্রাপ্ত নম্বর</label><input id="mResultMarks" type="number" class="input" min="0"></div>
-              <div class="field"><label>পূর্ণ নম্বর</label><input id="mResultFull" type="number" class="input" min="1" value="100"></div>
-            </div>
-            <input type="hidden" id="mResultEditId">
-            <button class="btn btn-green" onclick="saveManagedResult()">ফলাফল সংরক্ষণ</button>
-            <div id="mResultList" class="mgmt-list"></div>
+          <!-- ==================== ফলাফল প্রকাশ (শিক্ষক) ==================== -->
+<div class="admin-section" style="background:#fff8e7; border-color:var(--gold);">
+    <h3 style="color:var(--gold);margin-bottom:8px">📊 ফলাফল প্রকাশ (শিক্ষক)</h3>
+
+    <!-- শিক্ষার্থীর তথ্য -->
+    <div class="field"><label>শিক্ষার্থীর নাম</label><input id="resStudentT" class="input" placeholder="শিক্ষার্থীর নাম"></div>
+    <div class="grid" style="margin-bottom:13px;">
+        <div class="field" style="margin-bottom:0;"><label>রোল / আইডি</label><input id="resRollT" class="input" placeholder="রোল বা আইডি"></div>
+        <div class="field" style="margin-bottom:0;"><label>পরীক্ষার নাম</label><input id="resExamT" class="input" placeholder="যেমন: বার্ষিক পরীক্ষা ২০২৬"></div>
+    </div>
+
+    <!-- বিষয়ভিত্তিক নম্বর -->
+    <div style="background:#fff; border:1px dashed var(--gold); border-radius:12px; padding:14px; margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+            <strong style="color:var(--forest); font-size:14.5px;">📚 বিষয়ভিত্তিক নম্বর</strong>
+            <button type="button" onclick="setAllFullMarks()" style="background:var(--forest); color:#fff; border:none; padding:6px 12px; border-radius:8px; font-size:12px; cursor:pointer;">সব পূর্ণ নম্বর = ১০০</button>
+        </div>
+
+        <div id="subjectList" style="display:grid; grid-template-columns:1fr; gap:9px;">
+            <!-- JavaScript দিয়ে subject রো গুলো তৈরি হবে -->
+        </div>
+    </div>
+
+    <!-- অটো রেজাল্ট সামারি বক্স -->
+    <div id="resultSummary" style="
+        background: linear-gradient(135deg, #0a3d2a, #165c3f);
+        color: #fff;
+        border-radius: 14px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+        box-shadow: 0 8px 22px rgba(10,61,42,.25);
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        text-align: center;
+    ">
+        <div>
+            <div style="font-size: 11.5px; opacity: .8; letter-spacing:.5px;">মোট নম্বর</div>
+            <div id="totalMarksDisplay" style="font-size: 22px; font-weight: 800; margin-top:4px;">০ / ০</div>
+        </div>
+        <div>
+            <div style="font-size: 11.5px; opacity: .8; letter-spacing:.5px;">শতকরা</div>
+            <div id="percentDisplay" style="font-size: 22px; font-weight: 800; margin-top:4px;">০%</div>
+        </div>
+        <div>
+            <div style="font-size: 11.5px; opacity: .8; letter-spacing:.5px;">গ্রেড</div>
+            <div id="gradeDisplay" style="font-size: 22px; font-weight: 800; margin-top:4px; color: var(--gold-light);">—</div>
+        </div>
+    </div>
+
+    <button class="btn btn-gold" onclick="publishResultTeacher()" style="width:100%">✅ ফলাফল প্রকাশ করুন</button>
+</div>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+/* ---------- বিষয় তালিকা ---------- */
+const SUBJECTS = [
+    { id: 'quran',       name: 'কুরআন',                icon: '📖' },
+    { id: 'hadith',      name: 'হাদিস',                 icon: '📜' },
+    { id: 'masayala',    name: 'মাসয়ালা',              icon: '⚖️' },
+    { id: 'kalima',      name: 'কালিমা ও দোয়া',         icon: '🤲' },
+    { id: 'bangla',      name: 'বাংলা',                 icon: '🇧🇩' },
+    { id: 'english',     name: 'ইংরেজি',                icon: '🔤' },
+    { id: 'math',        name: 'গণিত',                  icon: '🔢' },
+    { id: 'social',      name: 'সমাজ',                  icon: '🌍' },
+    { id: 'science',     name: 'বিজ্ঞান',               icon: '🔬' },
+    { id: 'urdu',        name: 'উর্দু কা নয়া কায়দা',    icon: '📝' },
+    { id: 'fiqh',        name: 'ফিকহ',                  icon: '📚' },
+    { id: 'talim1',      name: 'তালিমুল ইসলাম ১',        icon: '🕌' },
+    { id: 'talim2',      name: 'তালিমুল ইসলাম ২',        icon: '🕌' }
+];
+
+/* ---------- বাংলা সংখ্যা রূপান্তর ---------- */
+function toBn(num) {
+    const bn = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+    return String(num).replace(/\d/g, d => bn[d]);
+}
+
+/* ---------- subject রো গুলো রেন্ডার ---------- */
+function renderSubjectList() {
+    const wrap = document.getElementById('subjectList');
+    wrap.innerHTML = SUBJECTS.map(s => `
+        <div style="display:grid; grid-template-columns: 1fr 78px 78px; gap:8px; align-items:center;">
+            <label style="font-size:13.5px; color:var(--forest); font-weight:600; display:flex; align-items:center; gap:6px;">
+                <span style="font-size:16px;">${s.icon}</span>
+                <span>${s.name}</span>
+            </label>
+            <input
+                type="number"
+                id="mark_${s.id}"
+                class="input subject-mark"
+                data-full="full_${s.id}"
+                placeholder="প্রাপ্ত"
+                min="0"
+                style="text-align:center; padding:8px 6px;"
+                oninput="updateResultSummary()"
+            >
+            <input
+                type="number"
+                id="full_${s.id}"
+                class="input subject-full"
+                placeholder="পূর্ণ"
+                value="100"
+                min="0"
+                style="text-align:center; padding:8px 6px;"
+                oninput="updateResultSummary()"
+            >
+        </div>
+    `).join('');
+}
+
+/* ---------- সব পূর্ণ নম্বর = ১০০ সেট ---------- */
+function setAllFullMarks() {
+    SUBJECTS.forEach(s => {
+        const el = document.getElementById('full_' + s.id);
+        if (el) el.value = 100;
+    });
+    updateResultSummary();
+}
+
+/* ---------- অটো রেজাল্ট সামারি আপডেট ---------- */
+function updateResultSummary() {
+    let totalObtained = 0;
+    let totalFull = 0;
+    let activeSubjects = 0;
+
+    SUBJECTS.forEach(s => {
+        const mEl = document.getElementById('mark_' + s.id);
+        const fEl = document.getElementById('full_' + s.id);
+        if (!mEl || !fEl) return;
+
+        const mark = parseFloat(mEl.value);
+        const full = parseFloat(fEl.value);
+
+        // শুধু যেসব বিষয়ে নম্বর দেওয়া হয়েছে সেগুলোই গণনায় আসবে
+        if (!isNaN(mark) && !isNaN(full) && full > 0) {
+            totalObtained += mark;
+            totalFull += full;
+            activeSubjects++;
+        }
+    });
+
+    const totalMarksEl = document.getElementById('totalMarksDisplay');
+    const percentEl = document.getElementById('percentDisplay');
+    const gradeEl = document.getElementById('gradeDisplay');
+
+    if (activeSubjects === 0) {
+        totalMarksEl.textContent = '০ / ০';
+        percentEl.textContent = '০%';
+        gradeEl.textContent = '—';
+        gradeEl.style.color = 'var(--gold-light)';
+        return;
+    }
+
+    const percent = (totalObtained / totalFull) * 100;
+    const grade = getGrade(percent);
+
+    totalMarksEl.textContent = toBn(totalObtained) + ' / ' + toBn(totalFull);
+    percentEl.textContent = toBn(percent.toFixed(2)) + '%';
+    gradeEl.textContent = grade.label;
+    gradeEl.style.color = grade.color;
+}
+
+/* ---------- গ্রেড নির্ধারণ (বাংলাদেশ শিক্ষা বোর্ড স্ট্যান্ডার্ড) ---------- */
+function getGrade(percent) {
+    if (percent >= 80) return { label: 'A+', color: '#7ee0a4', point: 5.00 };
+    if (percent >= 70) return { label: 'A',  color: '#a8e88c', point: 4.00 };
+    if (percent >= 60) return { label: 'A-', color: '#e8d97c', point: 3.50 };
+    if (percent >= 50) return { label: 'B',  color: '#f5c98a', point: 3.00 };
+    if (percent >= 40) return { label: 'C',  color: '#f5a97a', point: 2.00 };
+    if (percent >= 33) return { label: 'D',  color: '#f28a7a', point: 1.00 };
+    return { label: 'F', color: '#ef6b6b', point: 0.00 };
+}
+
+/* ---------- ফলাফল প্রকাশ ---------- */
+function publishResultTeacher() {
+    const student = document.getElementById('resStudentT').value.trim();
+    const roll    = document.getElementById('resRollT').value.trim();
+    const exam    = document.getElementById('resExamT').value.trim();
+
+    if (!student || !roll || !exam) {
+        alert('⚠️ শিক্ষার্থীর নাম, রোল এবং পরীক্ষার নাম দিতে হবে।');
+        return;
+    }
+
+    const subjects = [];
+    SUBJECTS.forEach(s => {
+        const mEl = document.getElementById('mark_' + s.id);
+        const fEl = document.getElementById('full_' + s.id);
+        const mark = parseFloat(mEl.value);
+        const full = parseFloat(fEl.value);
+        if (!isNaN(mark) && !isNaN(full) && full > 0) {
+            subjects.push({
+                name: s.name,
+                icon: s.icon,
+                mark: mark,
+                full: full
+            });
+        }
+    });
+
+    if (subjects.length === 0) {
+        alert('⚠️ অন্তত একটি বিষয়ে নম্বর দিন।');
+        return;
+    }
+
+    const totalObtained = subjects.reduce((a, b) => a + b.mark, 0);
+    const totalFull     = subjects.reduce((a, b) => a + b.full, 0);
+    const percent       = (totalObtained / totalFull) * 100;
+    const grade         = getGrade(percent);
+
+    // এখানে আপনি আপনার ফায়ারবেস / ডাটাবেজে সেভ করতে পারেন
+    const resultData = {
+        student, roll, exam,
+        subjects,
+        totalObtained,
+        totalFull,
+        percent: percent.toFixed(2),
+        grade: grade.label,
+        gradePoint: grade.point,
+        publishedAt: new Date().toISOString()
+    };
+
+    console.log('✅ ফলাফল প্রকাশ হয়েছে:', resultData);
+
+    // প্রিভিউ অ্যালার্ট
+    let preview = `✅ ফলাফল প্রকাশ সফল!\n\n`;
+    preview += `👤 শিক্ষার্থী: ${student}\n`;
+    preview += `🆔 রোল: ${roll}\n`;
+    preview += `📋 পরীক্ষা: ${exam}\n\n`;
+    subjects.forEach(s => {
+        preview += `${s.icon} ${s.name}: ${s.mark}/${s.full}\n`;
+    });
+    preview += `\n📊 মোট: ${totalObtained}/${totalFull}\n`;
+    preview += `📈 শতকরা: ${percent.toFixed(2)}%\n`;
+    preview += `🏆 গ্রেড: ${grade.label} (${grade.point.toFixed(2)})`;
+
+    alert(preview);
+
+    // চাইলে এই ফলাফলটি একটি মডাল/কার্ডে দেখানোর ফাংশন এখানে কল করুন
+    // showResultCard(resultData);
+}
+
+/* ---------- ইনিশিয়ালাইজ ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+    renderSubjectList();
+    updateResultSummary();
+});
+</script>
           </div>
 
           <div id="mgmt-donations" class="mgmt-panel">

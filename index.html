@@ -129,6 +129,34 @@ th{background:var(--green);color:#fff}
 .mgmt-item input[type=checkbox]{width:auto;margin-right:5px}
 @media(min-width:620px){.mgmt-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.mgmt-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+
+/* DKM Premium Madrasa Introduction */
+.mi-page{width:100%;max-width:940px;margin:10px auto 24px;color:#263a30;line-height:1.85}
+.mi-hero{position:relative;overflow:hidden;text-align:center;padding:34px 20px 29px;border-radius:22px;background:linear-gradient(135deg,#123e2d,#1f6345);color:#fff;box-shadow:0 14px 34px rgba(23,75,56,.12)}
+.mi-hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(221,197,141,.17);border-radius:50%;right:-95px;top:-100px;box-shadow:0 0 0 28px rgba(221,197,141,.04),0 0 0 58px rgba(221,197,141,.03);pointer-events:none}
+.mi-mark{position:relative;z-index:1;width:62px;height:62px;margin:0 auto 13px;display:grid;place-items:center;border:1px solid rgba(221,197,141,.6);border-radius:18px;background:rgba(255,255,255,.08);font-size:29px}
+.mi-eyebrow{position:relative;z-index:1;margin:0 0 6px;color:#e3d2a2;font-size:13px;letter-spacing:.5px}
+.mi-hero h1{position:relative;z-index:1;font-size:clamp(21px,4vw,30px);line-height:1.55;margin:0;font-weight:700}
+.mi-sub{position:relative;z-index:1;margin:9px 0 0;color:#e5eee8;font-size:14px}
+.mi-hero-rule{width:55px;height:2px;background:#c6a45c;margin:18px auto;position:relative;z-index:1}
+.mi-year{position:relative;z-index:1;display:inline-block;margin-top:1px;padding:7px 17px;border-radius:30px;background:#d6bd7d;color:#153f2f;font-weight:700;font-size:14px}
+.mi-section{margin-top:15px;padding:20px;background:#fff;border:1px solid #e4ebe5;border-radius:18px;box-shadow:0 4px 16px rgba(28,58,41,.035)}
+.mi-section-head{display:flex;align-items:center;gap:12px;padding-bottom:13px;margin-bottom:13px;border-bottom:1px solid #edf1ed}
+.mi-icon{width:43px;height:43px;border-radius:13px;background:#eaf2ec;display:grid;place-items:center;font-size:21px;flex:none}
+.mi-section h2{font-size:18px;color:#174b38;margin:0;font-weight:700}
+.mi-copy p{margin:0 0 12px;text-align:justify;font-size:14px;color:#4c5f53;line-height:1.95}.mi-copy p:last-child{margin-bottom:0}.mi-copy strong{color:#24563d}
+.mi-founder{background:linear-gradient(135deg,#fffdf7,#f8f2df);border-color:#eadfbe}.mi-founder .mi-section-head{border-color:#eee4c8}
+.mi-founder-name{font-size:16px;font-weight:700;color:#554522;margin:0 0 9px}
+.mi-dua{padding:12px 14px;border-radius:12px;background:rgba(198,164,92,.12);color:#655737;margin-top:12px;font-size:13px;line-height:1.9}
+.mi-programs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mi-program{display:flex;align-items:center;gap:10px;border:1px solid #e7eee8;background:#f8fbf8;border-radius:13px;padding:11px;font-size:13px;font-weight:600;color:#3d5948;line-height:1.65}
+.mi-program-icon{width:36px;height:36px;border-radius:10px;background:#eaf2ec;display:grid;place-items:center;font-size:18px;flex:none}
+.mi-mission{background:#174b38;border-color:#174b38}.mi-mission h2{color:#fff}.mi-mission .mi-section-head{border-color:rgba(255,255,255,.15)}.mi-mission p{margin:0;color:#eaf2ec;font-size:14px;line-height:1.95}
+.mi-address{display:flex;gap:13px;align-items:flex-start}.mi-address p{margin:2px 0 0;color:#63756a;font-size:13px;line-height:1.85}
+.mi-footer{text-align:center;margin-top:15px;padding:20px 14px;border-radius:16px;background:#edf4ef;color:#54715e}.mi-footer .mi-ornament{color:#c6a45c;font-size:18px}.mi-footer p{font-size:12px;margin:5px 0}.mi-footer strong{display:block;color:#174b38;font-size:13px;line-height:1.8}
+@media(max-width:600px){.mi-page{margin:3px auto 18px}.mi-hero{padding:28px 15px 24px;border-radius:17px}.mi-section{padding:16px;margin-top:11px;border-radius:15px}.mi-copy p{font-size:13px}.mi-programs{grid-template-columns:1fr;gap:8px}.mi-program{padding:10px}.mi-sub{font-size:12px}.mi-founder-name{font-size:15px}}
+@media print{.mi-page{width:100%;margin:0}.mi-hero,.mi-section,.mi-footer{box-shadow:none;break-inside:avoid}}
+
 </style>
 </head>
 <body>
@@ -171,14 +199,47 @@ th{background:var(--green);color:#fff}
     </section>
 
     <section id="page-madrasa-info" class="page">
-        <div class="card">
-            <h2 class="card-title">🏫 মাদ্রাসা পরিচিতি</h2>
-            <p style="line-height:1.9">ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা, হেফজখানা ও এতিমখানা একটি দ্বীনি শিক্ষা প্রতিষ্ঠান। ২০০০ সালে প্রতিষ্ঠিত এই প্রতিষ্ঠানটি কুরআন শিক্ষা ও দ্বীনি শিক্ষার প্রসারে কাজ করে যাচ্ছে।</p>
-            <div class="dept"><b>প্রতিষ্ঠানের নাম</b><p>ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা, হেফজখানা ও এতিমখানা</p></div>
-            <div class="dept"><b>প্রতিষ্ঠাকাল</b><p>২০০০ সাল</p></div>
-            <div class="dept"><b>ঠিকানা</b><p>ঢাকাইয়া শিবির, বাটনাতলী ইউনিয়ন, মানিকছড়ি, খাগড়াছড়ি পার্বত্য জেলা</p></div>
-            <div class="dept"><b>শিক্ষা কার্যক্রম</b><p>নূরানী ও মক্তব, নাজেরা, হেফজুল কুরআন এবং এতিমখানা বিভাগ।</p></div>
-        </div>
+      <div class="mi-page">
+        <header class="mi-hero">
+          <div class="mi-mark" aria-hidden="true">🕌</div>
+          <p class="mi-eyebrow">প্রতিষ্ঠানের সংক্ষিপ্ত পরিচিতি</p>
+          <h1>ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা,<br>হেফজখানা ও এতিমখানা</h1>
+          <p class="mi-sub">দ্বীনি শিক্ষা, নৈতিকতা ও আদর্শ মানুষ গড়ার প্রত্যয়ে</p>
+          <div class="mi-hero-rule"></div>
+          <div class="mi-year">প্রতিষ্ঠিত · ২০০০ সাল</div>
+        </header>
+        <section class="mi-section">
+          <div class="mi-section-head"><div class="mi-icon" aria-hidden="true">📖</div><h2>প্রতিষ্ঠানের পরিচিতি</h2></div>
+          <div class="mi-copy">
+            <p>আলহামদুলিল্লাহ, পবিত্র কুরআন ও ইসলামী শিক্ষার আলো ছড়িয়ে দেওয়া এবং শিক্ষার্থীদের দ্বীনি ও নৈতিক আদর্শে গড়ে তোলার মহান উদ্দেশ্যে ২০০০ সালে প্রতিষ্ঠিত হয় <strong>ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা, হেফজখানা ও এতিমখানা।</strong></p>
+            <p>এই দ্বীনি শিক্ষাপ্রতিষ্ঠানের প্রতিষ্ঠাতা ছিলেন মরহুম <strong>মাওলানা কারী মোঃ ইসমাইল মুন্সী (রহ.)</strong>। তাঁর আন্তরিক প্রচেষ্টা, দ্বীনের প্রতি ভালোবাসা ও মহৎ উদ্যোগের মাধ্যমে প্রতিষ্ঠানটির যাত্রা শুরু হয়।</p>
+            <p>প্রতিষ্ঠানটি দ্বীনি শিক্ষার পাশাপাশি শিক্ষার্থীদের নৈতিকতা, শৃঙ্খলা, উত্তম চরিত্র, মানবিক মূল্যবোধ ও প্রয়োজনীয় সাধারণ শিক্ষায় শিক্ষিত করে গড়ে তোলার লক্ষ্যে কাজ করে যাচ্ছে।</p>
+          </div>
+        </section>
+        <section class="mi-section mi-founder">
+          <div class="mi-section-head"><div class="mi-icon" aria-hidden="true">🌙</div><h2>প্রতিষ্ঠাতার প্রতি শ্রদ্ধা</h2></div>
+          <p class="mi-founder-name">মরহুম মাওলানা কারী মোঃ ইসমাইল মুন্সী (রহ.)</p>
+          <div class="mi-copy"><p>এই প্রতিষ্ঠানের প্রতিষ্ঠাতা মরহুম মাওলানা কারী মোঃ ইসমাইল মুন্সী (রহ.)-এর অবদান আমরা গভীর শ্রদ্ধার সঙ্গে স্মরণ করি। তাঁর রেখে যাওয়া দ্বীনি শিক্ষার এই মহান উদ্যোগকে এগিয়ে নেওয়া আমাদের দায়িত্ব ও অঙ্গীকার।</p></div>
+          <div class="mi-dua">আল্লাহ তাআলা তাঁর সকল নেক আমল কবুল করুন, তাঁকে জান্নাতুল ফেরদৌস নসিব করুন এবং এই প্রতিষ্ঠানকে দ্বীনের খেদমতে কবুল করুন। আমিন।</div>
+        </section>
+        <section class="mi-section">
+          <div class="mi-section-head"><div class="mi-icon" aria-hidden="true">🎓</div><h2>আমাদের শিক্ষা কার্যক্রম</h2></div>
+          <div class="mi-programs">
+            <div class="mi-program"><span class="mi-program-icon" aria-hidden="true">📚</span><span>প্রাথমিক ও সাধারণ শিক্ষা</span></div>
+            <div class="mi-program"><span class="mi-program-icon" aria-hidden="true">📖</span><span>কুরআন মাজিদ শিক্ষা ও ক্বেরাত</span></div>
+            <div class="mi-program"><span class="mi-program-icon" aria-hidden="true">🕋</span><span>নাজেরা বিভাগ</span></div>
+            <div class="mi-program"><span class="mi-program-icon" aria-hidden="true">🌙</span><span>হিফজুল কুরআন বিভাগ</span></div>
+            <div class="mi-program"><span class="mi-program-icon" aria-hidden="true">🤲</span><span>ইসলামী আদব, আখলাক ও নৈতিক শিক্ষা</span></div>
+            <div class="mi-program"><span class="mi-program-icon" aria-hidden="true">💚</span><span>এতিম ও অসহায় শিক্ষার্থীদের শিক্ষার সুযোগ</span></div>
+          </div>
+        </section>
+        <section class="mi-section mi-mission">
+          <div class="mi-section-head"><div class="mi-icon" aria-hidden="true">🎯</div><h2>আমাদের লক্ষ্য ও উদ্দেশ্য</h2></div>
+          <p>পবিত্র কুরআন ও সুন্নাহর আলোকে আদর্শ শিক্ষার্থী ও সুনাগরিক গড়ে তোলা, দ্বীনি শিক্ষার প্রসার ঘটানো এবং সমাজে নৈতিকতা, মানবিকতা ও ইসলামী মূল্যবোধ প্রতিষ্ঠা করা।</p>
+        </section>
+        <section class="mi-section"><div class="mi-address"><div class="mi-icon" aria-hidden="true">📍</div><div><h2>প্রতিষ্ঠানের ঠিকানা</h2><p>ঢাকাইয়া শিবির, বাটনাতলী ইউনিয়ন, মানিকছড়ি, খাগড়াছড়ি পার্বত্য জেলা।</p></div></div></section>
+        <footer class="mi-footer"><div class="mi-ornament">✦</div><p>দ্বীনি শিক্ষা, নৈতিকতা ও আদর্শ মানুষ গড়ার প্রত্যয়ে</p><strong>ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা,<br>হেফজখানা ও এতিমখানা</strong><div class="mi-ornament">✦</div></footer>
+      </div>
     </section>
 
     <section id="page-admission-info" class="page">
@@ -552,7 +613,7 @@ th{background:var(--green);color:#fff}
 
 <nav class="bottom">
     <button class="nav active" id="nav-home" onclick="goPage('home')"><span>⌂</span>হোম</button>
-    <button class="nav" id="nav-departments" onclick="goPage('departments')"><span>📖</span>বিভাগ</button>
+    <button class="nav" id="nav-madrasa-info" onclick="goPage('madrasa-info')"><span>🏫</span>পরিচিতি</button>
     <button class="nav" id="nav-admission" onclick="openAdmission()"><span>📝</span>ভর্তি</button>
     <button class="nav" id="nav-donation" onclick="goPage('donation')"><span>🤲</span>অনুদান</button>
     <button class="nav" id="nav-portal" onclick="goPage('portal')"><span>👤</span>পোর্টাল</button>
@@ -1321,13 +1382,26 @@ function copyNum(id){let val=document.getElementById(id).textContent; if(navigat
         button.type = "button";
         const icon = document.createElement("span");
         icon.className = "ico";
-        icon.textContent = item.icon || "📄";
+        icon.setAttribute("aria-hidden", "true");
+        if (item.iconImage) {
+          try {
+            const iconUrl = new URL(String(item.iconImage), document.baseURI);
+            if (iconUrl.origin === location.origin && /\.(png|jpe?g|webp|svg)$/i.test(iconUrl.pathname)) {
+              const img = document.createElement("img");
+              img.src = iconUrl.href;
+              img.alt = "";
+              img.loading = "lazy";
+              img.style.cssText = "width:30px;height:30px;object-fit:contain;display:block;margin:0 auto";
+              icon.appendChild(img);
+            } else { icon.textContent = item.icon || "📄"; }
+          } catch (_) { icon.textContent = item.icon || "📄"; }
+        } else { icon.textContent = item.icon || "📄"; }
         button.append(icon, document.createTextNode(String(item.title)));
         button.addEventListener("click", () => openExternalPage(id, String(item.title), fileUrl.href));
         grid.appendChild(button);
         loadedPages.add(id);
       }
-      status(pages.length ? "" : "নতুন পেজ যুক্ত করতে pages.json ফাইলে পেজের তথ্য যোগ করুন।");
+      status(pages.length ? "" : "নতুন পেজ যোগ করতে pages.json-এ title, file ও icon দিন; চাইলে iconImage-ও ব্যবহার করুন।");
     } catch (error) {
       console.info("DKM external pages:", error.message);
       status("অতিরিক্ত পেজের তালিকা পাওয়া যায়নি। মূল অ্যাপ স্বাভাবিকভাবে চালু আছে।");
@@ -1389,4 +1463,3 @@ function copyNum(id){let val=document.getElementById(id).textContent; if(navigat
 
 </body>
 </html>
-

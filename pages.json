@@ -1,10 +1,10 @@
 {
   "pages": [
     {
-      "id": "extra-info",
-      "title": "অতিরিক্ত তথ্য",
-      "icon": "📄",
-      "file": "pages/extra-info.html"
+      "id": "madrasa-porichiti",
+      "title": "মাদ্রাসা পরিচিতি",
+      "icon": "🏫",
+      "file": "pages/madrasa-porichiti.html"
     }
   ]
 }

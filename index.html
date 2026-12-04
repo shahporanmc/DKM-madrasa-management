@@ -1,1 +1,1228 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#104b38">
+<title>ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.json">
+<!-- DKM Premium PWA Settings -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DKM Madrasa">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<style>
+:root{--green:#104b38;--green2:#17664b;--gold:#c7a45b;--mint:#eaf4ef;--bg:#f4f7f5;--white:#fff;--ink:#18332a;--muted:#687b73;--line:#d7e5dd;--red:#c83e43;--shadow:0 8px 24px rgba(16,75,56,.08)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Hind Siliguri',sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);padding-bottom:82px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 4px 16px rgba(16,75,56,.045);backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1;cursor:pointer}
+.logo{width:42px;height:42px;border-radius:50%;background:var(--mint);border:2px solid var(--gold);display:grid;place-items:center;color:var(--green);font-size:20px;flex-shrink:0}
+.logo img{width:100%;height:100%;object-fit:contain;border-radius:inherit;display:block}
+.brand-name{font-weight:700;font-size:14px;line-height:1.25}
+.brand-name small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.top-actions{display:flex;gap:6px}
+.btn{border:0;border-radius:10px;padding:9px 12px;font-weight:600;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.btn:active{transform:scale(.98)}
+.btn-green{background:var(--green);color:#fff}
+.btn-outline{background:white;border:1px solid var(--line);color:var(--green)}
+.btn-gold{background:var(--gold);color:#20392e}
+.main{max-width:760px;margin:auto;padding:14px}
+.page{display:none;animation:fade .18s}.page.active{display:block}
+@keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hero{background:radial-gradient(circle at top right,#2b8663 0,transparent 38%),linear-gradient(135deg,#104b38,#17664b 70%,#1c7052);color:white;border-radius:20px;padding:24px 18px;text-align:center;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:'۞';position:absolute;right:-12px;bottom:-35px;font-size:120px;color:#ffffff10}
+.hero .logo{margin:0 auto 12px;background:#ffffff16;color:white;border-color:var(--gold);width:58px;height:58px;font-size:27px}
+.hero h1{font-size:22px;line-height:1.45;margin-bottom:7px}
+.hero p{font-size:13px;color:#e4f2e9}
+.notice{margin:13px 0;background:#fff8e7;border:1px solid #ecd69a;border-radius:12px;padding:12px;color:#76541b;font-size:13px}
+.notice strong{color:#6a4910}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;margin:13px 0;box-shadow:0 6px 22px rgba(16,75,56,.045)}
+.card-title{font-size:17px;color:var(--green);font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quick{background:white;border:1px solid var(--line);border-radius:13px;padding:14px 10px;text-align:center;color:var(--green);font-weight:600;box-shadow:0 5px 16px rgba(16,75,56,.04);min-height:96px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;transition:all .16s ease}
+.quick:hover{border-color:var(--gold);box-shadow:0 8px 18px rgba(16,75,56,.08)}
+.quick .ico{font-size:23px;display:block;margin-bottom:5px}
+.dept{border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:9px}
+.dept b{color:var(--green);display:block;margin-bottom:3px}
+.dept p{font-size:13px;color:var(--muted)}
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:400px;font-size:13px}
+th,td{border:1px solid var(--line);padding:9px;text-align:left}
+th{background:var(--green);color:#fff}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
+.input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:white;outline:0}
+.input:focus{border-color:var(--green);box-shadow:0 0 0 3px #104b3812}
+.seg{display:flex;background:var(--mint);padding:4px;border-radius:11px;margin-bottom:15px}
+.seg button{flex:1;border:0;background:transparent;padding:9px;border-radius:8px;color:var(--green);font-weight:600}
+.seg button.active{background:var(--green);color:white}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0 14px}
+.role{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 3px;font-size:12px;color:var(--green);font-weight:600;cursor:pointer}
+.role.active{background:var(--green);color:#fff;border-color:var(--green)}
+.hint{text-align:center;color:var(--muted);font-size:12px;margin-top:12px}
+.hint a{color:var(--green);font-weight:700;text-decoration:underline;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.stat{background:var(--mint);border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center}
+.stat strong{display:block;color:var(--green);font-size:18px}
+.stat span{font-size:12px;color:var(--muted)}
+.dash-hero{background:var(--green);color:white;border-radius:14px;padding:15px;margin-bottom:12px}
+.dash-hero h3{font-size:17px}
+.dash-hero p{font-size:12px;opacity:.85}
+.logout{background:var(--red);color:white;border:0;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:60;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 3px calc(7px + env(safe-area-inset-bottom))}
+.nav{border:0;background:transparent;color:var(--muted);padding:5px 9px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600}
+.nav span{font-size:19px}
+.nav.active{color:var(--green);background:var(--mint)}
+.footer{margin:18px 0 0;background:var(--green);color:white;text-align:center;padding:14px;border-radius:13px;font-size:12px}
+.small{font-size:12px;color:var(--muted)}
+.hide{display:none!important}
+.profile-head{display:flex;align-items:center;gap:13px;background:var(--mint);padding:13px;border-radius:13px;margin-bottom:13px}
+.profile-photo{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);background:#fff;flex-shrink:0}
+.photo-placeholder{display:grid;place-items:center;color:var(--green);font-size:27px}
+.photo-upload{display:block;margin-top:8px;font-size:12px;color:var(--green);font-weight:600}
+.photo-upload input{display:block;width:100%;margin-top:5px;font-size:12px}
+.profile-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.profile-detail{padding:10px;background:#f7faf8;border:1px solid var(--line);border-radius:10px;font-size:13px}
+.profile-detail small{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}
+.teacher-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.teacher-card{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:#fff}
+.teacher-card img{width:64px;height:64px;object-fit:cover;border-radius:50%;border:2px solid var(--gold);margin-bottom:6px}
+.teacher-card b{display:block;color:var(--green);font-size:13px}
+.teacher-card small{color:var(--muted);font-size:11px}
+.section-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;padding:13px 14px;background:var(--mint);border:1px solid var(--line);border-radius:12px;color:var(--green);font-weight:700;text-align:left;margin:9px 0;cursor:pointer}
+.admin-section{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fff}
+.student-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.student-card{border:1px solid var(--line);border-radius:13px;background:#fff;padding:10px;text-align:center;box-shadow:0 3px 12px rgba(16,75,56,.035)}
+.student-card img{width:66px;height:66px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin-bottom:7px}
+.student-card b{display:block;color:var(--green);font-size:13px;line-height:1.4}
+.student-card small{display:block;color:var(--muted);font-size:11px;margin-top:3px;word-break:break-word}
+.searchbox{margin:9px 0}
+.badge{display:inline-block;background:var(--mint);color:var(--green);border:1px solid var(--line);border-radius:30px;padding:3px 9px;font-size:11px}
+.empty-state{background:#f7faf8;border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--muted);font-size:13px}
+@media(min-width:600px){.student-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:600px){.hero h1{font-size:27px}.main{padding:20px}.grid{grid-template-columns:repeat(3,1fr)}}
+#deptStudentsList table,#attendanceReportBox table,#adminResultList table,#publishedResults table{min-width:620px}
 
+/* DKM Management Center */
+.mgmt-wrap{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow)}
+.mgmt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.mgmt-head h3{color:var(--green);font-size:18px}
+.mgmt-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0 14px}
+.mgmt-tab{border:1px solid var(--line);background:#f7faf8;color:var(--green);padding:10px 7px;border-radius:10px;font-weight:700;font-size:12px}
+.mgmt-tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+.mgmt-panel{display:none}.mgmt-panel.active{display:block}
+.mgmt-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.mgmt-actions button{font-size:12px;padding:6px 9px}
+.mgmt-list{display:grid;gap:8px;margin-top:12px}
+.mgmt-item{border:1px solid var(--line);border-radius:11px;padding:11px;background:#fbfdfb}
+.mgmt-item b{color:var(--green)}
+.mgmt-item small{display:block;color:var(--muted);margin-top:3px}
+.mgmt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.mgmt-stat{background:var(--mint);border:1px solid var(--line);padding:10px;border-radius:11px;text-align:center}
+.mgmt-stat strong{display:block;color:var(--green);font-size:20px}
+.mgmt-note{background:#fff8e7;border:1px solid #ecd69a;border-radius:10px;padding:10px;color:#76541b;font-size:12px;line-height:1.6;margin:9px 0}
+.mgmt-item input[type=checkbox]{width:auto;margin-right:5px}
+@media(min-width:620px){.mgmt-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.mgmt-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand" onclick="goPage('home')">
+        <div class="logo"><img src="logo_192.png" alt="Logo"></div>
+        <div class="brand-name">ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা<small>হেফজখানা ও এতিমখানা</small></div>
+    </div>
+    <div class="top-actions">
+        <button class="btn btn-outline" onclick="goPage('portal')">লগইন</button>
+        <button class="btn btn-green" onclick="openAdmission()">ভর্তি</button>
+    </div>
+</header>
+
+<main class="main">
+    <section id="page-home" class="page active">
+        <div class="hero">
+            <div class="logo"><img src="logo_512.png" alt="Logo"></div>
+            <h1>ঢাকাইয়া শিবির মাদ্রাসা Apps এ আপনাকে স্বাগতম</h1>
+            <p>দ্বীনি শিক্ষায় প্রযুক্তির ছোঁয়া।</p>
+        </div>
+        <div id="homeNotice" class="notice"><strong>জরুরি নোটিশ:</strong> আগামী ১০ই ডিসেম্বর ২০২৬, বৃহস্পতিবার ৮ম বার্ষিক ওয়াজ মাহফিল ও হাফেজদের দস্তরবন্দি অনুষ্ঠিত হবে।</div>
+        <div class="grid">
+            <button class="quick" onclick="goPage('departments')"><span class="ico">📖</span>বিভাগসমূহ</button>
+            <button class="quick" onclick="openAdmission()"><span class="ico">📝</span>অনলাইন ভর্তি</button>
+            <button class="quick" onclick="goPage('teachers')"><span class="ico">👨‍🏫</span>শিক্ষকবৃন্দ</button>
+            <button class="quick" onclick="goPage('donation')"><span class="ico">🤝</span>সদকা ও অনুদান</button>
+            <button class="quick" onclick="goPage('routine-view')"><span class="ico">📅</span>ক্লাস রুটিন</button>
+            <button class="quick" onclick="goPage('result-view')"><span class="ico">📊</span>পরীক্ষার ফলাফল</button>
+        </div>
+    </section>
+
+    <section id="page-departments" class="page">
+        <div class="card"><h2 class="card-title">📖 মাদ্রাসার বিভাগসমূহ</h2>
+        <div class="dept"><b>১. নূরানী ও মক্তব বিভাগ</b><p>শিশুদের সহীহ তাজবিদসহ কুরআন ও প্রাথমিক শিক্ষা।</p></div>
+        <div class="dept"><b>২. নাজেরা বিভাগ</b><p>পূর্ণ ৩০ পারা কুরআন শরীফ দেখে বিশুদ্ধভাবে তিলাওয়াত শিক্ষা।</p></div>
+        <div class="dept"><b>৩. হেফজুল কুরআন বিভাগ</b><p>অভিজ্ঞ হাফেজদের তত্ত্বাবধানে সম্পূর্ণ কুরআন মুখস্থকরণ।</p></div>
+        <div class="dept"><b>৪. এতিমখানা বিভাগ</b><p>অসহায় ও এতিম শিক্ষার্থীদের বিনামূল্যে থাকা, খাওয়া ও লেখাপড়া।</p></div>
+        </div>
+    </section>
+
+    <section id="page-routine-view" class="page">
+        <div class="card"><h2 class="card-title">📅 ক্লাস রুটিন</h2><div id="routineViewList"></div></div>
+    </section>
+
+    <section id="page-result-view" class="page">
+        <div class="card"><h2 class="card-title">📊 পরীক্ষার ফলাফল</h2><div id="resultViewList"></div></div>
+    </section>
+
+    <section id="page-teachers" class="page">
+        <div class="card"><h2 class="card-title">👨‍🏫 সম্মানিত শিক্ষকবৃন্দ</h2><div id="publicTeacherList" class="teacher-list"></div></div>
+    </section>
+
+    <section id="page-donation" class="page"><div class="card"><h2 class="card-title">🤝 সদকা, যাকাত ও অনুদান</h2><p style="line-height:1.7">এতিমখানা ও মাদ্রাসার উন্নয়নে আপনার অনুদান সহযোগিতা কাম্য।</p><div class="dept"><b>বিকাশ</b><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><strong id="bkash">01854990042</strong><button class="btn btn-outline" onclick="copyNum('bkash')">কপি</button></div></div><div class="dept"><b>নগদ</b><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><strong id="nagad">01629430718</strong><button class="btn btn-outline" onclick="copyNum('nagad')">কপি</button></div></div></div></section>
+
+    <section id="page-admission" class="page">
+        <div class="card">
+            <h2 class="card-title">📝 অনলাইন ভর্তি ফর্ম</h2>
+            <div class="field"><label>শিক্ষার্থীর পূর্ণ নাম *</label><input id="admName" class="input" placeholder="বাংলায় পূর্ণ নাম"></div>
+            <div class="field"><label>জন্ম তারিখ *</label><input id="admDob" type="date" class="input"></div>
+            <div class="field"><label>ভর্তির শ্রেণী *</label>
+                <select id="admClass" class="input">
+                    <option value="">নির্বাচন করুন</option>
+                    <option>শিশু শ্রেণি / নার্সারি</option>
+                    <option>১ম শ্রেণি</option>
+                    <option>২য় শ্রেণী</option>
+                    <option>৩য় শ্রেণী</option>
+                    <option>৪র্থ শ্রেণী</option>
+                    <option>হেফজখানা</option>
+                </select>
+            </div>
+            <div class="field"><label>পিতার নাম *</label><input id="admFather" class="input" placeholder="পিতার নাম"></div>
+            <div class="field"><label>মাতার নাম *</label><input id="admMother" class="input" placeholder="মাতার নাম"></div>
+            <div class="field"><label>মোবাইল নম্বর *</label><input id="admMobile" type="tel" class="input" placeholder="01XXXXXXXXX"></div>
+            <div class="field"><label>বর্তমান ঠিকানা *</label><textarea id="admAddress" class="input" rows="2" placeholder="গ্রাম, ডাকঘর, উপজেলা, জেলা"></textarea></div>
+        </div>
+        
+        <div class="card" style="border: 2px solid var(--gold);">
+            <h2 class="card-title" style="color:var(--gold);">💳 ভর্তি ফি পরিশোধ (১০০ টাকা)</h2>
+            <p style="font-size:13px;margin-bottom:10px;">ভর্তি আবেদন নিশ্চিত করতে নিচের নম্বরে <b>১০০ টাকা</b> বিকাশ বা নগদ করুন।</p>
+            <div class="dept" style="text-align:center; background:var(--mint);">
+                <b style="font-size:16px;">বিকাশ / নগদ (পার্সোনাল)</b>
+                <div style="font-size:24px; font-weight:bold; color:var(--green); margin:10px 0;">০১৬১১২২০৭৬৬</div>
+                <button class="btn btn-green" onclick="navigator.clipboard.writeText('01611220766'); alert('নম্বর কপি হয়েছে!');">নম্বর কপি করুন</button>
+            </div>
+            <div class="field" style="margin-top:15px;"><label>যে নম্বর থেকে টাকা পাঠিয়েছেন *</label><input id="admSender" type="tel" class="input" placeholder="01XXXXXXXXX"></div>
+            <div class="field"><label>ট্রানজেকশন আইডি (TrxID) *</label><input id="admTrx" class="input" placeholder="যেমন: 9A8B7C6D"></div>
+        </div>
+
+        <button class="btn btn-green" style="width:100%; padding:14px; font-size:16px; margin-bottom:20px;" onclick="submitAdmission()">আবেদন জমা দিন</button>
+    </section>
+
+    <section id="page-portal" class="page">
+        <div class="card" id="authCard">
+            <h2 class="card-title">🔐 পোর্টাল লগইন</h2>
+            <div class="roles">
+                <button class="role active" id="roleStudent" onclick="pickRole('student')">🎓 শিক্ষার্থী</button>
+                <button class="role" id="roleTeacher" onclick="pickRole('teacher')">👨‍🏫 শিক্ষক</button>
+                <button class="role" id="roleAdmin" onclick="pickRole('admin')">⚙️ অ্যাডমিন</button>
+            </div>
+            <div id="loginForm">
+                <div class="field"><label id="loginIdLabel">আইডি / মোবাইল নম্বর</label><input id="loginId" class="input" placeholder="আইডি লিখুন"></div>
+                <div class="field"><label>পাসওয়ার্ড</label><input id="loginPass" class="input" type="password" placeholder="পাসওয়ার্ড লিখুন"></div>
+                <button class="btn btn-green" style="width:100%" onclick="login()">লগইন করুন</button>
+                <p class="hint" id="loginHint"></p>
+            </div>
+        </div>
+
+        <!-- অ্যাডমিন প্যানেল -->
+        <div id="adminPanel" class="card hide">
+            <div class="card-title" style="justify-content:space-between">অ্যাডমিন কন্ট্রোল প্যানেল <button class="logout" onclick="logout()">লগআউট</button></div>
+            <div class="stats" id="adminStats">
+                <div class="stat"><strong id="totalStudentsStat">০</strong><span>মোট ভর্তি আবেদন</span></div>
+                <div class="stat"><strong id="totalTeachersStat">০</strong><span>মোট শিক্ষক</span></div>
+            </div>
+            
+            <div class="admin-section" style="margin-top:15px;">
+                <h3 style="color:var(--green);margin-bottom:8px">📝 ভর্তি আবেদন ব্যবস্থাপনা (শিক্ষকরাও দেখতে পারবেন)</h3>
+                <div class="table-wrap"><table><thead><tr><th>নাম</th><th>শ্রেণী</th><th>TrxID</th><th>অ্যাকশন</th></tr></thead><tbody id="admissionRowsAdmin"></tbody></table></div>
+            </div>
+
+            <div class="admin-section" style="background:#f4f7f5; border-color:var(--green);">
+                <h3 style="color:var(--green);margin-bottom:8px">📅 রুটিন প্রকাশ</h3>
+                <div class="field"><label>শ্রেণী নির্বাচন</label>
+                    <select id="routineClass" class="input">
+                        <option>শিশু শ্রেণি / নার্সারি</option><option>১ম শ্রেণি</option><option>২য় শ্রেণী</option><option>৩য় শ্রেণী</option><option>৪র্থ শ্রেণী</option><option>হেফজখানা</option>
+                    </select>
+                </div>
+                <div class="field"><label>রুটিন (টেক্সট বা সময়সূচি)</label><textarea id="routineText" class="input" rows="3" placeholder="যেমন: সকাল ৮টা - কুরআন, ১০টা - গণিত..."></textarea></div>
+                <button class="btn btn-green" onclick="publishRoutine()" style="width:100%">রুটিন সেভ করুন</button>
+            </div>
+
+            <div class="admin-section" style="background:#fff8e7; border-color:var(--gold);">
+                <h3 style="color:var(--gold);margin-bottom:8px">📊 ফলাফল প্রকাশ ও নম্বর এন্ট্রি</h3>
+                <div class="field"><label>শিক্ষার্থীর নাম</label><input id="resStudent" class="input" placeholder="শিক্ষার্থীর নাম"></div>
+                <div class="field"><label>রোল / আইডি</label><input id="resRoll" class="input" placeholder="রোল বা আইডি"></div>
+                <div class="field"><label>পরীক্ষার নাম</label><input id="resExam" class="input" placeholder="যেমন: বার্ষিক পরীক্ষা ২০২৬"></div>
+                <div class="field"><label>বিষয়</label><input id="resSubject" class="input" placeholder="যেমন: কুরআন, হাদিস, গণিত"></div>
+                
+                <div class="grid" style="margin-bottom:13px;">
+                    <div class="field" style="margin-bottom:0;"><label>প্রাপ্ত নম্বর</label><input id="resMarks" type="number" class="input" placeholder="যেমন: 85"></div>
+                    <div class="field" style="margin-bottom:0;"><label>পূর্ণ নম্বর</label><input id="resFullMarks" type="number" class="input" value="100"></div>
+                </div>
+                <button class="btn btn-gold" onclick="publishResult()" style="width:100%">ফলাফল প্রকাশ করুন</button>
+            </div>
+
+            <div class="admin-section" style="margin-top:16px;border-color:var(--gold);">
+                <h3 style="color:var(--green);margin-bottom:8px">🛡️ Sub Admin Management</h3>
+                <p class="small" style="margin-bottom:12px">শুধু প্রধান Admin Sub Admin তৈরি, অনুমতি পরিবর্তন ও অ্যাকাউন্ট স্থগিত করতে পারবেন।</p>
+                <div class="field"><label>Sub Admin-এর নাম</label><input id="subAdminName" class="input" placeholder="পূর্ণ নাম"></div>
+                <div class="field"><label>মোবাইল নম্বর (লগইন আইডি)</label><input id="subAdminMobile" class="input" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+                <div class="field"><label>ইমেইল</label><input id="subAdminEmail" class="input" type="email" placeholder="name@example.com"></div>
+                <div class="field"><label>প্রাথমিক পাসওয়ার্ড</label><input id="subAdminPass" class="input" type="password" minlength="6" placeholder="কমপক্ষে ৬ অক্ষর"></div>
+                <div class="field">
+                    <label>অনুমতির ধরন</label>
+                    <div class="roles" style="grid-template-columns:repeat(2,1fr)">
+                        <button type="button" class="role active" id="subPermLimited" onclick="setSubPermissionMode('limited')">নির্বাচিত মডিউল</button>
+                        <button type="button" class="role" id="subPermFull" onclick="setSubPermissionMode('full')">সব মডিউল</button>
+                    </div>
+                </div>
+                <div id="subModuleOptions" class="grid" style="gap:8px;margin-bottom:14px">
+                    <label><input type="checkbox" value="admissions"> ভর্তি আবেদন</label>
+                    <label><input type="checkbox" value="students"> শিক্ষার্থী</label>
+                    <label><input type="checkbox" value="guardians"> অভিভাবক</label>
+                    <label><input type="checkbox" value="teachers"> শিক্ষক</label>
+                    <label><input type="checkbox" value="departments"> বিভাগ</label>
+                    <label><input type="checkbox" value="classes"> শ্রেণি</label>
+                    <label><input type="checkbox" value="attendance"> হাজিরা</label>
+                    <label><input type="checkbox" value="results"> ফলাফল</label>
+                    <label><input type="checkbox" value="donations"> অনুদান</label>
+                    <label><input type="checkbox" value="routines"> রুটিন</label>
+                    <label><input type="checkbox" value="notices"> নোটিশ</label>
+                    <label><input type="checkbox" value="reports"> রিপোর্ট</label>
+                    <label><input type="checkbox" value="settings"> অ্যাপ সেটিংস</label>
+                </div>
+                <button class="btn btn-green" style="width:100%" onclick="createSubAdmin()">Sub Admin তৈরি করুন</button>
+                <div id="subAdminList" style="margin-top:14px"></div>
+            </div>
+
+            <h3 style="margin:16px 0 8px;color:var(--green)">নতুন শিক্ষক যুক্ত করুন</h3>
+            <div class="field"><label>শিক্ষকের নাম</label><input id="addTeacherName" class="input" placeholder="পূর্ণ নাম"></div>
+            <div class="field"><label>মোবাইল নম্বর (লগইন আইডি)</label><input id="addTeacherMobile" class="input" inputmode="tel" placeholder="মোবাইল নম্বর"></div>
+            <div class="field"><label>পাসওয়ার্ড</label><input id="addTeacherPass" class="input" type="password" placeholder="কমপক্ষে ৬ অক্ষর"></div>
+            <button class="btn btn-green" style="width:100%" onclick="addTeacher()">শিক্ষক যুক্ত করুন</button>
+            <div id="adminTeacherList" class="teacher-list"></div>
+
+            <div class="field" style="margin-top:14px"><label>হোম পেজের জরুরি নোটিশ পরিবর্তন করুন</label><textarea id="newNotice" class="input" rows="3" placeholder="নতুন নোটিশ লিখুন"></textarea></div>
+            <button class="btn btn-green" style="width:100%" onclick="publishNotice()">নোটিশ প্রকাশ করুন</button>
+        </div>
+
+        <!-- Sub Admin Panel -->
+        <div id="subAdminPanel" class="card hide">
+            <div class="card-title" style="justify-content:space-between">Sub Admin Control Panel <button class="logout" onclick="logout()">লগআউট</button></div>
+            <div class="dash-hero"><h3>স্বাগতম, <span id="subAdminDisplayName">Sub Admin</span></h3><p>আপনার জন্য অনুমোদিত মডিউলগুলো নিচে দেখানো হয়েছে।</p></div>
+            <div id="subAdminAccessList" class="grid"></div>
+            <p class="hint">আপনার অনুমোদিত দায়িত্বের বাইরে কোনো তথ্য বা সেটিংস পরিবর্তন করা যাবে না।</p>
+        </div>
+
+        <!-- শিক্ষক প্যানেল -->
+        <div id="teacherPanel" class="card hide">
+            <div class="card-title" style="justify-content:space-between">শিক্ষক প্যানেল <button class="logout" onclick="logout()">লগআউট</button></div>
+            
+            <div class="admin-section" style="margin-top:15px;">
+                <h3 style="color:var(--green);margin-bottom:8px">📝 ভর্তি আবেদন যাচাই</h3>
+                <div class="table-wrap"><table><thead><tr><th>নাম</th><th>শ্রেণী</th><th>TrxID</th><th>অ্যাকশন</th></tr></thead><tbody id="admissionRowsTeacher"></tbody></table></div>
+            </div>
+
+            <div class="admin-section" style="background:#fff8e7; border-color:var(--gold);">
+                <h3 style="color:var(--gold);margin-bottom:8px">📊 ফলাফল প্রকাশ (শিক্ষক)</h3>
+                <div class="field"><label>শিক্ষার্থীর নাম</label><input id="resStudentT" class="input" placeholder="শিক্ষার্থীর নাম"></div>
+                <div class="field"><label>রোল / আইডি</label><input id="resRollT" class="input" placeholder="রোল বা আইডি"></div>
+                <div class="field"><label>পরীক্ষার নাম</label><input id="resExamT" class="input" placeholder="যেমন: বার্ষিক পরীক্ষা ২০২৬"></div>
+                <div class="field"><label>বিষয়</label><input id="resSubjectT" class="input" placeholder="যেমন: কুরআন"></div>
+                
+                <div class="grid" style="margin-bottom:13px;">
+                    <div class="field" style="margin-bottom:0;"><label>প্রাপ্ত নম্বর</label><input id="resMarksT" type="number" class="input" placeholder="যেমন: 85"></div>
+                    <div class="field" style="margin-bottom:0;"><label>পূর্ণ নম্বর</label><input id="resFullMarksT" type="number" class="input" value="100"></div>
+                </div>
+                <button class="btn btn-gold" onclick="publishResultTeacher()" style="width:100%">ফলাফল প্রকাশ করুন</button>
+            </div>
+            
+            <div class="admin-section" style="background:#f4f7f5; border-color:var(--green);">
+                <h3 style="color:var(--green);margin-bottom:8px">📅 রুটিন দেখুন</h3>
+                <button class="btn btn-outline" onclick="goPage('routine-view')" style="width:100%">ক্লাস রুটিন দেখতে যান</button>
+            </div>
+        </div>
+
+        <!-- শিক্ষার্থী প্যানেল -->
+        <div id="studentPanel" class="card hide">
+            <div class="card-title" style="justify-content:space-between">শিক্ষার্থী ড্যাশবোর্ড <button class="logout" onclick="logout()">লগআউট</button></div>
+            <div class="dash-hero"><h3>আসসালামু আলাইকুম, <span id="stuName">শিক্ষার্থী</span></h3><p>শিক্ষার্থী নম্বর: <span id="stuId"></span></p></div>
+            <div class="profile-head"><img id="stuPhoto" class="profile-photo photo-placeholder" src="" alt="ছবি"><div><b id="stuProfileName">শিক্ষার্থীর নাম</b><div class="small" id="stuProfileDept">বিভাগ</div></div></div>
+            
+            <h3 style="margin-top:15px; color:var(--green);">📊 আমার ফলাফল</h3>
+            <div id="studentResultList" style="margin-top:10px;"></div>
+            <button class="btn btn-outline" onclick="goPage('result-view')" style="width:100%; margin-top:15px;">সব ফলাফল দেখুন</button>
+        </div>
+    </section>
+
+
+        <!-- Shared cloud management center: Super Admin and permitted Sub Admin/Teacher -->
+        <div id="managementCenter" class="mgmt-wrap hide">
+          <div class="mgmt-head"><h3>✦ DKM Management Center</h3><span class="badge" id="mgmtRoleBadge">Cloud Database</span></div>
+          <p class="small">সব তথ্য Firebase Realtime Database-এ সংরক্ষিত হবে। কোনো Local Storage-কে মূল ডেটাবেজ হিসেবে ব্যবহার করা হয় না।</p>
+          <div class="mgmt-tabs" id="mgmtTabs">
+            <button class="mgmt-tab active" data-module="students" onclick="showMgmt('students')">শিক্ষার্থী ও অভিভাবক</button>
+            <button class="mgmt-tab" data-module="departments" onclick="showMgmt('departments')">বিভাগ ও শ্রেণি</button>
+            <button class="mgmt-tab" data-module="attendance" onclick="showMgmt('attendance')">দৈনিক হাজিরা</button>
+            <button class="mgmt-tab" data-module="results" onclick="showMgmt('results')">ফলাফল</button>
+            <button class="mgmt-tab" data-module="donations" onclick="showMgmt('donations')">অনুদান ও পেমেন্ট</button>
+            <button class="mgmt-tab" data-module="teachers" onclick="showMgmt('teachers')">শিক্ষক অনুমতি</button>
+            <button class="mgmt-tab" data-module="reports" onclick="showMgmt('reports')">রিপোর্ট</button>
+            <button class="mgmt-tab" data-module="settings" onclick="showMgmt('settings')">অ্যাপ সেটিংস</button>
+          </div>
+
+          <div id="mgmt-students" class="mgmt-panel active">
+            <h4 class="card-title">🎓 শিক্ষার্থী ব্যবস্থাপনা</h4>
+            <div class="grid">
+              <div class="field"><label>শিক্ষার্থীর নাম</label><input id="mStuName" class="input" placeholder="পূর্ণ নাম"></div>
+              <div class="field"><label>রোল / আইডি</label><input id="mStuRoll" class="input" placeholder="রোল নম্বর"></div>
+              <div class="field"><label>বিভাগ</label><select id="mStuDept" class="input"><option value="">বিভাগ নির্বাচন</option></select></div>
+              <div class="field"><label>শ্রেণি</label><select id="mStuClass" class="input"><option value="">শ্রেণি নির্বাচন</option></select></div>
+              <div class="field"><label>মোবাইল</label><input id="mStuMobile" class="input" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+              <div class="field"><label>অভিভাবকের নাম</label><input id="mGuardName" class="input" placeholder="অভিভাবকের নাম"></div>
+              <div class="field"><label>অভিভাবকের মোবাইল</label><input id="mGuardMobile" class="input" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+              <div class="field"><label>ঠিকানা</label><input id="mStuAddress" class="input" placeholder="গ্রাম, ইউনিয়ন, উপজেলা"></div>
+            </div>
+            <input type="hidden" id="mStuEditId">
+            <input type="hidden" id="mGuardianEditId">
+            <button class="btn btn-green" onclick="saveManagedStudent()">শিক্ষার্থী সংরক্ষণ করুন</button>
+            <button class="btn btn-outline" onclick="resetManagedStudent()">নতুন এন্ট্রি</button>
+            <div class="field searchbox"><label>শিক্ষার্থী খুঁজুন</label><input id="mStuSearch" class="input" placeholder="নাম বা রোল লিখুন" oninput="renderManagedStudents()"></div>
+            <div id="mStudentList" class="mgmt-list"></div>
+            <div class="divider"></div>
+            <h4 class="card-title">👨‍👩‍👧 অভিভাবক ব্যবস্থাপনা</h4>
+            <div class="mgmt-note">অভিভাবকের রেকর্ড ও শিক্ষার্থীর সঙ্গে সম্পর্ক এখানে সংরক্ষিত হবে। অভিভাবক লগইন চালু করতে Auth account এবং guardian UID আলাদাভাবে তৈরি ও যুক্ত করতে হবে।</div>
+            <div class="grid">
+              <div class="field"><label>অভিভাবকের নাম</label><input id="mGuardianName" class="input"></div>
+              <div class="field"><label>মোবাইল</label><input id="mGuardianMobile" class="input" inputmode="tel"></div>
+              <div class="field"><label>ইমেইল (ঐচ্ছিক)</label><input id="mGuardianEmail" class="input" type="email"></div>
+              <div class="field"><label>সংশ্লিষ্ট শিক্ষার্থী</label><select id="mGuardianStudent" class="input"><option value="">শিক্ষার্থী নির্বাচন</option></select></div>
+            </div>
+            <button class="btn btn-green" onclick="saveGuardianRecord()">অভিভাবক সংরক্ষণ</button>
+            <div id="mGuardianList" class="mgmt-list"></div>
+          </div>
+
+          <div id="mgmt-departments" class="mgmt-panel">
+            <h4 class="card-title">📚 বিভাগ ও শ্রেণি নিয়ন্ত্রণ</h4>
+            <div class="field"><label>বিভাগের নাম</label><input id="mDeptName" class="input" placeholder="যেমন: হেফজ বিভাগ"></div>
+            <div class="field"><label>বিবরণ</label><input id="mDeptDesc" class="input" placeholder="বিভাগের সংক্ষিপ্ত বিবরণ"></div>
+            <input type="hidden" id="mDeptEditId">
+            <button class="btn btn-green" onclick="saveDepartment()">বিভাগ সংরক্ষণ</button>
+            <div id="mDeptList" class="mgmt-list"></div>
+            <div class="divider"></div>
+            <div class="field"><label>শ্রেণির নাম</label><input id="mClassName" class="input" placeholder="যেমন: প্রথম শ্রেণি"></div>
+            <div class="field"><label>বিভাগ নির্বাচন</label><select id="mClassDept" class="input"><option value="">বিভাগ নির্বাচন</option></select></div>
+            <input type="hidden" id="mClassEditId">
+            <button class="btn btn-green" onclick="saveClassRecord()">শ্রেণি সংরক্ষণ</button>
+            <div id="mClassList" class="mgmt-list"></div>
+          </div>
+
+          <div id="mgmt-attendance" class="mgmt-panel">
+            <h4 class="card-title">📅 দৈনিক হাজিরা</h4>
+            <div class="field"><label>তারিখ</label><input type="date" id="mAttendanceDate" class="input"></div>
+            <div class="field"><label>শ্রেণি</label><select id="mAttendanceClass" class="input" onchange="loadAttendanceRoster()"><option value="">সব শ্রেণি</option></select></div>
+            <button class="btn btn-outline" onclick="loadAttendanceRoster()">শিক্ষার্থী তালিকা আনুন</button>
+            <div id="mAttendanceRoster" class="mgmt-list"></div>
+            <button class="btn btn-green" onclick="saveDailyAttendance()">হাজিরা Firebase-এ সংরক্ষণ</button>
+            <div class="divider"></div>
+            <h4 class="card-title">মাসিক হাজিরা রিপোর্ট</h4>
+            <div class="field"><label>মাস নির্বাচন</label><input type="month" id="mAttendanceMonth" class="input"></div>
+            <button class="btn btn-green" onclick="loadMonthlyAttendance()">মাসিক রিপোর্ট দেখুন</button>
+            <div id="mMonthlyAttendance" class="table-wrap" style="margin-top:12px"></div>
+          </div>
+
+          <div id="mgmt-results" class="mgmt-panel">
+            <h4 class="card-title">📊 ফলাফল তৈরি, সম্পাদনা ও প্রকাশ</h4>
+            <div class="grid">
+              <div class="field"><label>শিক্ষার্থী</label><select id="mResultStudent" class="input"><option value="">শিক্ষার্থী নির্বাচন</option></select></div>
+              <div class="field"><label>পরীক্ষার নাম</label><input id="mResultExam" class="input" placeholder="বার্ষিক পরীক্ষা ২০২৬"></div>
+              <div class="field"><label>বিষয়</label><input id="mResultSubject" class="input" placeholder="কুরআন / বাংলা"></div>
+              <div class="field"><label>প্রাপ্ত নম্বর</label><input id="mResultMarks" type="number" class="input" min="0"></div>
+              <div class="field"><label>পূর্ণ নম্বর</label><input id="mResultFull" type="number" class="input" min="1" value="100"></div>
+            </div>
+            <input type="hidden" id="mResultEditId">
+            <button class="btn btn-green" onclick="saveManagedResult()">ফলাফল সংরক্ষণ</button>
+            <div id="mResultList" class="mgmt-list"></div>
+          </div>
+
+          <div id="mgmt-donations" class="mgmt-panel">
+            <h4 class="card-title">🤝 অনুদান ও পেমেন্ট নিয়ন্ত্রণ</h4>
+            <div class="mgmt-note">এখানে অনুদানের রেকর্ড ও TrxID যাচাইয়ের স্ট্যাটাস রাখা হবে। এটি নিজে থেকে বিকাশ/নগদ পেমেন্ট গ্রহণ বা ব্যাংক API দিয়ে স্বয়ংক্রিয় যাচাই করে না। প্রকৃত পেমেন্ট গেটওয়ে চালু করতে অনুমোদিত মার্চেন্ট API ও সার্ভার Cloud Function লাগবে।</div>
+            <div class="grid">
+              <div class="field"><label>দাতার নাম</label><input id="mDonor" class="input"></div>
+              <div class="field"><label>মোবাইল</label><input id="mDonorMobile" class="input" inputmode="tel"></div>
+              <div class="field"><label>পরিমাণ (৳)</label><input id="mDonationAmount" class="input" type="number" min="1"></div>
+              <div class="field"><label>মাধ্যম</label><select id="mDonationMethod" class="input"><option>bKash</option><option>Nagad</option><option>ব্যাংক</option><option>নগদ</option></select></div>
+              <div class="field"><label>TrxID / রেফারেন্স</label><input id="mDonationRef" class="input"></div>
+              <div class="field"><label>অবস্থা</label><select id="mDonationStatus" class="input"><option value="pending">যাচাই অপেক্ষমাণ</option><option value="verified">যাচাইকৃত</option><option value="rejected">বাতিল</option></select></div>
+            </div>
+            <button class="btn btn-green" onclick="saveDonation()">অনুদান রেকর্ড সংরক্ষণ</button>
+            <div id="mDonationList" class="mgmt-list"></div>
+          </div>
+
+          <div id="mgmt-teachers" class="mgmt-panel">
+            <h4 class="card-title">🛡️ শিক্ষক ও Sub Admin মডিউল অনুমতি</h4>
+            <div class="mgmt-note">শুধু Super Admin অন্যের অনুমতি পরিবর্তন করতে পারবেন। অনুমতি UI-এর পাশাপাশি Firebase Rules দিয়েও যাচাই হবে।</div>
+            <div class="field"><label>ব্যবহারকারী নির্বাচন</label><select id="mPermissionUser" class="input"><option value="">ব্যবহারকারী নির্বাচন</option></select></div>
+            <div id="mPermissionChecks" class="grid">
+              <label><input type="checkbox" value="admissions"> ভর্তি</label><label><input type="checkbox" value="students"> শিক্ষার্থী</label>
+                    <label><input type="checkbox" value="guardians"> অভিভাবক</label><label><input type="checkbox" value="guardians"> অভিভাবক</label><label><input type="checkbox" value="teachers"> শিক্ষক</label><label><input type="checkbox" value="departments"> বিভাগ</label><label><input type="checkbox" value="classes"> শ্রেণি</label><label><input type="checkbox" value="attendance"> হাজিরা</label><label><input type="checkbox" value="results"> ফলাফল</label><label><input type="checkbox" value="donations"> অনুদান</label><label><input type="checkbox" value="routines"> রুটিন</label><label><input type="checkbox" value="notices"> নোটিশ</label><label><input type="checkbox" value="reports"> রিপোর্ট</label><label><input type="checkbox" value="settings"> সেটিংস</label>
+            </div>
+            <button class="btn btn-green" onclick="saveUserModulePermissions()">অনুমতি সংরক্ষণ</button>
+            <div id="mPermissionUserList" class="mgmt-list"></div>
+          </div>
+
+          <div id="mgmt-reports" class="mgmt-panel">
+            <h4 class="card-title">📈 ব্যবস্থাপনা রিপোর্ট</h4>
+            <button class="btn btn-green" onclick="generateManagementReport()">সর্বশেষ রিপোর্ট তৈরি করুন</button>
+            <div id="mReportStats" class="mgmt-grid" style="margin-top:12px"></div>
+            <div id="mReportTable" class="table-wrap" style="margin-top:12px"></div>
+            <button class="btn btn-outline" onclick="exportManagementCSV()">CSV রিপোর্ট ডাউনলোড</button>
+          </div>
+
+          <div id="mgmt-settings" class="mgmt-panel">
+            <h4 class="card-title">⚙️ অ্যাপ সেটিংস</h4>
+            <div class="field"><label>মাদ্রাসার নাম</label><input id="mSettingName" class="input"></div>
+            <div class="field"><label>যোগাযোগ নম্বর</label><input id="mSettingPhone" class="input"></div>
+            <div class="field"><label>bKash নম্বর</label><input id="mSettingBkash" class="input" inputmode="tel"></div>
+            <div class="field"><label>Nagad নম্বর</label><input id="mSettingNagad" class="input" inputmode="tel"></div>
+            <div class="field"><label>ভর্তি চালু / বন্ধ</label><select id="mSettingAdmission" class="input"><option value="open">ভর্তি চালু</option><option value="closed">ভর্তি বন্ধ</option></select></div>
+            <div class="field"><label>পাবলিক নোটিশ</label><textarea id="mSettingNotice" class="input" rows="3"></textarea></div>
+            <button class="btn btn-green" onclick="saveAppSettings()">সেটিংস Firebase-এ সংরক্ষণ</button>
+            <p class="small" style="margin-top:8px">গোপন কনফিগারেশন বা API secret এখানে রাখা যাবে না।</p>
+          </div>
+        </div>
+
+    <div class="footer">ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা<br>বাটনাতলী, মানিকছড়ি, খাগড়াছড়ি </div>
+</main>
+
+<nav class="bottom">
+    <button class="nav active" id="nav-home" onclick="goPage('home')"><span>⌂</span>হোম</button>
+    <button class="nav" id="nav-departments" onclick="goPage('departments')"><span>📖</span>বিভাগ</button>
+    <button class="nav" id="nav-admission" onclick="openAdmission()"><span>📝</span>ভর্তি</button>
+    <button class="nav" id="nav-donation" onclick="goPage('donation')"><span>🤲</span>অনুদান</button>
+    <button class="nav" id="nav-portal" onclick="goPage('portal')"><span>👤</span>পোর্টাল</button>
+</nav>
+
+<script>
+let currentRole = 'admin';
+let fbAdmissions = {};
+let fbTeachers = {};
+let currentUserUid = null;
+const DKM_SUPER_ADMIN_UID = 'NSUbu29mgbgVpdhO0nK9OH3CJ2p2';
+let subPermissionMode = 'limited';
+const DKM_MODULE_LABELS = {admissions:'ভর্তি আবেদন',students:'শিক্ষার্থী',guardians:'অভিভাবক',teachers:'শিক্ষক',departments:'বিভাগ',classes:'শ্রেণি',attendance:'হাজিরা',results:'ফলাফল',donations:'অনুদান',routines:'রুটিন',notices:'নোটিশ',reports:'রিপোর্ট',settings:'অ্যাপ সেটিংস'};
+
+function goPage(name){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    const p=document.getElementById('page-'+name);
+    if(p)p.classList.add('active');
+    document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+    const nav=document.getElementById('nav-'+name);
+    if(nav)nav.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+    if(name==='routine-view') loadRoutines();
+    if(name==='result-view') loadResults();
+}
+function openAdmission(){goPage('admission')}
+
+function pickRole(role) {
+    currentRole = role;
+    document.querySelectorAll('.role').forEach(x => x.classList.remove('active'));
+    document.getElementById('role' + role.charAt(0).toUpperCase() + role.slice(1)).classList.add('active');
+    
+    if(role === 'admin') {
+        document.getElementById('loginId').placeholder = "ADMIN";
+        document.getElementById('loginHint').innerHTML = "প্রথমবার অ্যাডমিন লগইন: আইডি ADMIN।";
+    } else if(role === 'teacher') {
+        document.getElementById('loginId').placeholder = "মোবাইল নম্বর";
+        document.getElementById('loginHint').innerHTML = "শিক্ষকের মোবাইল নম্বর ও পাসওয়ার্ড দিন।";
+    } else {
+        document.getElementById('loginId').placeholder = "শিক্ষার্থী আইডি";
+        document.getElementById('loginHint').innerHTML = "";
+    }
+}
+
+// ================= লগইন =================
+async function login(){
+    const id=document.getElementById('loginId').value.trim();
+    const pass=document.getElementById('loginPass').value;
+    if(!id||!pass){alert('আইডি ও পাসওয়ার্ড লিখুন।');return;}
+    if(!window.firebaseAuth){alert('Firebase প্রস্তুত হয়নি। পেজ রিফ্রেশ করে আবার চেষ্টা করুন।');return;}
+    let email=id;
+    if(currentRole==='admin' && id.toUpperCase()==='ADMIN') email='shahporanmc111@gmail.com';
+    else if(currentRole==='teacher' && !id.includes('@')) email=id+'@teacher.dkm.com';
+    else if(currentRole==='student' && !id.includes('@')) email=id+'@student.dkm.com';
+    try{
+        const credential=await window.signInWithEmailAndPassword(window.firebaseAuth,email,pass);
+        const user=credential.user;
+        currentUserUid=user.uid;
+        const snap=await window.firebaseGet(window.firebaseRef(window.firebaseDb,'users/'+user.uid));
+        if(!snap.exists()) throw new Error('এই অ্যাকাউন্টের জন্য users ডেটা পাওয়া যায়নি। Admin-এর সঙ্গে যোগাযোগ করুন।');
+        const profile=snap.val()||{};
+        if(profile.status==='suspended' || profile.status==='disabled') throw new Error('আপনার অ্যাকাউন্ট স্থগিত।');
+        if(user.uid!==DKM_SUPER_ADMIN_UID && !['subadmin','teacher','student','guardian'].includes(profile.role)) throw new Error('অ্যাকাউন্টের ভূমিকা সঠিক নয়।');
+        document.getElementById('authCard').classList.add('hide');
+        ['adminPanel','subAdminPanel','teacherPanel','studentPanel','managementCenter'].forEach(x=>document.getElementById(x)?.classList.add('hide'));
+        if(user.uid===DKM_SUPER_ADMIN_UID || profile.role==='admin'){
+            if(user.uid!==DKM_SUPER_ADMIN_UID) throw new Error('এই অ্যাকাউন্টে Super Admin অনুমতি নেই।');
+            document.getElementById('adminPanel').classList.remove('hide');
+            document.getElementById('managementCenter').classList.remove('hide');
+            document.getElementById('mgmtRoleBadge').textContent='Super Admin • Cloud';
+            await initializeManagementCenter('admin');
+            await loadAllData('admin');
+            await loadSubAdmins();
+        }else if(profile.role==='subadmin'){
+            await openSubAdminPanel(profile);
+            document.getElementById('managementCenter').classList.remove('hide');
+            document.getElementById('mgmtRoleBadge').textContent='Sub Admin • অনুমতিভিত্তিক';
+            await initializeManagementCenter('subadmin');
+        }else if(profile.role==='teacher'){
+            document.getElementById('teacherPanel').classList.remove('hide');
+            document.getElementById('managementCenter').classList.remove('hide');
+            document.getElementById('mgmtRoleBadge').textContent='Teacher • নির্ধারিত কাজ';
+            await initializeManagementCenter('teacher');
+            await loadAllData('teacher');
+        }else if(profile.role==='student'){
+            document.getElementById('studentPanel').classList.remove('hide');
+            await loadStudentData(profile);
+        }else{
+            throw new Error('এই পোর্টাল ভূমিকার জন্য এখনো ড্যাশবোর্ড চালু করা হয়নি।');
+        }
+    }catch(error){
+        await window.firebaseSignOut(window.firebaseAuth).catch(()=>{});
+        currentUserUid=null;
+        document.getElementById('authCard').classList.remove('hide');
+        alert('লগইন করা যায়নি: '+(error.message||'তথ্য যাচাই করুন।'));
+    }
+}
+async function logout(){
+    try{if(window.firebaseAuth) await window.firebaseSignOut(window.firebaseAuth);}catch(e){console.error(e);}
+    currentUserUid=null;
+    document.getElementById('authCard').classList.remove('hide');
+    ['adminPanel','subAdminPanel','teacherPanel','studentPanel','managementCenter'].forEach(x=>document.getElementById(x)?.classList.add('hide'));
+    document.getElementById('loginPass').value='';
+    goPage('portal');
+}
+
+// ================= Sub Admin Management =================
+function setSubPermissionMode(mode){
+    subPermissionMode = mode;
+    document.getElementById('subPermLimited').classList.toggle('active', mode === 'limited');
+    document.getElementById('subPermFull').classList.toggle('active', mode === 'full');
+    document.getElementById('subModuleOptions').classList.toggle('hide', mode === 'full');
+}
+
+function selectedSubModules(){
+    return [...document.querySelectorAll('#subModuleOptions input[type="checkbox"]:checked')].map(x=>x.value);
+}
+
+async function createSubAdmin(){
+    if(!window.firebaseAuth?.currentUser || window.firebaseAuth.currentUser.uid !== DKM_SUPER_ADMIN_UID){
+        alert('শুধু প্রধান Admin Sub Admin তৈরি করতে পারবেন।'); return;
+    }
+    const name=document.getElementById('subAdminName').value.trim();
+    const mobile=document.getElementById('subAdminMobile').value.trim();
+    const email=document.getElementById('subAdminEmail').value.trim().toLowerCase();
+    const password=document.getElementById('subAdminPass').value;
+    const modules=selectedSubModules();
+    if(!name || !mobile || !email || password.length < 6){alert('নাম, মোবাইল, সঠিক ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।');return;}
+    if(subPermissionMode === 'limited' && modules.length === 0){alert('কমপক্ষে একটি মডিউল নির্বাচন করুন।');return;}
+    try{
+        if(typeof window.dkmCreateAuthUser !== 'function') throw new Error('নিরাপদ Auth account creator প্রস্তুত হয়নি। পেজ রিফ্রেশ করে আবার চেষ্টা করুন।');
+        const credential=await window.dkmCreateAuthUser(email,password);
+        const uid=credential.uid;
+        const permissions={fullAccess:subPermissionMode==='full',modules:subPermissionMode==='full'?Object.keys(DKM_MODULE_LABELS).reduce((o,k)=>(o[k]=true,o),{}):modules.reduce((o,k)=>(o[k]=true,o),{}),updatedAt:new Date().toISOString(),updatedBy:DKM_SUPER_ADMIN_UID};
+        await window.firebaseSet(window.firebaseRef(window.firebaseDb,'users/'+uid),{role:'subadmin',name,mobile,email,status:'active',createdAt:new Date().toISOString()});
+        await window.firebaseSet(window.firebaseRef(window.firebaseDb,'admin_permissions/'+uid),permissions);
+        await window.firebaseSet(window.firebaseRef(window.firebaseDb,'sub_admins/'+uid),{uid,name,mobile,email,status:'active',createdAt:new Date().toISOString()});
+        alert('Sub Admin অ্যাকাউন্ট তৈরি হয়েছে।');
+        ['subAdminName','subAdminMobile','subAdminEmail','subAdminPass'].forEach(id=>document.getElementById(id).value='');
+        document.querySelectorAll('#subModuleOptions input').forEach(x=>x.checked=false);
+        await loadSubAdmins();
+    }catch(error){alert('Sub Admin তৈরি করা যায়নি: '+(error.message||error));}
+}
+
+async function loadSubAdmins(){
+    const host=document.getElementById('subAdminList'); if(!host)return;
+    host.innerHTML='<div class="empty-state">Sub Admin তালিকা লোড হচ্ছে...</div>';
+    try{
+        const snap=await window.firebaseGet(window.firebaseRef(window.firebaseDb,'sub_admins'));
+        const list=Object.entries(snap.val()||{});
+        host.innerHTML=list.length?list.map(([uid,item])=>`<div class="dept"><b>${escapeHTML(item.name||'নাম নেই')}</b><p>${escapeHTML(item.mobile||'')} • ${escapeHTML(item.email||'')}</p><small class="badge">${item.status==='active'?'সক্রিয়':'স্থগিত'}</small><button class="btn btn-outline" style="margin-top:8px" onclick="toggleSubAdminStatus('${uid}','${item.status==='active'?'suspended':'active'}')">${item.status==='active'?'অ্যাকাউন্ট স্থগিত':'আবার চালু করুন'}</button></div>`).join(''):'<div class="empty-state">এখনো কোনো Sub Admin তৈরি হয়নি।</div>';
+    }catch(e){host.innerHTML='<div class="empty-state">তালিকা পড়া যায়নি। Database Rules যাচাই করুন।</div>';}
+}
+
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+async function toggleSubAdminStatus(uid,status){
+    if(window.firebaseAuth?.currentUser?.uid!==DKM_SUPER_ADMIN_UID){alert('শুধু প্রধান Admin এই কাজ করতে পারবেন।');return;}
+    if(!confirm(status==='suspended'?'এই Sub Admin অ্যাকাউন্ট স্থগিত করবেন?':'এই Sub Admin অ্যাকাউন্ট আবার চালু করবেন?'))return;
+    try{
+        await window.firebaseSet(window.firebaseRef(window.firebaseDb,'sub_admins/'+uid+'/status'),status);
+        await window.firebaseSet(window.firebaseRef(window.firebaseDb,'users/'+uid+'/status'),status);
+        await loadSubAdmins();
+    }catch(e){alert('অ্যাকাউন্টের অবস্থা পরিবর্তন হয়নি: '+e.message);}
+}
+
+async function openSubAdminPanel(profile){
+    if(profile.status==='suspended'){await window.firebaseSignOut(window.firebaseAuth);alert('আপনার অ্যাকাউন্ট স্থগিত করা হয়েছে।');return;}
+    const permissionSnap=await window.firebaseGet(window.firebaseRef(window.firebaseDb,'admin_permissions/'+currentUserUid));
+    const permission=permissionSnap.val();
+    if(!permission || profile.status!=='active'){alert('আপনার জন্য কোনো অনুমতি নির্ধারিত নেই।');await window.firebaseSignOut(window.firebaseAuth);return;}
+    document.getElementById('authCard').classList.add('hide');
+    document.getElementById('subAdminPanel').classList.remove('hide');
+    document.getElementById('subAdminDisplayName').textContent=profile.name||'Sub Admin';
+    const allowed=permission.fullAccess?Object.keys(DKM_MODULE_LABELS):Object.keys(permission.modules||{}).filter(k=>permission.modules[k]===true);
+    document.getElementById('subAdminAccessList').innerHTML=allowed.length?allowed.map(key=>`<div class="quick"><span class="ico">${({admissions:'📝',students:'🎓',teachers:'👨‍🏫',departments:'📚',classes:'🏫',attendance:'📅',results:'📊',donations:'🤝',routines:'🗓️',notices:'📢',reports:'📈',settings:'⚙️'})[key]||'🔐'}</span>${DKM_MODULE_LABELS[key]||key}<small class="small">অনুমোদিত</small></div>`).join(''):'<div class="empty-state">কোনো মডিউলের অনুমতি দেওয়া হয়নি।</div>';
+}
+
+// ================= ডেটা লোড (অ্যাডমিন ও শিক্ষক) =================
+async function loadAllData(role){
+    const admSnap = await window.firebaseGet(window.firebaseRef(window.firebaseDb, 'admissions/'));
+    const publicAdmSnap = await window.firebaseGet(window.firebaseRef(window.firebaseDb, 'public_admission_submissions/'));
+    fbAdmissions = admSnap.val() || {};
+    Object.entries(publicAdmSnap.val() || {}).forEach(([id,item])=>{if(item.status!=='approved')fbAdmissions['public_'+id]={...item,_public:true,_sourceId:id};});
+    
+    if(role === 'admin') {
+        renderAdmissions('admissionRowsAdmin', true);
+        document.getElementById('totalStudentsStat').textContent = Object.keys(fbAdmissions).length;
+        const teachSnap = await window.firebaseGet(window.firebaseRef(window.firebaseDb, 'teachers/'));
+        fbTeachers = teachSnap.val() || {};
+        renderTeachers();
+        document.getElementById('totalTeachersStat').textContent = Object.keys(fbTeachers).length;
+    } else if (role === 'teacher') {
+        renderAdmissions('admissionRowsTeacher', false);
+    }
+}
+
+function renderAdmissions(hostId, canApprove){
+    const host=document.getElementById(hostId); if(!host)return;
+    const list=Object.entries(fbAdmissions||{}).reverse();
+    host.innerHTML=list.length?list.map(([id,a])=>{
+        const action=canApprove?`<button class="btn btn-outline" style="padding:4px 8px;font-size:11px" onclick="approveAdmission('${id}')">অনুমোদন</button>`:'<span class="small">শুধু দেখা</span>';
+        return `<tr><td>${escapeHTML(a.name)}</td><td>${escapeHTML(a.class)}</td><td>${escapeHTML(a.trx)}</td><td>${action}</td></tr>`;
+    }).join(''):'<tr><td colspan="4">কোনো আবেদন নেই</td></tr>';
+}
+
+async function approveAdmission(id){
+    if(window.firebaseAuth?.currentUser?.uid!==DKM_SUPER_ADMIN_UID){alert('ভর্তি অনুমোদন শুধু প্রধান Admin করতে পারবেন।');return;}
+    const application=fbAdmissions[id]; if(!application)return;
+    if(!confirm('এই শিক্ষার্থীর আবেদন অনুমোদন করবেন?'))return;
+    try{
+        const studentRef=window.firebasePush(window.firebaseRef(window.firebaseDb,'students/'));
+        await window.firebaseSet(studentRef,{name:application.name,mobile:application.mobile,class:application.class,dob:application.dob||'',father:application.father||'',mother:application.mother||'',address:application.address||'',status:'approved',admissionId:id,createdAt:new Date().toISOString()});
+        if(application._public) await window.firebaseSet(window.firebaseRef(window.firebaseDb,'public_admission_submissions/'+application._sourceId+'/status'),'approved'); else await window.firebaseSet(window.firebaseRef(window.firebaseDb,'admissions/'+id+'/status'),'approved');
+        alert('আবেদন অনুমোদিত হয়েছে।');
+        await loadAllData('admin');
+    }catch(e){alert('অনুমোদন করা যায়নি: '+e.message);}
+}
+// ================= শিক্ষক ডেটা =================
+function renderTeachers(){
+    let list = Object.values(fbTeachers);
+    let admin=document.getElementById('adminTeacherList');
+    if(admin) admin.innerHTML=list.length?list.map(t=>`
+        <div class="teacher-card">
+            <div class="profile-photo photo-placeholder" style="margin:0 auto 6px">👨‍🏫</div>
+            <b>${escapeHTML(t.name)}</b>
+            <small>${t.mobile||''}</small>
+        </div>`).join(''):'<div class="empty-state">কোনো শিক্ষক নেই।</div>';
+}
+
+async function addTeacher(){
+    if(window.firebaseAuth?.currentUser?.uid!==DKM_SUPER_ADMIN_UID){alert('শুধু প্রধান Admin শিক্ষক অ্যাকাউন্ট তৈরি করতে পারবেন।');return;}
+    const name=document.getElementById('addTeacherName').value.trim();
+    const mobile=document.getElementById('addTeacherMobile').value.trim();
+    const pass=document.getElementById('addTeacherPass').value;
+    if(!name||!/^01[0-9]{9}$/.test(mobile)||pass.length<6){alert('নাম, সঠিক ১১ সংখ্যার মোবাইল এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।');return;}
+    try{
+        if(typeof window.dkmCreateAuthUser!=='function') throw new Error('Auth account creator প্রস্তুত হয়নি।');
+        const email=mobile+'@teacher.dkm.com';
+        const created=await window.dkmCreateAuthUser(email,pass);
+        await window.firebaseSet(window.firebaseRef(window.firebaseDb,'users/'+created.uid),{role:'teacher',name,mobile,email,status:'active',createdAt:new Date().toISOString()});
+        const teacherRef=window.firebasePush(window.firebaseRef(window.firebaseDb,'teachers/'));
+        await window.firebaseSet(teacherRef,{name,mobile,uid:created.uid,email,status:'active',createdAt:new Date().toISOString()});
+        await window.firebaseSet(window.firebaseRef(window.firebaseDb,'teacher_permissions/'+created.uid),{modules:{admissions:true,results:true,attendance:true},updatedAt:new Date().toISOString(),updatedBy:DKM_SUPER_ADMIN_UID});
+        alert('শিক্ষক অ্যাকাউন্ট তৈরি হয়েছে। লগইন আইডি: '+mobile);
+        ['addTeacherName','addTeacherMobile','addTeacherPass'].forEach(id=>document.getElementById(id).value='');
+        await loadAllData('admin');
+    }catch(error){alert('শিক্ষক যোগ করা যায়নি: '+(error.message||error));}
+}
+// ================= রুটিন ও ফলাফল =================
+async function publishRoutine(){
+    let cls = document.getElementById('routineClass').value;
+    let text = document.getElementById('routineText').value.trim();
+    if(!text){ alert('রুটিনের বিবরণ লিখুন।'); return; }
+    try {
+        let newRef = window.firebasePush(window.firebaseRef(window.firebaseDb, 'routines/'));
+        await window.firebaseSet(newRef, { class: cls, routine: text, date: new Date().toISOString() });
+        alert('রুটিন সফলভাবে প্রকাশ করা হয়েছে!');
+        document.getElementById('routineText').value = '';
+    } catch (e) { alert('সমস্যা হয়েছে: ' + e.message); }
+}
+
+function calculateGrade(marks, fullMarks) {
+    let percent = (marks / fullMarks) * 100;
+    if (percent >= 80) return { grade: 'A+', status: 'পাস' };
+    if (percent >= 70) return { grade: 'A', status: 'পাস' };
+    if (percent >= 60) return { grade: 'A-', status: 'পাস' };
+    if (percent >= 50) return { grade: 'B', status: 'পাস' };
+    if (percent >= 40) return { grade: 'C', status: 'পাস' };
+    if (percent >= 33) return { grade: 'D', status: 'পাস' };
+    return { grade: 'F', status: 'ফেল' };
+}
+
+async function publishResult(isTeacher = false){
+    const prefix=isTeacher?'T':'';
+    const get=id=>document.getElementById(id+prefix);
+    const student=get('resStudent').value.trim(), roll=get('resRoll').value.trim(), exam=get('resExam').value.trim(), subject=get('resSubject').value.trim();
+    const marks=Number(get('resMarks').value), fullMarks=Number(get('resFullMarks').value);
+    if(!student||!roll||!exam||!subject||get('resMarks').value===''||!Number.isFinite(marks)||!Number.isFinite(fullMarks)||fullMarks<=0||marks<0||marks>fullMarks){alert('সব তথ্য দিন এবং নম্বর পূর্ণ নম্বরের মধ্যে রাখুন।');return;}
+    const grade=calculateGrade(marks,fullMarks);
+    const result={student,roll,exam,subject,marks,fullMarks,grade:grade.grade,status:grade.status,date:new Date().toISOString(),published:true};
+    try{
+        const privateRef=window.firebasePush(window.firebaseRef(window.firebaseDb,'results/'));
+        await window.firebaseSet(privateRef,result);
+        await window.firebaseSet(window.firebaseRef(window.firebaseDb,'public_results/'+privateRef.key),result);
+        alert(`ফলাফল প্রকাশিত হয়েছে! গ্রেড: ${grade.grade} (${grade.status})`);
+        ['resStudent','resRoll','resExam','resSubject','resMarks'].forEach(id=>get(id).value='');
+    }catch(e){alert('ফলাফল প্রকাশ করা যায়নি: '+e.message);}
+}
+function publishResultTeacher() { publishResult(true); }
+
+// ================= ভিউ লোড (রুটিন ও ফলাফল) =================
+async function loadRoutines(){
+    let host = document.getElementById('routineViewList');
+    host.innerHTML = '<div class="empty-state">লোড হচ্ছে...</div>';
+    try {
+        const snap = await window.firebaseGet(window.firebaseRef(window.firebaseDb, 'routines/'));
+        let data = snap.val() || {};
+        let list = Object.values(data).reverse();
+        if(list.length) {
+            host.innerHTML = list.map(r => `<div class="dept"><b>${r.class}</b><p>${r.routine}</p><small class="small">${new Date(r.date).toLocaleDateString()}</small></div>`).join('');
+        } else {
+            host.innerHTML = '<div class="empty-state">কোনো রুটিন প্রকাশ করা হয়নি।</div>';
+        }
+    } catch (e) { host.innerHTML = '<div class="empty-state">লোড করতে সমস্যা হয়েছে।</div>'; }
+}
+
+async function loadResults(){
+    let host = document.getElementById('resultViewList');
+    host.innerHTML = '<div class="empty-state">লোড হচ্ছে...</div>';
+    try {
+        const snap = await window.firebaseGet(window.firebaseRef(window.firebaseDb, 'public_results/'));
+        let data = snap.val() || {};
+        let list = Object.values(data).reverse();
+        if(list.length) {
+            host.innerHTML = `
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>নাম</th>
+                            <th>রোল</th>
+                            <th>পরীক্ষা</th>
+                            <th>বিষয়</th>
+                            <th>নম্বর</th>
+                            <th>গ্রেড</th>
+                            <th>ফলাফল</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${list.map(r => `
+                        <tr>
+                            <td>${escapeHTML(r.student)}</td>
+                            <td>${escapeHTML(r.roll || '—')}</td>
+                            <td>${escapeHTML(r.exam)}</td>
+                            <td>${escapeHTML(r.subject || '—')}</td>
+                            <td>${r.marks || '—'}/${r.fullMarks || '—'}</td>
+                            <td><b>${escapeHTML(r.grade)}</b></td>
+                            <td>${escapeHTML(r.status || '—')}</td>
+                        </tr>`).join('')}
+                    </tbody>
+                </table>
+            </div>`;
+        } else {
+            host.innerHTML = '<div class="empty-state">কোনো ফলাফল প্রকাশ করা হয়নি।</div>';
+        }
+    } catch (e) { host.innerHTML = '<div class="empty-state">লোড করতে সমস্যা হয়েছে।</div>'; }
+}
+
+async function loadStudentData(userData){
+    document.getElementById('stuName').textContent = userData.name || 'শিক্ষার্থী';
+    document.getElementById('stuId').textContent = userData.mobile || '—';
+    document.getElementById('stuProfileName').textContent = userData.name || 'নাম নেই';
+    
+    // নোট: আসল সিস্টেমে এখানে শিক্ষার্থীর নিজের ফলাফল লোড করা হবে
+    document.getElementById('studentResultList').innerHTML = '<div class="empty-state">শীঘ্রই আপনার ফলাফল এখানে দেখানো হবে।</div>';
+}
+
+async function submitAdmission(){
+    try{const publicSettings=await dbGet('public_settings/app');if(publicSettings.admissionStatus==='closed'){alert('বর্তমানে অনলাইন ভর্তি বন্ধ রয়েছে। মাদ্রাসা অফিসে যোগাযোগ করুন।');return;}}catch(e){console.warn('Admission status check failed',e);}
+    const ids=['admName','admDob','admClass','admFather','admMother','admMobile','admAddress','admSender','admTrx'];
+    const values=Object.fromEntries(ids.map(id=>[id,document.getElementById(id)?.value.trim()||'']));
+    if(ids.some(id=>!values[id])){alert('সব ঘর পূরণ করুন।');return;}
+    if(!/^01[0-9]{9}$/.test(values.admMobile)||!/^01[0-9]{9}$/.test(values.admSender)){alert('সঠিক ১১ সংখ্যার মোবাইল নম্বর লিখুন।');return;}
+    const data={name:values.admName,dob:values.admDob,class:values.admClass,father:values.admFather,mother:values.admMother,mobile:values.admMobile,address:values.admAddress,sender:values.admSender,trx:values.admTrx,status:'pending',createdAt:new Date().toISOString()};
+    try{
+        const ref=window.firebasePush(window.firebaseRef(window.firebaseDb,'public_admission_submissions/'));
+        await window.firebaseSet(ref,data);
+        alert('আপনার ভর্তি আবেদন জমা হয়েছে। যাচাই শেষে মাদ্রাসা থেকে যোগাযোগ করা হবে।');
+        ids.forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+        goPage('home');
+    }catch(e){alert('আবেদন জমা হয়নি: '+e.message+'। Firebase Rules পরীক্ষা করুন।');}
+}
+
+async function publishNotice(){
+    if(window.firebaseAuth?.currentUser?.uid!==DKM_SUPER_ADMIN_UID){alert('শুধু প্রধান Admin নোটিশ প্রকাশ করতে পারবেন।');return;}
+    const txt=document.getElementById('newNotice').value.trim();
+    if(!txt){alert('নোটিশ লিখুন।');return;}
+    try{
+        const noticeRef=window.firebasePush(window.firebaseRef(window.firebaseDb,'notices/'));
+        await window.firebaseSet(noticeRef,{text:txt,createdAt:new Date().toISOString(),createdBy:DKM_SUPER_ADMIN_UID,status:'published'});
+        document.getElementById('homeNotice').textContent='জরুরি নোটিশ: '+txt;
+        document.getElementById('newNotice').value='';
+        alert('নোটিশ Firebase-এ সংরক্ষণ ও প্রকাশ হয়েছে।');
+    }catch(e){alert('নোটিশ প্রকাশ হয়নি: '+e.message);}
+}
+
+
+// ===== DKM cloud management modules =====
+const MGMT_MODULES=['students','guardians','departments','classes','attendance','results','donations','teachers','reports','settings','admissions','routines','notices'];
+let mgmtRole='guest', mgmtPermissions={}, mgmtStudents={}, mgmtGuardians={}, mgmtDepartments={}, mgmtClasses={}, mgmtTeachers={}, mgmtResults={}, mgmtDonations={}, mgmtLastReport=null;
+const mgmtNow=()=>new Date().toISOString();
+const dbPath=p=>window.firebaseRef(window.firebaseDb,p);
+const dbGet=async p=>(await window.firebaseGet(dbPath(p))).val()||{};
+const dbGetRecent=async(p,n=500)=>(await window.firebaseGet(window.firebaseQuery(dbPath(p),window.firebaseOrderByKey(),window.firebaseLimitToLast(n)))).val()||{};
+const dbSet=(p,v)=>window.firebaseSet(dbPath(p),v);
+const dbPush=async(p,v)=>{const r=window.firebasePush(dbPath(p));await window.firebaseSet(r,v);return r.key;};
+const dbRemove=p=>window.firebaseRemove(dbPath(p));
+const isSuper=()=>window.firebaseAuth?.currentUser?.uid===DKM_SUPER_ADMIN_UID;
+function canManage(module,write=true){
+  if(isSuper()) return true;
+  if(mgmtRole==='subadmin') return !!(mgmtPermissions.fullAccess || mgmtPermissions.modules?.[module]===true);
+  if(mgmtRole==='teacher') return !write && ['students','guardians','departments','classes','routines'].includes(module) ? false : !!(mgmtPermissions.modules?.[module]===true);
+  return false;
+}
+function requireModule(module,write=true){if(!canManage(module,write)){alert('এই মডিউল ব্যবহারের অনুমতি আপনার নেই।');return false;}return true;}
+async function initializeManagementCenter(role){
+  mgmtRole=role; mgmtPermissions={};
+  const uid=window.firebaseAuth?.currentUser?.uid;
+  if(role==='subadmin') mgmtPermissions=await dbGet('admin_permissions/'+uid);
+  if(role==='teacher') mgmtPermissions=await dbGet('teacher_permissions/'+uid);
+  const tabButtons=[...document.querySelectorAll('#mgmtTabs [data-module]')];
+  tabButtons.forEach(b=>{const m=b.dataset.module;let allowed=canManage(m,false);if(m==='teachers')allowed=isSuper();if(m==='departments')allowed=canManage('departments',false)||canManage('classes',false);if(m==='students')allowed=canManage('students',false)||canManage('guardians',false);if(m==='students'&&role==='teacher')allowed=false;b.classList.toggle('hide',!allowed);});
+  await Promise.all([loadMgmtCoreData(),loadMgmtSettings(),isSuper()?loadMgmtPermissionsList():Promise.resolve()]);
+  showMgmt(tabButtons.find(b=>!b.classList.contains('hide'))?.dataset.module||'attendance');
+}
+async function loadMgmtCoreData(){
+  const read = async (path,allowed)=>{if(!allowed)return {};try{return ['students','teachers','results','donations','guardians'].includes(path)?await dbGetRecent(path,500):await dbGet(path);}catch(e){console.warn('No access to '+path,e.message);return {};}};
+  const needStudents=canManage('students',false)||canManage('attendance',false)||canManage('results',false);
+  const [students,guardians,departments,classes,teachers,results,donations]=await Promise.all([
+    read('students',needStudents),read('guardians',canManage('guardians',false)||canManage('students',false)),
+    read('departments',true),read('classes',true),read('teachers',canManage('teachers',false)||isSuper()),
+    read('results',canManage('results',false)),read('donations',canManage('donations',false))
+  ]);
+  mgmtStudents=students;mgmtGuardians=guardians;mgmtDepartments=departments;mgmtClasses=classes;mgmtTeachers=teachers;mgmtResults=results;mgmtDonations=donations;
+  renderManagedStudents();renderGuardianRecords();renderDepartmentsClasses();renderManagedResults();renderDonationRecords();fillMgmtSelects();
+}
+function showMgmt(module){
+  const permitted=module==='departments'?(canManage('departments',false)||canManage('classes',false)):module==='students'?(canManage('students',false)||canManage('guardians',false)):canManage(module,false);if(!permitted){alert('এই মডিউল দেখার অনুমতি নেই।');return;}
+  document.querySelectorAll('.mgmt-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('mgmt-'+module)?.classList.add('active');
+  document.querySelectorAll('#mgmtTabs .mgmt-tab').forEach(b=>b.classList.toggle('active',b.dataset.module===module));
+  if(module==='attendance') loadAttendanceRoster();
+  if(module==='teachers') loadMgmtPermissionsList();
+}
+function fillSelect(el,items,labelFn,first){if(!el)return;const old=el.value;el.innerHTML=`<option value="">${first||'নির্বাচন করুন'}</option>`+Object.entries(items||{}).map(([id,v])=>`<option value="${escapeHTML(id)}">${escapeHTML(labelFn(v,id))}</option>`).join('');if(old&&el.querySelector(`option[value="${CSS.escape(old)}"]`))el.value=old;}
+function fillMgmtSelects(){
+  fillSelect(document.getElementById('mStuDept'),mgmtDepartments,v=>v.name,'বিভাগ নির্বাচন');
+  fillSelect(document.getElementById('mClassDept'),mgmtDepartments,v=>v.name,'বিভাগ নির্বাচন');
+  fillSelect(document.getElementById('mStuClass'),mgmtClasses,v=>v.name,'শ্রেণি নির্বাচন');
+  fillSelect(document.getElementById('mAttendanceClass'),mgmtClasses,v=>v.name,'সব শ্রেণি');
+  fillSelect(document.getElementById('mGuardianStudent'),mgmtStudents,v=>`${v.name} (${v.roll||'রোল নেই'})`,'শিক্ষার্থী নির্বাচন');
+  fillSelect(document.getElementById('mResultStudent'),mgmtStudents,v=>`${v.name} (${v.roll||'রোল নেই'})`,'শিক্ষার্থী নির্বাচন');
+}
+function renderManagedStudents(){const host=document.getElementById('mStudentList');if(!host)return;const q=(document.getElementById('mStuSearch')?.value||'').toLowerCase();const rows=Object.entries(mgmtStudents).filter(([id,v])=>(`${v.name||''} ${v.roll||''} ${v.mobile||''}`).toLowerCase().includes(q));host.innerHTML=rows.length?rows.map(([id,v])=>`<div class="mgmt-item"><b>${escapeHTML(v.name||'নাম নেই')}</b><small>রোল: ${escapeHTML(v.roll||'—')} • শ্রেণি: ${escapeHTML(v.className||'—')} • অভিভাবক: ${escapeHTML(v.guardianName||'—')}</small><div class="mgmt-actions"><button class="btn btn-outline" onclick="editManagedStudent('${id}')">সম্পাদনা</button><button class="btn btn-outline" onclick="deleteManagedRecord('students','${id}')">মুছুন</button></div></div>`).join(''):'<div class="empty-state">কোনো শিক্ষার্থী পাওয়া যায়নি।</div>';}
+function resetManagedStudent(){['mStuName','mStuRoll','mStuMobile','mGuardName','mGuardMobile','mStuAddress','mStuEditId'].forEach(id=>document.getElementById(id).value='');document.getElementById('mStuDept').value='';document.getElementById('mStuClass').value='';}
+function editManagedStudent(id){const v=mgmtStudents[id];if(!v)return;document.getElementById('mStuEditId').value=id;document.getElementById('mStuName').value=v.name||'';document.getElementById('mStuRoll').value=v.roll||'';document.getElementById('mStuMobile').value=v.mobile||'';document.getElementById('mGuardName').value=v.guardianName||'';document.getElementById('mGuardMobile').value=v.guardianMobile||'';document.getElementById('mStuAddress').value=v.address||'';document.getElementById('mStuDept').value=v.departmentId||'';document.getElementById('mStuClass').value=v.classId||'';showMgmt('students');}
+async function saveManagedStudent(){if(!requireModule('students'))return;const id=document.getElementById('mStuEditId').value;const name=document.getElementById('mStuName').value.trim(),roll=document.getElementById('mStuRoll').value.trim();if(!name||!roll){alert('শিক্ষার্থীর নাম ও রোল আবশ্যক।');return;}const deptId=document.getElementById('mStuDept').value,classId=document.getElementById('mStuClass').value;const data={name,roll,mobile:document.getElementById('mStuMobile').value.trim(),departmentId:deptId,departmentName:mgmtDepartments[deptId]?.name||'',classId,className:mgmtClasses[classId]?.name||'',guardianName:document.getElementById('mGuardName').value.trim(),guardianMobile:document.getElementById('mGuardMobile').value.trim(),address:document.getElementById('mStuAddress').value.trim(),status:'active',updatedAt:mgmtNow()};try{if(id)await dbSet('students/'+id,{...mgmtStudents[id],...data});else{data.createdAt=mgmtNow();await dbPush('students',data);}resetManagedStudent();await loadMgmtCoreData();alert('শিক্ষার্থীর তথ্য সংরক্ষিত হয়েছে।');}catch(e){alert('সংরক্ষণ হয়নি: '+e.message);}}
+function renderGuardianRecords(){const h=document.getElementById('mGuardianList');if(!h)return;const block=h.closest('.divider')?.nextElementSibling;if(block)block.classList.toggle('hide',!canManage('guardians',false));const rows=Object.entries(mgmtGuardians);h.innerHTML=rows.length?rows.map(([id,v])=>`<div class="mgmt-item"><b>${escapeHTML(v.name||'নাম নেই')}</b><small>${escapeHTML(v.mobile||'')} • ${escapeHTML(v.email||'')}</small><div class="mgmt-actions"><button class="btn btn-outline" onclick="editGuardianRecord('${id}')">সম্পাদনা</button><button class="btn btn-outline" onclick="deleteManagedRecord('guardians','${id}')">মুছুন</button></div></div>`).join(''):'<div class="empty-state">কোনো অভিভাবক রেকর্ড নেই।</div>';}
+function editGuardianRecord(id){const v=mgmtGuardians[id];if(!v)return;document.getElementById('mGuardianEditId').value=id;document.getElementById('mGuardianName').value=v.name||'';document.getElementById('mGuardianMobile').value=v.mobile||'';document.getElementById('mGuardianEmail').value=v.email||'';document.getElementById('mGuardianStudent').value=Object.keys(v.studentIds||{})[0]||'';showMgmt('students');}
+async function saveGuardianRecord(){if(!requireModule('guardians'))return;const editId=document.getElementById('mGuardianEditId').value;const name=document.getElementById('mGuardianName').value.trim(),mobile=document.getElementById('mGuardianMobile').value.trim(),studentId=document.getElementById('mGuardianStudent').value;if(!name||!mobile){alert('অভিভাবকের নাম ও মোবাইল দিন।');return;}const data={name,mobile,email:document.getElementById('mGuardianEmail').value.trim(),studentIds:studentId?{[studentId]:true}:{},status:'active',updatedAt:mgmtNow()};try{if(editId)await dbSet('guardians/'+editId,{...mgmtGuardians[editId],...data});else await dbPush('guardians',data);document.getElementById('mGuardianEditId').value='';['mGuardianName','mGuardianMobile','mGuardianEmail'].forEach(id=>document.getElementById(id).value='');await loadMgmtCoreData();alert('অভিভাবক রেকর্ড সংরক্ষিত হয়েছে।');}catch(e){alert('সংরক্ষণ হয়নি: '+e.message);}}
+function renderDepartmentsClasses(){const d=document.getElementById('mDeptList'),c=document.getElementById('mClassList');if(d)d.innerHTML=Object.entries(mgmtDepartments).map(([id,v])=>`<div class="mgmt-item"><b>${escapeHTML(v.name)}</b><small>${escapeHTML(v.description||'')}</small><div class="mgmt-actions"><button class="btn btn-outline" onclick="editDepartment('${id}')">সম্পাদনা</button><button class="btn btn-outline" onclick="deleteManagedRecord('departments','${id}')">মুছুন</button></div></div>`).join('')||'<div class="empty-state">বিভাগ যোগ করুন।</div>';if(c)c.innerHTML=Object.entries(mgmtClasses).map(([id,v])=>`<div class="mgmt-item"><b>${escapeHTML(v.name)}</b><small>বিভাগ: ${escapeHTML(mgmtDepartments[v.departmentId]?.name||'—')}</small><div class="mgmt-actions"><button class="btn btn-outline" onclick="editClassRecord('${id}')">সম্পাদনা</button><button class="btn btn-outline" onclick="deleteManagedRecord('classes','${id}')">মুছুন</button></div></div>`).join('')||'<div class="empty-state">শ্রেণি যোগ করুন।</div>';fillMgmtSelects();}
+function editDepartment(id){const v=mgmtDepartments[id];document.getElementById('mDeptEditId').value=id;document.getElementById('mDeptName').value=v.name||'';document.getElementById('mDeptDesc').value=v.description||'';}
+function editClassRecord(id){const v=mgmtClasses[id];document.getElementById('mClassEditId').value=id;document.getElementById('mClassName').value=v.name||'';document.getElementById('mClassDept').value=v.departmentId||'';}
+async function saveDepartment(){if(!requireModule('departments'))return;const id=document.getElementById('mDeptEditId').value,name=document.getElementById('mDeptName').value.trim();if(!name){alert('বিভাগের নাম লিখুন।');return;}const data={name,description:document.getElementById('mDeptDesc').value.trim(),status:'active',updatedAt:mgmtNow()};try{if(id)await dbSet('departments/'+id,{...mgmtDepartments[id],...data});else await dbPush('departments',data);document.getElementById('mDeptName').value='';document.getElementById('mDeptDesc').value='';document.getElementById('mDeptEditId').value='';await loadMgmtCoreData();}catch(e){alert('বিভাগ সংরক্ষণ হয়নি: '+e.message);}}
+async function saveClassRecord(){if(!requireModule('classes'))return;const id=document.getElementById('mClassEditId').value,name=document.getElementById('mClassName').value.trim(),departmentId=document.getElementById('mClassDept').value;if(!name){alert('শ্রেণির নাম লিখুন।');return;}const data={name,departmentId,departmentName:mgmtDepartments[departmentId]?.name||'',status:'active',updatedAt:mgmtNow()};try{if(id)await dbSet('classes/'+id,{...mgmtClasses[id],...data});else await dbPush('classes',data);document.getElementById('mClassName').value='';document.getElementById('mClassEditId').value='';await loadMgmtCoreData();}catch(e){alert('শ্রেণি সংরক্ষণ হয়নি: '+e.message);}}
+async function deleteManagedRecord(path,id){const module=path==='guardians'?'guardians':path;if(!requireModule(module))return;if(!confirm('রেকর্ডটি মুছে ফেলবেন?'))return;try{await dbRemove(path+'/'+id);await loadMgmtCoreData();}catch(e){alert('মুছতে পারেনি: '+e.message);}}
+function renderManagedResults(){const h=document.getElementById('mResultList');if(!h)return;const rows=Object.entries(mgmtResults).slice(-100).reverse();h.innerHTML=rows.map(([id,v])=>`<div class="mgmt-item"><b>${escapeHTML(v.student||'')} • ${escapeHTML(v.exam||'')}</b><small>${escapeHTML(v.subject||'')} • ${v.marks}/${v.fullMarks} • ${v.published?'প্রকাশিত':'খসড়া'}</small><div class="mgmt-actions"><button class="btn btn-outline" onclick="editManagedResult('${id}')">সম্পাদনা</button><button class="btn btn-outline" onclick="toggleResultPublish('${id}')">${v.published?'অপ্রকাশিত করুন':'প্রকাশ করুন'}</button><button class="btn btn-outline" onclick="deleteManagedRecord('results','${id}')">মুছুন</button></div></div>`).join('')||'<div class="empty-state">কোনো ফলাফল নেই।</div>';}
+function editManagedResult(id){const v=mgmtResults[id];document.getElementById('mResultEditId').value=id;document.getElementById('mResultStudent').value=v.studentId||'';document.getElementById('mResultExam').value=v.exam||'';document.getElementById('mResultSubject').value=v.subject||'';document.getElementById('mResultMarks').value=v.marks;document.getElementById('mResultFull').value=v.fullMarks;showMgmt('results');}
+async function saveManagedResult(){if(!requireModule('results'))return;const id=document.getElementById('mResultEditId').value,studentId=document.getElementById('mResultStudent').value,stu=mgmtStudents[studentId],exam=document.getElementById('mResultExam').value.trim(),subject=document.getElementById('mResultSubject').value.trim(),marks=Number(document.getElementById('mResultMarks').value),fullMarks=Number(document.getElementById('mResultFull').value);if(!stu||!exam||!subject||!Number.isFinite(marks)||!Number.isFinite(fullMarks)||fullMarks<=0||marks<0||marks>fullMarks){alert('শিক্ষার্থী, পরীক্ষা, বিষয় ও সঠিক নম্বর দিন।');return;}const grade=calculateGrade(marks,fullMarks),data={studentId,student:stu.name,roll:stu.roll,exam,subject,marks,fullMarks,grade:grade.grade,status:grade.status,published:id?(mgmtResults[id]?.published===true):false,updatedAt:mgmtNow()};try{let key=id;if(id)await dbSet('results/'+id,{...mgmtResults[id],...data});else key=await dbPush('results',data);if(data.published)await dbSet('public_results/'+key,data);document.getElementById('mResultEditId').value='';await loadMgmtCoreData();alert('ফলাফল সংরক্ষিত হয়েছে।');}catch(e){alert('ফলাফল সংরক্ষণ হয়নি: '+e.message);}}
+async function toggleResultPublish(id){if(!requireModule('results'))return;const v=mgmtResults[id];if(!v)return;const publish=!v.published;try{await window.firebaseUpdate(dbPath('results/'+id),{published:publish,updatedAt:mgmtNow()});if(publish)await dbSet('public_results/'+id,{...v,published:true});else await dbRemove('public_results/'+id);await loadMgmtCoreData();}catch(e){alert('প্রকাশের অবস্থা বদলানো যায়নি: '+e.message);}}
+function renderDonationRecords(){const h=document.getElementById('mDonationList');if(!h)return;const rows=Object.entries(mgmtDonations).slice(-100).reverse();h.innerHTML=rows.map(([id,v])=>`<div class="mgmt-item"><b>${escapeHTML(v.donor||'দাতা')} • ৳${Number(v.amount||0).toLocaleString('en-US')}</b><small>${escapeHTML(v.method||'')} • TrxID: ${escapeHTML(v.reference||'—')} • ${escapeHTML(v.status||'pending')}</small><div class="mgmt-actions"><button class="btn btn-outline" onclick="setDonationStatus('${id}','verified')">যাচাইকৃত</button><button class="btn btn-outline" onclick="setDonationStatus('${id}','rejected')">বাতিল</button><button class="btn btn-outline" onclick="deleteManagedRecord('donations','${id}')">মুছুন</button></div></div>`).join('')||'<div class="empty-state">কোনো অনুদান রেকর্ড নেই।</div>';}
+async function saveDonation(){if(!requireModule('donations'))return;const donor=document.getElementById('mDonor').value.trim(),amount=Number(document.getElementById('mDonationAmount').value);if(!donor||!Number.isFinite(amount)||amount<=0){alert('দাতার নাম ও সঠিক পরিমাণ দিন।');return;}try{await dbPush('donations',{donor,mobile:document.getElementById('mDonorMobile').value.trim(),amount,method:document.getElementById('mDonationMethod').value,reference:document.getElementById('mDonationRef').value.trim(),status:document.getElementById('mDonationStatus').value,createdAt:mgmtNow(),createdBy:window.firebaseAuth.currentUser.uid});['mDonor','mDonorMobile','mDonationAmount','mDonationRef'].forEach(id=>document.getElementById(id).value='');mgmtDonations=await dbGet('donations');renderDonationRecords();alert('অনুদান রেকর্ড সংরক্ষিত হয়েছে।');}catch(e){alert('রেকর্ড সংরক্ষণ হয়নি: '+e.message);}}
+async function setDonationStatus(id,status){if(!requireModule('donations'))return;try{await window.firebaseUpdate(dbPath('donations/'+id),{status,verifiedAt:mgmtNow(),verifiedBy:window.firebaseAuth.currentUser.uid});mgmtDonations=await dbGet('donations');renderDonationRecords();}catch(e){alert('স্ট্যাটাস পরিবর্তন হয়নি: '+e.message);}}
+async function loadMgmtPermissionsList(){if(!isSuper())return;const sel=document.getElementById('mPermissionUser'),host=document.getElementById('mPermissionUserList');if(!sel)return;const users=await dbGet('users');const filtered=Object.entries(users).filter(([uid,u])=>uid!==DKM_SUPER_ADMIN_UID&&['teacher','subadmin'].includes(u.role));fillSelect(sel,Object.fromEntries(filtered),u=>`${u.name||u.email} (${u.role})`,'ব্যবহারকারী নির্বাচন');sel.onchange=async()=>{const u=users[sel.value];const path=u?.role==='teacher'?'teacher_permissions/':'admin_permissions/';const perm=sel.value?await dbGet(path+sel.value):{};document.querySelectorAll('#mPermissionChecks input').forEach(x=>x.checked=perm.modules?.[x.value]===true);};if(host)host.innerHTML=filtered.map(([uid,u])=>`<div class="mgmt-item"><b>${escapeHTML(u.name||u.email||uid)}</b><small>${escapeHTML(u.role)} • ${escapeHTML(u.status||'active')}</small></div>`).join('')||'<div class="empty-state">কোনো শিক্ষক বা Sub Admin নেই।</div>';}
+async function saveUserModulePermissions(){if(!isSuper()){alert('শুধু Super Admin অনুমতি পরিবর্তন করতে পারবেন।');return;}const uid=document.getElementById('mPermissionUser').value;if(!uid){alert('ব্যবহারকারী নির্বাচন করুন।');return;}const modules={};document.querySelectorAll('#mPermissionChecks input:checked').forEach(x=>modules[x.value]=true);const users=await dbGet('users'),role=users[uid]?.role;const path=role==='teacher'?'teacher_permissions/':'admin_permissions/';try{await dbSet(path+uid,{fullAccess:false,modules,updatedAt:mgmtNow(),updatedBy:DKM_SUPER_ADMIN_UID});alert('অনুমতি সংরক্ষিত হয়েছে। ব্যবহারকারী পরবর্তী লগইনে নতুন অনুমতি পাবেন।');}catch(e){alert('অনুমতি সংরক্ষণ হয়নি: '+e.message);}}
+async function loadMgmtSettings(){if(!canManage('settings',false))return;try{const v=await dbGet('settings/app');document.getElementById('mSettingName').value=v.name||'ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা';document.getElementById('mSettingPhone').value=v.phone||'';document.getElementById('mSettingBkash').value=v.bkash||'';document.getElementById('mSettingNagad').value=v.nagad||'';document.getElementById('mSettingAdmission').value=v.admissionStatus||'open';document.getElementById('mSettingNotice').value=v.notice||'';}catch(e){console.warn(e);}}
+async function saveAppSettings(){if(!requireModule('settings'))return;const v={name:document.getElementById('mSettingName').value.trim(),phone:document.getElementById('mSettingPhone').value.trim(),bkash:document.getElementById('mSettingBkash').value.trim(),nagad:document.getElementById('mSettingNagad').value.trim(),admissionStatus:document.getElementById('mSettingAdmission').value,notice:document.getElementById('mSettingNotice').value.trim(),updatedAt:mgmtNow(),updatedBy:window.firebaseAuth.currentUser.uid};try{await dbSet('settings/app',v);await dbSet('public_settings/app',{name:v.name,phone:v.phone,bkash:v.bkash,nagad:v.nagad,admissionStatus:v.admissionStatus,notice:v.notice,updatedAt:v.updatedAt});const b=document.getElementById('bkash'),n=document.getElementById('nagad');if(b&&v.bkash)b.textContent=v.bkash;if(n&&v.nagad)n.textContent=v.nagad;const hn=document.getElementById('homeNotice');if(hn&&v.notice)hn.textContent='জরুরি নোটিশ: '+v.notice;alert('অ্যাপ সেটিংস সংরক্ষিত হয়েছে।');}catch(e){alert('সেটিংস সংরক্ষণ হয়নি: '+e.message);}}
+async function loadAttendanceRoster(){if(!canManage('attendance',false))return;const date=document.getElementById('mAttendanceDate').value||new Date().toISOString().slice(0,10),cls=document.getElementById('mAttendanceClass').value;const host=document.getElementById('mAttendanceRoster');if(!host)return;const list=Object.entries(mgmtStudents).filter(([id,v])=>!cls||v.classId===cls);let existing={};try{existing=await dbGet('attendance/'+date.slice(0,7)+'/'+date);}catch(e){}host.innerHTML=list.length?list.map(([id,v])=>`<div class="mgmt-item" data-student-id="${id}"><b>${escapeHTML(v.name)}</b><small>রোল: ${escapeHTML(v.roll||'—')} • ${escapeHTML(v.className||'')}</small><select class="input attendance-status" style="margin-top:7px"><option value="present" ${existing[id]?.status==='present'?'selected':''}>উপস্থিত</option><option value="absent" ${existing[id]?.status==='absent'?'selected':''}>অনুপস্থিত</option><option value="late" ${existing[id]?.status==='late'?'selected':''}>বিলম্ব</option><option value="leave" ${existing[id]?.status==='leave'?'selected':''}>ছুটি</option></select></div>`).join(''):'<div class="empty-state">এই শ্রেণিতে শিক্ষার্থী নেই। আগে শিক্ষার্থী যোগ করুন।</div>';}
+async function saveDailyAttendance(){if(!requireModule('attendance'))return;const date=document.getElementById('mAttendanceDate').value||new Date().toISOString().slice(0,10),items=[...document.querySelectorAll('#mAttendanceRoster [data-student-id]')];if(!items.length){alert('হাজিরার তালিকা নেই।');return;}const patch={};items.forEach(el=>{const id=el.dataset.studentId,stu=mgmtStudents[id];patch[id]={studentId:id,studentName:stu.name,roll:stu.roll||'',classId:stu.classId||'',status:el.querySelector('select').value,markedAt:mgmtNow(),markedBy:window.firebaseAuth.currentUser.uid};});try{await dbSet('attendance/'+date.slice(0,7)+'/'+date,patch);alert('দৈনিক হাজিরা Firebase-এ সংরক্ষিত হয়েছে।');}catch(e){alert('হাজিরা সংরক্ষণ হয়নি: '+e.message);}}
+async function loadMonthlyAttendance(){if(!canManage('attendance',false))return;const month=document.getElementById('mAttendanceMonth').value;if(!month){alert('মাস নির্বাচন করুন।');return;}const data=await dbGet('attendance/'+month),host=document.getElementById('mMonthlyAttendance');let rows=[];Object.entries(data).forEach(([date,day])=>Object.values(day||{}).forEach(v=>rows.push({date,...v})));const counts={present:0,absent:0,late:0,leave:0};rows.forEach(v=>counts[v.status]=(counts[v.status]||0)+1);host.innerHTML=`<div class="mgmt-grid"><div class="mgmt-stat"><strong>${counts.present}</strong><span>উপস্থিত</span></div><div class="mgmt-stat"><strong>${counts.absent}</strong><span>অনুপস্থিত</span></div><div class="mgmt-stat"><strong>${counts.late}</strong><span>বিলম্ব</span></div><div class="mgmt-stat"><strong>${counts.leave}</strong><span>ছুটি</span></div></div><table><thead><tr><th>তারিখ</th><th>নাম</th><th>রোল</th><th>অবস্থা</th></tr></thead><tbody>${rows.map(v=>`<tr><td>${escapeHTML(v.date)}</td><td>${escapeHTML(v.studentName)}</td><td>${escapeHTML(v.roll)}</td><td>${escapeHTML(v.status)}</td></tr>`).join('')}</tbody></table>`;}
+async function generateManagementReport(){if(!requireModule('reports',false))return;const readAllowed=async(path,module)=>canManage(module,false)?dbGetRecent(path,500):{};const [students,teachers,admissions,donations,results]=await Promise.all([readAllowed('students','students'),readAllowed('teachers','teachers'),readAllowed('admissions','admissions'),readAllowed('donations','donations'),readAllowed('results','results')]);const verified=Object.values(donations).filter(x=>x.status==='verified').reduce((a,x)=>a+Number(x.amount||0),0);mgmtLastReport={generatedAt:mgmtNow(),scope:'শুধু অনুমোদিত মডিউলের সর্বশেষ ৫০০ রেকর্ড',students:Object.keys(students).length,teachers:Object.keys(teachers).length,admissions:Object.keys(admissions).length,results:Object.keys(results).length,donationTotal:verified};document.getElementById('mReportStats').innerHTML=Object.entries({শিক্ষার্থী:mgmtLastReport.students,শিক্ষক:mgmtLastReport.teachers,ভর্তি_আবেদন:mgmtLastReport.admissions,ফলাফল:mgmtLastReport.results,যাচাইকৃত_অনুদান_টাকা:verified}).map(([k,v])=>`<div class="mgmt-stat"><strong>${Number(v).toLocaleString('bn-BD')}</strong><span>${k.replaceAll('_',' ')}</span></div>`).join('');document.getElementById('mReportTable').innerHTML=`<p class="small">রিপোর্ট তৈরি: ${new Date(mgmtLastReport.generatedAt).toLocaleString('bn-BD')}<br>${escapeHTML(mgmtLastReport.scope)}</p>`;try{await dbPush('reports',mgmtLastReport);}catch(e){console.warn('Report archive not saved',e);} }
+function exportManagementCSV(){if(!mgmtLastReport){alert('আগে রিপোর্ট তৈরি করুন।');return;}const csv='Metric,Value\n'+Object.entries(mgmtLastReport).map(([k,v])=>`"${k}","${String(v).replaceAll('"','""')}"`).join('\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='DKM-management-report.csv';a.click();URL.revokeObjectURL(url);}
+
+async function loadPublicAppSettings(){try{const v=await dbGet('public_settings/app');if(v.notice){const hn=document.getElementById('homeNotice');if(hn)hn.textContent='জরুরি নোটিশ: '+v.notice;}if(v.bkash){const b=document.getElementById('bkash');if(b)b.textContent=v.bkash;}if(v.nagad){const n=document.getElementById('nagad');if(n)n.textContent=v.nagad;}}catch(e){console.warn('Public settings not loaded',e.message);}}
+
+function copyNum(id){let val=document.getElementById(id).textContent; if(navigator.clipboard){navigator.clipboard.writeText(val); alert('কপি হয়েছে');}}
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+  import { getDatabase, ref, get, set, push, update, remove, query, orderByKey, limitToLast } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBzXra5L39ZAd1cFS6BEfPr3Mq1oHCrv6k",
+    authDomain: "management-dkm-app.firebaseapp.com",
+    databaseURL: "https://management-dkm-app-default-rtdb.firebaseio.com",
+    projectId: "management-dkm-app",
+    storageBucket: "management-dkm-app.firebasestorage.app",
+    messagingSenderId: "330717789567",
+    appId: "1:330717789567:web:8e72e95dc9d3a9cf2fee4a"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  // A separate Auth instance creates staff accounts without signing out the current Super Admin.
+  const provisioningApp = initializeApp(firebaseConfig, "DKMAccountProvisioning");
+  const provisioningAuth = getAuth(provisioningApp);
+  window.dkmCreateAuthUser = async (email, password) => {
+    const result = await createUserWithEmailAndPassword(provisioningAuth, email, password);
+    const created = { uid: result.user.uid, email: result.user.email };
+    await signOut(provisioningAuth);
+    return created;
+  };
+  const db = getDatabase(app);
+
+  window.firebaseAuth = auth;
+  window.firebaseDb = db;
+  window.firebaseRef = ref;
+  window.firebaseGet = get;
+  window.firebaseSet = set;
+  window.firebasePush = push;
+  window.firebaseUpdate = update;
+  window.firebaseRemove = remove;
+  window.firebaseQuery = query;
+  window.firebaseOrderByKey = orderByKey;
+  window.firebaseLimitToLast = limitToLast;
+  window.signInWithEmailAndPassword = signInWithEmailAndPassword;
+  window.createUserWithEmailAndPassword = createUserWithEmailAndPassword;
+  window.firebaseSignOut = signOut;
+
+  window.addEventListener('DOMContentLoaded',()=>{
+    loadPublicAppSettings();
+    const today=new Date();
+    const date=document.getElementById('mAttendanceDate'); if(date) date.value=today.toISOString().slice(0,10);
+    const month=document.getElementById('mAttendanceMonth'); if(month) month.value=today.toISOString().slice(0,7);
+  });
+  console.log("Firebase initialized!");
+</script>
+<!-- DKM PREMIUM APP INSTALL -->
+<div class="dkm-app-install-area">
+    <button id="dkmInstallBtn" class="dkm-install-button"
+            type="button" hidden>
+        <span class="dkm-install-symbol">↓</span>
+        <span>
+            <strong>DKM Madrasa App</strong>
+            <small>ইনস্টল করুন • দ্রুত ব্যবহার করুন</small>
+        </span>
+    </button>
+</div>
+
+<style>
+.dkm-app-install-area {
+    display: flex;
+    justify-content: center;
+    padding: 14px;
+}
+
+.dkm-install-button {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    max-width: 340px;
+    padding: 14px 18px;
+    border: 1px solid #d6b86a;
+    border-radius: 16px;
+    background: linear-gradient(135deg,#073b2c,#126447);
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(7,59,44,.22);
+    transition: .25s ease;
+}
+
+.dkm-install-button:not([hidden]) {
+    display: flex;
+}
+
+.dkm-install-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(7,59,44,.3);
+}
+
+.dkm-install-button:active {
+    transform: scale(.98);
+}
+
+.dkm-install-symbol {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: rgba(255,255,255,.13);
+    color: #f3d58a;
+    font-size: 28px;
+}
+
+.dkm-install-button strong,
+.dkm-install-button small {
+    display: block;
+}
+
+.dkm-install-button strong {
+    font-size: 15px;
+}
+
+.dkm-install-button small {
+    margin-top: 4px;
+    color: #e4d9b8;
+    font-size: 11px;
+}
+</style>
+
+<script>
+(() => {
+  const installBtn = document.getElementById("dkmInstallBtn");
+  if (!installBtn) return;
+
+  let deferredPrompt = null;
+  const isStandalone = () =>
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+
+  const setInstallText = (title, subtitle) => {
+    const strong = installBtn.querySelector("strong");
+    const small = installBtn.querySelector("small");
+    if (strong) strong.textContent = title;
+    if (small) small.textContent = subtitle;
+  };
+
+  if (isStandalone()) {
+    installBtn.hidden = true;
+  } else {
+    installBtn.hidden = false;
+    setInstallText("DKM Madrasa App", "ইনস্টল করতে এখানে চাপ দিন");
+  }
+
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    deferredPrompt = event;
+    installBtn.hidden = false;
+    setInstallText("DKM Madrasa App", "ইনস্টল করুন • দ্রুত ব্যবহার করুন");
+  });
+
+  installBtn.addEventListener("click", async () => {
+    if (isStandalone()) {
+      installBtn.hidden = true;
+      return;
+    }
+
+    if (!deferredPrompt) {
+      alert(
+        "ইনস্টল অপশন এখনো স্বয়ংক্রিয়ভাবে পাওয়া যায়নি।\n\n" +
+        "Android Chrome-এ উপরের ⋮ মেনু চাপুন। তারপর ‘Install app’ অথবা ‘Add to Home screen’ নির্বাচন করুন।\n\n" +
+        "যদি অপশন না আসে, পেজটি HTTPS GitHub Pages ঠিকানা থেকে খুলুন, একবার রিফ্রেশ করুন এবং কিছুক্ষণ অপেক্ষা করুন।"
+      );
+      return;
+    }
+
+    try {
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      if (choice && choice.outcome === "accepted") {
+        installBtn.hidden = true;
+      } else {
+        setInstallText("আবার ইনস্টল চেষ্টা করুন", "চাপ দিয়ে পুনরায় চেষ্টা করুন");
+      }
+    } catch (error) {
+      console.error("Install prompt error:", error);
+      alert("ইনস্টল চালু করা যায়নি। Chrome-এর ⋮ মেনু থেকে Install app নির্বাচন করুন।");
+    } finally {
+      deferredPrompt = null;
+    }
+  });
+
+  window.addEventListener("appinstalled", () => {
+    installBtn.hidden = true;
+    deferredPrompt = null;
+  });
+
+  const updateConnectionStatus = () => {
+    let status = document.getElementById("dkmConnectionStatus");
+    if (!status) {
+      status = document.createElement("div");
+      status.id = "dkmConnectionStatus";
+      status.style.cssText = "max-width:340px;margin:0 auto 10px;padding:8px 12px;border-radius:10px;text-align:center;font-size:12px;font-weight:600;";
+      const area = document.querySelector(".dkm-app-install-area");
+      if (area) area.parentNode.insertBefore(status, area);
+    }
+    if (status) {
+      if (navigator.onLine) {
+        status.textContent = "● ইন্টারনেট সংযুক্ত";
+        status.style.background = "#eaf4ef";
+        status.style.color = "#17664b";
+      } else {
+        status.textContent = "● অফলাইন: সংরক্ষিত অ্যাপ খোলা যাবে, অনলাইন ডেটা ব্যবহার বন্ধ থাকবে";
+        status.style.background = "#fff3dc";
+        status.style.color = "#8a5a00";
+      }
+    }
+  };
+  window.addEventListener("online", updateConnectionStatus);
+  window.addEventListener("offline", updateConnectionStatus);
+  updateConnectionStatus();
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", async () => {
+      try {
+        const registration = await navigator.serviceWorker.register("./service-worker.js", { scope: "./" });
+        registration.update().catch(() => {});
+        console.log("DKM offline app shell ready");
+      } catch (error) {
+        console.error("DKM Service Worker Error:", error);
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

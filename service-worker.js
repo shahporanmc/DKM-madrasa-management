@@ -2,14 +2,14 @@
    Safe, app-scoped cache management. Does not clear other apps' caches.
 */
 const CACHE_PREFIX = 'dkm-madrasa-shell-';
-const CACHE_NAME = `${CACHE_PREFIX}v2`;
+const CACHE_NAME = `${CACHE_PREFIX}v3`;
 
 const APP_SHELL = [
   new URL('./', self.registration.scope).href,
   new URL('index.html', self.registration.scope).href,
   new URL('manifest.json', self.registration.scope).href,
-  new URL('icons/icon-192.png', self.registration.scope).href,
-  new URL('icons/icon-512.png', self.registration.scope).href
+  new URL('logo_192.png', self.registration.scope).href,
+  new URL('logo_512.png', self.registration.scope).href
 ];
 
 self.addEventListener('install', event => {

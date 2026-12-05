@@ -1,33 +1,33 @@
-
 {
   "id": "./",
-  "name": "DKM MADRASAH",
-  "short_name": "DKM MADRASAH",
-  "description": "ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসার অফিসিয়াল ম্যানেজমেন্ট অ্যাপ",
+  "name": "ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসা",
+  "short_name": "DKM Madrasa",
+  "description": "ঢাকাইয়া শিবির ক্বেরাতুল কুরআন মাদ্রাসার ব্যবস্থাপনা অ্যাপ",
   "lang": "bn",
-  "dir": "ltr",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "portrait-primary",
   "background_color": "#f4f7f5",
   "theme_color": "#104b38",
-  "categories": [
-    "education",
-    "productivity"
-  ],
   "icons": [
     {
-      "src": "./logo_192.png",
+      "src": "./icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./logo_512.png",
+      "src": "./icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

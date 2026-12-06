@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "id": "results",
+      "title": "ফলাফল ব্যবস্থা",
+      "icon": "📊",
+      "file": "modules/results.html",
+      "description": "শ্রেণি ও পরীক্ষা অনুযায়ী ফলাফল এন্ট্রি, প্রকাশ ও অনুসন্ধান"
+    },
+    {
+      "id": "attendance",
+      "title": "হাজিরা",
+      "icon": "🗓️",
+      "file": "modules/attendance.html",
+      "description": "শিক্ষার্থী ও শিক্ষক হাজিরা"
+    },
+    {
+      "id": "contact",
+      "title": "যোগাযোগ",
+      "icon": "☎️",
+      "file": "modules/contact.html",
+      "description": "মাদ্রাসার যোগাযোগের তথ্য"
+    },
+    {
+      "id": "routine",
+      "title": "রুটিন",
+      "icon": "📅",
+      "file": "modules/routine.html",
+      "description": "ক্লাস রুটিন"
+    },
+    {
+      "id": "fees",
+      "title": "বেতন ও ফি",
+      "icon": "💳",
+      "file": "modules/fees.html",
+      "description": "ফি ও পেমেন্ট ব্যবস্থাপনা"
+    }
+  ]
+}

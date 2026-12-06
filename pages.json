@@ -1,1 +1,93 @@
-
+{
+  "version": 2,
+  "pages": [
+    {
+      "id": "madrasa-info",
+      "title": "মাদ্রাসা পরিচিতি",
+      "icon": "🏛️",
+      "target": "madrasa-info",
+      "group": "মাদ্রাসা ও ভর্তি",
+      "description": "প্রতিষ্ঠানের ইতিহাস, লক্ষ্য ও পরিচিতি"
+    },
+    {
+      "id": "departments",
+      "title": "বিভাগসমূহ",
+      "icon": "📚",
+      "target": "departments",
+      "group": "মাদ্রাসা ও ভর্তি",
+      "description": "নূরানি, নাজেরা, হেফজ ও এতিমখানা"
+    },
+    {
+      "id": "admission-info",
+      "title": "ভর্তি তথ্য",
+      "icon": "📋",
+      "target": "admission-info",
+      "group": "মাদ্রাসা ও ভর্তি",
+      "description": "ভর্তির সময়, নিয়ম ও প্রয়োজনীয় কাগজপত্র"
+    },
+    {
+      "id": "online-admission",
+      "title": "অনলাইন ভর্তি",
+      "icon": "📝",
+      "target": "admission",
+      "group": "মাদ্রাসা ও ভর্তি",
+      "description": "শিক্ষার্থীর ভর্তি আবেদন জমা দিন"
+    },
+    {
+      "id": "teachers",
+      "title": "শিক্ষকবৃন্দ",
+      "icon": "👨‍🏫",
+      "target": "teachers",
+      "group": "মাদ্রাসা ও ভর্তি",
+      "description": "সম্মানিত শিক্ষকবৃন্দের তথ্য"
+    },
+    {
+      "id": "results",
+      "title": "ফলাফল ব্যবস্থা",
+      "icon": "📊",
+      "file": "modules/results.html",
+      "group": "শিক্ষা ও শিক্ষার্থী সেবা",
+      "description": "ফলাফল এন্ট্রি, প্রকাশ ও অনুসন্ধান"
+    },
+    {
+      "id": "attendance",
+      "title": "হাজিরা",
+      "icon": "🗓️",
+      "file": "modules/attendance.html",
+      "group": "শিক্ষা ও শিক্ষার্থী সেবা",
+      "description": "শিক্ষার্থী ও শিক্ষক হাজিরা"
+    },
+    {
+      "id": "routine",
+      "title": "ক্লাস রুটিন",
+      "icon": "📅",
+      "target": "routine-view",
+      "group": "শিক্ষা ও শিক্ষার্থী সেবা",
+      "description": "প্রকাশিত ক্লাস রুটিন দেখুন"
+    },
+    {
+      "id": "fees",
+      "title": "বেতন ও ফি",
+      "icon": "💳",
+      "file": "modules/fees.html",
+      "group": "হিসাব ও যোগাযোগ",
+      "description": "বেতন, ফি ও পেমেন্ট ব্যবস্থাপনা"
+    },
+    {
+      "id": "donations",
+      "title": "সদকা ও অনুদান",
+      "icon": "🤲",
+      "target": "donation",
+      "group": "হিসাব ও যোগাযোগ",
+      "description": "মাদ্রাসা ও এতিমখানায় সহযোগিতা"
+    },
+    {
+      "id": "contact",
+      "title": "যোগাযোগ",
+      "icon": "☎️",
+      "target": "contact-info",
+      "group": "হিসাব ও যোগাযোগ",
+      "description": "ঠিকানা ও যোগাযোগের তথ্য"
+    }
+  ]
+}

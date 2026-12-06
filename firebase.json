@@ -1,1 +1,8 @@
-
+{
+  "database": { "rules": "database.rules.json" },
+  "hosting": {
+    "target": "dkm-online",
+    "public": "hosting",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"]
+  }
+}

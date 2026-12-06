@@ -200,8 +200,10 @@
       }
     },
     "teacher_classes": {
-      ".read": "(auth != null && auth.uid === 'NSUbu29mgbgVpdhO0nK9OH3CJ2p2') || (auth != null && auth.uid === $uid)",
-      ".write": "auth != null && auth.uid === 'NSUbu29mgbgVpdhO0nK9OH3CJ2p2'"
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.uid === 'NSUbu29mgbgVpdhO0nK9OH3CJ2p2')",
+        ".write": "auth != null && auth.uid === 'NSUbu29mgbgVpdhO0nK9OH3CJ2p2'"
+      }
     },
     "class_subjects": {
       ".read": true,

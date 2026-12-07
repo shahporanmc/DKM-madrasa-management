@@ -88,6 +88,94 @@
       "target": "contact-info",
       "group": "হিসাব ও যোগাযোগ",
       "description": "ঠিকানা ও যোগাযোগের তথ্য"
+    },
+    {
+      "id": "students",
+      "title": "শিক্ষার্থী ব্যবস্থাপনা",
+      "icon": "🎓",
+      "file": "modules/students.html",
+      "group": "প্রশাসন ও ব্যবস্থাপনা",
+      "description": "শিক্ষার্থী প্রোফাইল, ভর্তি অবস্থা ও শ্রেণি"
+    },
+    {
+      "id": "former-students",
+      "title": "পুরাতন শিক্ষার্থী",
+      "icon": "🗂️",
+      "file": "modules/former_students.html",
+      "group": "প্রশাসন ও ব্যবস্থাপনা",
+      "description": "পুরাতন শিক্ষার্থী আর্কাইভ, ইতিহাস ও পুনঃভর্তি"
+    },
+    {
+      "id": "admissions-admin",
+      "title": "ভর্তি ব্যবস্থাপনা",
+      "icon": "📝",
+      "file": "modules/admissions.html",
+      "group": "প্রশাসন ও ব্যবস্থাপনা",
+      "description": "ভর্তি আবেদন যাচাই ও ভর্তি রেকর্ড"
+    },
+    {
+      "id": "teachers-admin",
+      "title": "শিক্ষক ও কর্মচারী",
+      "icon": "👨‍🏫",
+      "file": "modules/teachers.html",
+      "group": "প্রশাসন ও ব্যবস্থাপনা",
+      "description": "শিক্ষক ও কর্মচারীর তথ্য ব্যবস্থাপনা"
+    },
+    {
+      "id": "hifz",
+      "title": "হিফজ ব্যবস্থাপনা",
+      "icon": "📖",
+      "file": "modules/hifz.html",
+      "group": "প্রশাসন ও ব্যবস্থাপনা",
+      "description": "সবক, সবকি, দাওর ও অগ্রগতি"
+    },
+    {
+      "id": "accounts",
+      "title": "আয়-ব্যয় হিসাব",
+      "icon": "💰",
+      "file": "modules/accounts.html",
+      "group": "প্রশাসন ও ব্যবস্থাপনা",
+      "description": "আয়, ব্যয়, খাত ও হিসাবের রিপোর্ট"
+    },
+    {
+      "id": "donation-admin",
+      "title": "অনুদান ব্যবস্থাপনা",
+      "icon": "🤲",
+      "file": "modules/donations.html",
+      "group": "প্রশাসন ও ব্যবস্থাপনা",
+      "description": "অনুদান, দাতা ও রসিদ রেকর্ড"
+    },
+    {
+      "id": "notices-admin",
+      "title": "নোটিশ ব্যবস্থাপনা",
+      "icon": "📢",
+      "file": "modules/notices.html",
+      "group": "প্রশাসন ও ব্যবস্থাপনা",
+      "description": "নোটিশ তৈরি, প্রকাশ ও সংরক্ষণ"
+    },
+    {
+      "id": "guardians-admin",
+      "title": "অভিভাবক ব্যবস্থাপনা",
+      "icon": "👪",
+      "file": "modules/guardians.html",
+      "group": "প্রশাসন ও ব্যবস্থাপনা",
+      "description": "অভিভাবক ও শিক্ষার্থী সংযোগ"
+    },
+    {
+      "id": "reports-admin",
+      "title": "সমন্বিত রিপোর্ট",
+      "icon": "📊",
+      "file": "modules/reports.html",
+      "group": "প্রশাসন ও ব্যবস্থাপনা",
+      "description": "শিক্ষার্থী, হাজিরা, ফলাফল ও হিসাব রিপোর্ট"
+    },
+    {
+      "id": "permissions-admin",
+      "title": "অনুমতি ও মুছে ফেলা",
+      "icon": "🛡️",
+      "file": "modules/permissions.html",
+      "group": "প্রশাসন ও ব্যবস্থাপনা",
+      "description": "মডিউলভিত্তিক কাজের অনুমতি ও Trash"
     }
   ]
 }
